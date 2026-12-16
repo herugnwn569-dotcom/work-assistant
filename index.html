@@ -3,46 +3,86 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Work Assistant">
 <title>Work Assistant</title>
-<style>body{margin:0;font-family:-apple-system,sans-serif;background:#0b1220;color:#fff;padding:20px}
-h1{font-size:26px}input,textarea,button{width:100%;box-sizing:border-box;padding:14px;margin:8px 0;border-radius:12px;border:0;font-size:16px}
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,sans-serif;background:#0b1220;color:#fff;padding:18px 18px 90px}
+h1{margin:6px 0 0;font-size:28px}.sub{color:#9fb3d9;margin:2px 0 16px}
+input,textarea,button{width:100%;padding:14px;margin:7px 0;border-radius:13px;border:0;font-size:16px}
 input,textarea{background:#16233f;color:#fff}button{background:linear-gradient(90deg,#ff7a18,#e91e63);color:#fff;font-weight:700}
-.card{background:#16233f;border-radius:14px;padding:14px;margin:12px 0;white-space:pre-wrap;word-break:break-word}
-small{color:#9fb3d9}</style></head><body>
-<h1>Work Assistant</h1><p><small>Versi web untuk iPhone • Buatan Hyprstyn</small></p>
+.card{background:#16233f;border-radius:16px;padding:15px;margin:12px 0;white-space:pre-wrap;word-break:break-word;line-height:1.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{background:#16233f;border-radius:16px;padding:18px 12px;text-align:center;font-weight:700;cursor:pointer}
+.tile span{display:block;font-size:30px;margin-bottom:8px}
+.page{display:none}.back{background:#24365e}
+nav{position:fixed;left:0;right:0;bottom:0;background:#101c33;display:flex;padding:10px env(safe-area-inset-bottom)}
+nav div{flex:1;text-align:center;color:#cfe0ff;font-size:13px;cursor:pointer}
+</style></head><body>
+<h1>Work Assistant</h1><p class="sub">Buatan Hyprstyn • Versi Web iPhone</p>
 <div id="login"><input id="email" type="email" placeholder="Email akun toko" autocomplete="username">
 <input id="pass" type="password" placeholder="Kata sandi" autocomplete="current-password">
 <button onclick="login()">Masuk</button><p id="msg"></p></div>
 <div id="app" style="display:none">
-<div class="card" id="store"></div>
-<button onclick="loadAll()">🔄 Perbarui Data</button>
-<h3>🗓️ Jadwal Bulan Ini</h3><div class="card" id="jadwal">Memuat…</div>
-<h3>📝 Catatan Hari Ini</h3><textarea id="note" rows="4" placeholder="Catatan…"></textarea>
-<button onclick="saveNote()">💾 Simpan Catatan</button>
-<h3>☕ BeanSpot RTD Hari Ini</h3><div class="card" id="rtd">Memuat…</div>
-<button onclick="logout()">Keluar Akun Toko</button></div>
+<section id="home" class="page" style="display:block">
+<div class="card" id="store">🏪 Memuat toko…</div>
+<div class="card" id="next">⏰ MaxDis berikutnya…</div>
+<div class="grid">
+<div class="tile" onclick="go('jadwal')"><span>🗓️</span>Jadwal</div>
+<div class="tile" onclick="go('catatan')"><span>📝</span>Catatan</div>
+<div class="tile" onclick="go('beanspot')"><span>☕</span>BeanSpot</div>
+<div class="tile" onclick="go('laporan')"><span>🧾</span>Laporan Harian</div>
+<div class="tile" onclick="go('admin')"><span>💬</span>Info Admin</div>
+<div class="tile" onclick="go('atur')"><span>⚙️</span>Pengaturan</div>
+</div></section>
+<section id="jadwal" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>🗓️ Jadwal Bulan Ini</h2><div class="card" id="jadwalData">Memuat…</div></section>
+<section id="catatan" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>📝 Catatan Hari Ini</h2><textarea id="note" rows="6" placeholder="Catatan…"></textarea><button onclick="saveNote()">💾 Simpan Catatan</button></section>
+<section id="beanspot" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>☕ BeanSpot</h2><div class="card">LAPORAN COFFE DAY
+Senin, Rabu, Jum'at
+09.30 • 12.30 • 15.30 • 18.30 • 21.30</div><div class="card" id="rtd">Memuat RTD…</div></section>
+<section id="laporan" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>🧾 Laporan Harian</h2><div class="card" id="lap">Memuat…</div></section>
+<section id="admin" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>💬 Sesi Tanya Jawab Admin</h2>
+<div class="card">Jangan spam, admin akan menjawab, Mohon ditunggu. Jika ada yang spam maka Akun tersebut tidak bisa mengirim chat di sesi Tanya jawab.</div>
+<textarea id="qa" rows="3" placeholder="Tulis pertanyaan untuk Admin…"></textarea><button onclick="sendQa()">💬 Kirim Pertanyaan</button></section>
+<section id="atur" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>⚙️ Pengaturan</h2>
+<div class="card">Alarm layar penuh MaxDis dan BeanSpot hanya tersedia di aplikasi Android. Versi web untuk melihat dan mengisi data toko.</div>
+<button onclick="logout()">Keluar Akun Toko</button></section>
+<nav><div onclick="go('home')">🏠<br>Beranda</div><div onclick="go('jadwal')">🗓️<br>Jadwal</div><div onclick="go('catatan')">📝<br>Catatan</div><div onclick="go('atur')">⚙️<br>Atur</div></nav>
+</div>
 <script>
 const KEY="AIzaSyAlLUkggX0SQBzLnRkQzVtp0-CPR85ZgKg",PROJ="work-assistant-kala";
-let token=localStorage.getItem("wa_token")||"",uid=localStorage.getItem("wa_uid")||"";
+let token=localStorage.getItem("wa_token")||"",uid=localStorage.getItem("wa_uid")||"",refresh=localStorage.getItem("wa_refresh")||"";
 const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll(".page").forEach(p=>p.style.display="none");$(id).style.display="block";window.scrollTo(0,0)}
 async function login(){try{let r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("email").value.trim(),password:$("pass").value,returnSecureToken:true})});
 let d=await r.json();if(!r.ok)throw new Error(d.error?.message||"Login gagal");
-token=d.idToken;uid=d.localId;localStorage.setItem("wa_token",token);localStorage.setItem("wa_uid",uid);show()}catch(e){$("msg").textContent="Gagal masuk: "+e.message}}
-function logout(){localStorage.removeItem("wa_token");localStorage.removeItem("wa_uid");location.reload()}
-function show(){$("login").style.display="none";$("app").style.display="block";loadAll()}
-async function doc(path){let r=await fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/accounts/"+uid+"/"+path,{headers:{Authorization:"Bearer "+token}});
+token=d.idToken;uid=d.localId;refresh=d.refreshToken;
+localStorage.setItem("wa_token",token);localStorage.setItem("wa_uid",uid);localStorage.setItem("wa_refresh",refresh);show()}catch(e){$("msg").textContent="Gagal masuk: "+e.message}}
+async function refreshToken(){if(!refresh)return;let r=await fetch("https://securetoken.googleapis.com/v1/token?key="+KEY,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(refresh)});
+let d=await r.json();if(r.ok){token=d.id_token;refresh=d.refresh_token;localStorage.setItem("wa_token",token);localStorage.setItem("wa_refresh",refresh)}}
+function logout(){localStorage.clear();location.reload()}
+function show(){$("login").style.display="none";$("app").style.display="block";nextMaxdis();loadAll()}
+function nextMaxdis(){let h=[10,14,18,21],now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
+let n=h.find(x=>x>now.getHours()||(x===now.getHours()&&now.getMinutes()===0));
+$("next").textContent="⏰ MaxDis berikutnya jam "+String(n||10).padStart(2,"0")+".00"+(n?"":" besok")}
+function today(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta"}).format(new Date())}
+async function doc(path,retry=true){let r=await fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/accounts/"+uid+"/"+path,{headers:{Authorization:"Bearer "+token}});
+if(r.status===401&&retry){await refreshToken();return doc(path,false)}
 if(r.status===404)return null;let d=await r.json();if(!r.ok)throw new Error("Data tidak bisa dimuat");return d.fields||{}}
 const S=(f,k)=>f&&f[k]?(f[k].stringValue||""):"";
-function today(){let d=new Date();return d.toISOString().slice(0,10)}
-async function loadAll(){try{let prof=await doc("");}catch(e){}
-try{let r=await fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/accounts/"+uid,{headers:{Authorization:"Bearer "+token}});
-let d=await r.json();$("store").textContent="🏪 Toko: "+(S(d.fields,"name")||"-")}catch(e){}
-try{let m=today().slice(0,7);let f=await doc("jadwal/"+m);let data=JSON.parse(S(f,"data")||"{}");
-$("jadwal").textContent=(data.names||[]).map((n,i)=>n+" : "+((data.cells||[])[i]||[]).join(" ")).join("\n")||"Belum ada jadwal bulan ini."}catch(e){$("jadwal").textContent="Jadwal belum bisa dimuat."}
+async function loadAll(){
+try{let f=await doc("");$("store").textContent="👤 USER TOKO\n🏪 "+(S(f,"name")||"Toko")}catch(e){$("store").textContent="🏪 Toko"}
+try{let f=await doc("jadwal/"+today().slice(0,7));let data=JSON.parse(S(f,"data")||"{}");
+$("jadwalData").textContent=(data.names||[]).map((n,i)=>n+" : "+((data.cells||[])[i]||[]).join(" ")).join("\n")||"Belum ada jadwal bulan ini."}catch(e){$("jadwalData").textContent="Jadwal belum bisa dimuat."}
 try{let f=await doc("notes/"+today());$("note").value=S(f,"text")}catch(e){}
 try{let f=await doc("sales/"+today());let total=0;for(let i=0;i<5;i++)total+=parseFloat(S(f,"s"+i))||0;
-$("rtd").textContent="Dilaporkan: "+total+" RTD"}catch(e){$("rtd").textContent="RTD belum bisa dimuat."}}
-async function saveNote(){let body={fields:{text:{stringValue:$("note").value},updatedBy:{stringValue:"iPhone Web"},updatedAt:{integerValue:String(Date.now())}}};
+$("rtd").textContent="🧾 Rekapan RTD Hari Ini\nDilaporkan: "+total+" RTD";
+$("lap").textContent="LAPORAN HARIAN GABUNGAN\n"+today()+"\n\nBEANSPOT\nRTD: "+total+"\n\nTERIMAKASIH"}catch(e){$("rtd").textContent="RTD belum bisa dimuat."}}
+async function saveNote(){await refreshToken();
+let body={fields:{text:{stringValue:$("note").value},updatedBy:{stringValue:"iPhone Web"},updatedAt:{integerValue:String(Date.now())}}};
 let r=await fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/accounts/"+uid+"/notes/"+today()+"?updateMask.fieldPaths=text&updateMask.fieldPaths=updatedBy&updateMask.fieldPaths=updatedAt",{method:"PATCH",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});
 alert(r.ok?"Catatan tersimpan":"Gagal menyimpan catatan")}
+async function sendQa(){let q=$("qa").value.trim();if(!q)return alert("Tulis pertanyaannya dulu ya");
+await refreshToken();let id=String(Date.now());
+let body={fields:{kategori:{stringValue:"Tanya Jawab"},judul:{stringValue:"Pertanyaan"},isi:{stringValue:q},toko:{stringValue:""},dari:{stringValue:"iPhone Web"},at:{integerValue:id}}};
+let r=await fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/accounts/"+uid+"/aduan/"+id,{method:"PATCH",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});
+alert(r.ok?"Terkirim. Jangan spam, admin akan menjawab, Mohon ditunggu":"Gagal mengirim");if(r.ok)$("qa").value=""}
 if(token&&uid)show();
 </script></body></html>

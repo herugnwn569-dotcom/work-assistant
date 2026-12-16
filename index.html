@@ -15,6 +15,12 @@ input,textarea{background:#16233f;color:#fff}button{background:linear-gradient(9
 .page{display:none}.back{background:#24365e}
 nav{position:fixed;left:0;right:0;bottom:0;background:#101c33;display:flex;padding:10px env(safe-area-inset-bottom)}
 nav div{flex:1;text-align:center;color:#cfe0ff;font-size:13px;cursor:pointer}
+.tblwrap{overflow:auto;-webkit-overflow-scrolling:touch;max-height:65vh;border-radius:16px;background:#16233f}
+table{border-collapse:collapse;font-size:13px;white-space:nowrap}
+th,td{padding:7px 8px;border:1px solid #24365e;text-align:center}
+th{background:#24365e;position:sticky;top:0}
+td:first-child,th:first-child{position:sticky;left:0;background:#1b2c4f;font-weight:700;text-align:left}
+td.today{background:#e91e63;font-weight:700}
 </style></head><body>
 <h1>Work Assistant</h1><p class="sub">Buatan Hyprstyn • Versi Web iPhone</p>
 <div id="login"><input id="email" type="email" placeholder="Email akun toko" autocomplete="username">
@@ -24,27 +30,60 @@ nav div{flex:1;text-align:center;color:#cfe0ff;font-size:13px;cursor:pointer}
 <section id="home" class="page" style="display:block">
 <div class="card" id="store">🏪 Memuat toko…</div>
 <div class="card" id="next">⏰ MaxDis berikutnya…</div>
-<div class="grid">
-<div class="tile" onclick="go('jadwal')"><span>🗓️</span>Jadwal</div>
-<div class="tile" onclick="go('catatan')"><span>📝</span>Catatan</div>
-<div class="tile" onclick="go('beanspot')"><span>☕</span>BeanSpot</div>
-<div class="tile" onclick="go('laporan')"><span>🧾</span>Laporan Harian</div>
-<div class="tile" onclick="go('admin')"><span>💬</span>Info Admin</div>
-<div class="tile" onclick="go('atur')"><span>⚙️</span>Pengaturan</div>
-</div></section>
-<section id="jadwal" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>🗓️ Jadwal Bulan Ini</h2><div class="card" id="jadwalData">Memuat…</div></section>
-<section id="catatan" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>📝 Catatan Hari Ini</h2><textarea id="note" rows="6" placeholder="Catatan…"></textarea><button onclick="saveNote()">💾 Simpan Catatan</button></section>
+<div class="grid"><div class="tile" onclick="go('maxdis')"><span>M</span>MaxDis<br><small style="color:#9fb3d9;font-weight:400">Alarm rumus QTY</small></div><div class="tile" onclick="go('beanspot')"><span>B</span>BeanSpot<br><small style="color:#9fb3d9;font-weight:400">Senin • Rabu • Jum'at</small></div><div class="tile" onclick="go('ikt')"><span>📊</span>Monitoring IKT<br><small style="color:#9fb3d9;font-weight:400">Target sales per hari</small></div><div class="tile" onclick="go('so')"><span>📦</span>SO Rawan Hilang<br><small style="color:#9fb3d9;font-weight:400">Selisih per shift</small></div><div class="tile" onclick="go('catatan')"><span>📝</span>Catatan<br><small style="color:#9fb3d9;font-weight:400">Catatan per tanggal</small></div><div class="tile" onclick="go('kas')"><span>💰</span>KAS TOKO<br><small style="color:#9fb3d9;font-weight:400">Pemasukan & pengeluaran</small></div><div class="tile" onclick="go('jadwal')"><span>🗓️</span>Jadwal<br><small style="color:#9fb3d9;font-weight:400">Tabel jadwal karyawan</small></div><div class="tile" onclick="go('kebersihan')"><span>🧹</span>Jadwal Kebersihan<br><small style="color:#9fb3d9;font-weight:400">Bersih rak sebelum libur</small></div><div class="tile" onclick="go('admin')"><span>📣</span>Info Admin<br><small style="color:#9fb3d9;font-weight:400">Aduan bug & masalah</small></div><div class="tile" onclick="go('member')"><span>🆕</span>NEW MEMBER SCAN<br><small style="color:#9fb3d9;font-weight:400">Laporan member baru</small></div><div class="tile" onclick="go('worker')"><span>🤖</span>WORKER ASSISTANT<br><small style="color:#9fb3d9;font-weight:400">Tanya AI</small></div><div class="tile" onclick="go('grid')"><span>🖼️</span>Grid Foto<br><small style="color:#9fb3d9;font-weight:400">Foto jadi grid</small></div><div class="tile" onclick="go('laporan')"><span>🧾</span>Laporan Harian<br><small style="color:#9fb3d9;font-weight:400">Template laporan</small></div><div class="tile" onclick="go('segera')"><span>A</span>Alarm<br><small style="color:#9fb3d9;font-weight:400">Alarm jam tertentu</small></div><div class="tile" onclick="go('timer')"><span>T</span>Timer<br><small style="color:#9fb3d9;font-weight:400">Hitung mundur bebas</small></div><div class="tile" onclick="go('stopwatch')"><span>S</span>Stopwatch<br><small style="color:#9fb3d9;font-weight:400">Catat waktu</small></div><div class="tile" onclick="go('segera')"><span>P</span>Pengingat<br><small style="color:#9fb3d9;font-weight:400">Ingatkan hal penting</small></div><div class="tile" onclick="go('segera')"><span>J</span>Jadwal<br><small style="color:#9fb3d9;font-weight:400">Semua alarm aktif</small></div><div class="tile" onclick="go('atur')"><span>⚙</span>Pengaturan<br><small style="color:#9fb3d9;font-weight:400">Suara & tampilan</small></div></div></section>
+<section id="jadwal" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>🗓️ Jadwal Bulan Ini</h2><p class="sub">Geser ke samping untuk tanggal berikutnya, geser ke bawah untuk nama berikutnya.</p><div class="tblwrap" id="jadwalData">Memuat…</div></section>
+<section id="catatan" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>📝 Catatan</h2><div style="display:flex;gap:8px"><button onclick="noteNav(-1)">◀ Kemarin</button><button onclick="noteNav(1)">Besok ▶</button></div><div class="card" id="noteDate"></div><textarea id="note" rows="6" placeholder="Catatan…"></textarea><button onclick="saveNote()">💾 Simpan Catatan</button></section>
 <section id="beanspot" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>☕ BeanSpot</h2><div class="card">LAPORAN COFFE DAY
 Senin, Rabu, Jum'at
-09.30 • 12.30 • 15.30 • 18.30 • 21.30</div><div class="card" id="rtd">Memuat RTD…</div></section>
-<section id="laporan" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>🧾 Laporan Harian</h2><div class="card" id="lap">Memuat…</div></section>
+09.30 • 12.30 • 15.30 • 18.30 • 21.30</div><div class="card" id="rtd">Memuat RTD…</div>
+<input id="rtdTarget" type="number" value="130" placeholder="Target RTD">
+<div id="rtdInputs"></div><button onclick="saveRtd()">💾 Simpan Laporan RTD</button></section>
+<section id="laporan" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>🧾 Laporan Harian</h2><div class="card" id="lap">Memuat…</div><button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('lap').textContent);alert('Laporan tersalin')">📋 Salin Laporan</button></section>
 <section id="admin" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>💬 Sesi Tanya Jawab Admin</h2>
 <div class="card">Jangan spam, admin akan menjawab, Mohon ditunggu. Jika ada yang spam maka Akun tersebut tidak bisa mengirim chat di sesi Tanya jawab.</div>
-<textarea id="qa" rows="3" placeholder="Tulis pertanyaan untuk Admin…"></textarea><button onclick="sendQa()">💬 Kirim Pertanyaan</button></section>
+<select id="qaKat" style="width:100%;padding:14px;margin:7px 0;border-radius:13px;border:0;font-size:16px;background:#16233f;color:#fff">
+<option>Bug</option><option>Error</option><option>Problem Lainnya</option><option>Saran Ide</option><option>Tanya Jawab</option></select>
+<input id="qaJudul" placeholder="Judul"><textarea id="qa" rows="3" placeholder="Tulis pertanyaan untuk Admin…"></textarea><button onclick="sendQa()">💬 Kirim Pertanyaan</button></section>
 <section id="atur" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>⚙️ Pengaturan</h2>
 <div class="card">Alarm layar penuh MaxDis dan BeanSpot hanya tersedia di aplikasi Android. Versi web untuk melihat dan mengisi data toko.</div>
 <button onclick="logout()">Keluar Akun Toko</button></section>
-<nav><div onclick="go('home')">🏠<br>Beranda</div><div onclick="go('jadwal')">🗓️<br>Jadwal</div><div onclick="go('catatan')">📝<br>Catatan</div><div onclick="go('atur')">⚙️<br>Atur</div></nav>
+<section id="maxdis" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>⏱️ MaxDis</h2>
+<div class="card">Alarm jadwal pengerjaan tiap hari jam 10.00 • 14.00 • 18.00 • 21.00
+Rumus: QTY : pembagi = waktu bunyi. Alarm layar penuh hanya di aplikasi Android.</div>
+<input id="qty" type="number" placeholder="QTY"><input id="div" type="number" value="10" placeholder="Pembagi">
+<button onclick="hitungMaxdis()">Hitung Waktu</button><div class="card" id="maxdisOut">Hasil hitungan tampil di sini.</div></section>
+<section id="kebersihan" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>🧹 Jadwal Kebersihan</h2><div class="card" id="kebersihanData">Memuat…</div></section>
+<section id="so" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>📦 SO Rawan Hilang</h2>
+<div style="display:flex;gap:8px"><button onclick="soSetShift(1)">Shift 1</button><button onclick="soSetShift(2)">Shift 2</button><button onclick="soSetShift(3)">Shift 3</button></div>
+<input id="soPetugas" placeholder="Nama petugas">
+<div class="card" id="soSummary">Memuat SO…</div>
+<button onclick="soMinus()">⚠️ Minus</button><button onclick="soCopy()">📋 Salin Report</button>
+<div id="soList"></div></section>
+<section id="kas" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>💰 KAS TOKO</h2><div class="card" id="kasData">Memuat…</div></section>
+<section id="ikt" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>📈 Monitoring IKT</h2>
+<input id="netsales" type="number" placeholder="NET SALES"><input id="hari" type="number" placeholder="HARI">
+<button onclick="hitungIkt()">Hitung Target Sales Per Hari</button><div class="card" id="iktOut">Hasil tampil di sini.</div></section>
+<section id="grid" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>🖼️ Grid Foto</h2>
+<select id="gridType" style="width:100%;padding:14px;margin:7px 0;border-radius:13px;border:0;font-size:16px;background:#16233f;color:#fff">
+<option value="9">GRID FULL DISPLAY (maks 9)</option><option value="8">GRID BUKA TOKO (maks 8)</option>
+<option value="9">GRID KEBERSIHAN (maks 9)</option><option value="9">GRID FOKUS MARKETING (maks 9)</option>
+<option value="16">GRID BEBAS (maks 16)</option></select>
+<input id="gridTitle" placeholder="Judul hasil grid"><input id="gridFiles" type="file" accept="image/*" multiple><button onclick="buatGrid()">Buat Grid</button>
+<div class="card" id="gridOut">Pilih foto (maks 16), lalu ketuk Buat Grid.</div></section>
+<section id="member" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>🆕 New Member</h2><div class="card" id="memberData">Memuat…</div></section>
+<section id="timer" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>⏲️ Timer</h2>
+<input id="timerMin" type="number" placeholder="Menit"><button onclick="mulaiTimer()">Mulai Timer</button>
+<div class="card" id="timerOut">Timer siap.</div></section>
+<section id="worker" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>🤖 WORKER ASSISTANT</h2>
+<div class="card">WORKER ASSISTANT siap membantu. Tanya apa saja.
+Di versi web, Tanya AI belum aktif karena kunci AI tersimpan aman di HP Android dan tidak ditanam di web. Pakai WORKER ASSISTANT dari aplikasi Android ya.</div></section>
+<section id="stopwatch" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>⏱️ Stopwatch</h2>
+<div class="card" id="swOut" style="font-size:34px;text-align:center">00:00.0</div>
+<button onclick="swToggle()" id="swBtn">▶️ Mulai</button><button onclick="swLap()">🏁 Putaran</button>
+<button class="back" onclick="swReset()">↺ Reset</button><div class="card" id="swLaps">Belum ada putaran.</div></section>
+<section id="segera" class="page"><button class="back" onclick="go('home')">← Kembali</button><h2>⏰ Alarm</h2>
+<div class="card">SEGERA — sama seperti di aplikasi Android, fitur ini belum aktif.</div></section>
+<nav><div onclick="go('home')">🏠<br>Beranda</div><div onclick="go('segera')">⏰<br>Alarm</div><div onclick="go('jadwal')">🗓️<br>Jadwal</div><div onclick="go('atur')">⚙️<br>Atur</div></nav>
 </div>
 <script>
 const KEY="AIzaSyAlLUkggX0SQBzLnRkQzVtp0-CPR85ZgKg",PROJ="work-assistant-kala";
@@ -70,7 +109,15 @@ const S=(f,k)=>f&&f[k]?(f[k].stringValue||""):"";
 async function loadAll(){
 try{let f=await doc("");$("store").textContent="👤 USER TOKO\n🏪 "+(S(f,"name")||"Toko")}catch(e){$("store").textContent="🏪 Toko"}
 try{let f=await doc("jadwal/"+today().slice(0,7));let data=JSON.parse(S(f,"data")||"{}");
-$("jadwalData").textContent=(data.names||[]).map((n,i)=>n+" : "+((data.cells||[])[i]||[]).join(" ")).join("\n")||"Belum ada jadwal bulan ini."}catch(e){$("jadwalData").textContent="Jadwal belum bisa dimuat."}
+let names=data.names||[],cells=data.cells||[],days=Math.max(0,...cells.map(r=>(r||[]).length));
+let td=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"})).getDate();
+let h="<table><tr><th>Nama</th>"+Array.from({length:days},(_,i)=>"<th>"+(i+1)+"</th>").join("")+"</tr>";
+names.forEach((n,i)=>{h+="<tr><td>"+n+"</td>"+Array.from({length:days},(_,d)=>'<td class="'+(d+1===td?"today":"")+'">'+(((cells[i]||[])[d])||"")+"</td>").join("")+"</tr>"});
+$("jadwalData").innerHTML=names.length?h+"</table>":"Belum ada jadwal bulan ini.";
+let pToday=names.filter((n,i)=>["P","PAGI"].includes(String((cells[i]||[])[td-1]||"").toUpperCase()));
+let oTomorrow=names.filter((n,i)=>["O","OFF"].includes(String((cells[i]||[])[td]||"").toUpperCase()));
+$("kebersihanData").textContent="Personil P hari ini:\n"+(pToday.join("\n")||"-")+"\n\nOFF/O besok:\n"+(oTomorrow.join("\n")||"-");
+}catch(e){$("jadwalData").textContent="Jadwal belum bisa dimuat."}
 try{let f=await doc("notes/"+today());$("note").value=S(f,"text")}catch(e){}
 try{let f=await doc("sales/"+today());let total=0;for(let i=0;i<5;i++)total+=parseFloat(S(f,"s"+i))||0;
 $("rtd").textContent="🧾 Rekapan RTD Hari Ini\nDilaporkan: "+total+" RTD";
@@ -81,8 +128,119 @@ let r=await fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databas
 alert(r.ok?"Catatan tersimpan":"Gagal menyimpan catatan")}
 async function sendQa(){let q=$("qa").value.trim();if(!q)return alert("Tulis pertanyaannya dulu ya");
 await refreshToken();let id=String(Date.now());
-let body={fields:{kategori:{stringValue:"Tanya Jawab"},judul:{stringValue:"Pertanyaan"},isi:{stringValue:q},toko:{stringValue:""},dari:{stringValue:"iPhone Web"},at:{integerValue:id}}};
+let body={fields:{kategori:{stringValue:$("qaKat").value},judul:{stringValue:$("qaJudul").value||"Pertanyaan"},isi:{stringValue:q},toko:{stringValue:""},dari:{stringValue:"iPhone Web"},at:{integerValue:id}}};
 let r=await fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/accounts/"+uid+"/aduan/"+id,{method:"PATCH",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});
 alert(r.ok?"Terkirim. Jangan spam, admin akan menjawab, Mohon ditunggu":"Gagal mengirim");if(r.ok)$("qa").value=""}
+async function loadRaw(path,id){try{let f=await doc(path);if(!f){$(id).textContent="Belum ada data.";return}
+let lines=Object.keys(f).map(k=>k+": "+(f[k].stringValue??f[k].integerValue??f[k].doubleValue??""));
+$(id).textContent=lines.join("\n")||"Belum ada data."}catch(e){$(id).textContent="Data belum bisa dimuat."}}
+function hitungMaxdis(){let q=parseFloat($("qty").value)||0,d=parseFloat($("div").value)||10,r=q/d;
+let m=Math.floor(r),det=Math.round((r-m)*10);
+$("maxdisOut").textContent=q+" : "+d+" = "+r+"\nWaktu bunyi: "+m+" menit"+(det?" "+det+" detik":"")}
+function hitungIkt(){let n=parseFloat($("netsales").value)||0,h=parseFloat($("hari").value)||0;
+$("iktOut").textContent=h?("TARGET SALES PER HARI: "+Math.round(n/h).toLocaleString("id-ID")):"Isi NET SALES dan HARI dulu."}
+let timerInt=null;
+function mulaiTimer(){let sec=(parseFloat($("timerMin").value)||0)*60;clearInterval(timerInt);
+timerInt=setInterval(()=>{if(sec<=0){clearInterval(timerInt);$("timerOut").textContent="⏰ Timer selesai!";return}
+$("timerOut").textContent="Sisa: "+Math.floor(sec/60)+" menit "+(sec%60)+" detik";sec--},1000)}
+async function buatGrid(){let files=[...$("gridFiles").files].slice(0,parseInt($("gridType").value)||9);if(!files.length)return alert("Pilih foto dulu");
+let imgs=await Promise.all(files.map(f=>new Promise(res=>{let i=new Image();i.onload=()=>res(i);i.src=URL.createObjectURL(f)})));
+let cols=Math.ceil(Math.sqrt(imgs.length)),rows=Math.ceil(imgs.length/cols),S2=600;
+let c=document.createElement("canvas");c.width=cols*S2;c.height=rows*S2;let x=c.getContext("2d");
+imgs.forEach((im,i)=>{let dx=(i%cols)*S2,dy=Math.floor(i/cols)*S2,sc=Math.max(S2/im.width,S2/im.height);
+x.drawImage(im,dx+(S2-im.width*sc)/2,dy+(S2-im.height*sc)/2,im.width*sc,im.height*sc)});
+let a=document.createElement("a");a.href=c.toDataURL("image/jpeg",.9);a.download="grid-foto.jpg";a.textContent="⬇️ Unduh Hasil Grid";a.style.color="#25f4ee";
+$("gridOut").innerHTML="";$("gridOut").appendChild(a)}
+const _loadAll=loadAll;loadAll=async function(){await _loadAll();
+loadSo();
+};
+
+const SO_PRODUCTS=[["400552", "ABC MILK COFFEE PET 180/200ML"], ["432393", "GOLDA CAPPUCCINO PET 200ML"], ["410190", "GOLDA COFFEE LATTE PET 200ML"], ["465695", "AQUA AIR MNRL CRT 48X200ML"], ["5867", "AQUA AIR MNRL PET 1500ML"], ["404759", "LE MINERALE AIR MNRL PET 1500ML"], ["990055", "LE MINERALE AIR MNRL PET 600ML"], ["230169", "KINDER JOY FOR BOYS 20G"], ["230170", "KINDER JOY FOR GIRLS 20G"], ["1595", "SILVER QUEEN ALMOND 55/58G"], ["1352", "SILVER QUEEN CASHEW 55/58G"], ["112393", "SILVER QUEEN CHUNKY ALMD 85/95G"], ["102731", "SILVER QUEEN CHUNKY CSW 85/95G"], ["413095", "ECO BAG 30X40CM AST"], ["414633", "ECO BAG 38X45CM AST"], ["443194", "GLAD2GLOW FW BLUBERRY 70ML"], ["445037", "GLAD2GLOW MOIST PEACH RETNL 30G"], ["440715", "GLAD2GLOW MOIST POMEGRANATE 30G"], ["406643", "GMP GULA KRISTAL PUTIH 1KG"], ["401698", "PSM GULA PREMIUM 1KG"], ["406128", "ROSE BRAND GULA TEBU KUNING 1KG"], ["5330", "LANG M.KAYU PUTIH 120ML"], ["192730", "BIMOLI MYK GRG PCH 2L"], ["244111", "SUNCO MYK GRG PCH 2L"], ["113079", "TROPICAL MYK GRG PET 2L"], ["446349", "ORI ICE CUBE 18KG"], ["434860", "ORI OMELA UHT 1000ML"], ["405274", "ESSE SHUFFLE POP 16"], ["54870", "SAMPOERNA MILD 16"], ["415196", "PAROTI KRIM MESSES (AR) 200G"], ["418605", "RAW HOT BEAN SPOT CUP 8OZ SET"], ["418604", "RAW PP BEANSPOT CUP 12/16OZ SET"], ["416481", "RPC ICE CUBE BSPOT/GR"], ["5868", "AQUA AIR MNRL PET 600ML"], ["120333", "PUCUK HARUM TEH PET 350ML"], ["118898", "GOOD DAY 3IN1 MOCACINNO 10X20G"], ["401181", "FF SKM PUTIH PCH 545G"], ["414212", "INDOMILK KKM PUTIH PCH 535G"], ["443704", "FIESTA RTG SOSIS SPICYKOREAN60G"], ["465771", "KANZLER BAKSO GOCHUJANG 55G"], ["435736", "KANZLER BAKSO HOT 48G"], ["435578", "KANZLER SGL GOCHUJANG 60G"], ["423992", "KANZLER SGL HOT 65G"], ["417805", "KANZLER SGL KEJU 65G"], ["417804", "KANZLER SGL ORI 65G"], ["196009", "BEAR BRAND STERIL CAN 189ML"], ["441258", "COLLAGENA STERIL CAN 189ML"], ["120766", "SGM EKSPLOR 1+ MADU BOX 900G"], ["120767", "SGM EKSPLOR 1+ VANILA BOX 900G"], ["421454", "ALFAMART FAC TISSUE PACK 220S"], ["421456", "ALFAMART FAC TISSUE400G"], ["120076", "FF UHT COKELAT 6X115ML"], ["425651", "INDOMILK COKELAT 6X115ML"], ["420856", "TUJUHKURMA STERIL CAN 189ML"], ["441259", "SCARLETT EDP DREAMY 30ML"], ["441261", "SCARLETT EDP SWEET MEMORIES30ML"], ["444155", "SCARLETT EDP LA FORET FAIRY30ML"], ["447261", "SCARLETT EDP GOLDEN ELIXIR 30ML"], ["447895", "SCARLETT EDP EXTRAIT VELVET30ML"], ["459300", "SCARLETT EDP EXTRAIT TEA 30ML"], ["459301", "SCARLETT EDP EXTRAIT PCRSH 30ML"], ["460435", "SCARLETT EDP SAHARA MIRAGE 30ML"], ["443125", "GLAD2GLOW MLK AMN ACD CLNS80G"]];
+let soShift=1,soCustom=[];
+function soKey(){return today()+"_s"+soShift}
+function soAll(){return SO_PRODUCTS.concat(soCustom)}
+function soSetShift(n){soShift=n;loadSo()}
+function soRender(data){let h="";soAll().forEach((pr,i)=>{let v=(data&&data[pr[0]])||["","","",""];
+h+='<div class="card"><b>'+(i+1)+". "+pr[1]+'</b><br><small>PLU '+pr[0]+'</small>'
++'<div style="display:flex;gap:6px"><input inputmode="numeric" placeholder="SALES" value="'+v[0]+'" oninput="soCalc()">'
++'<input inputmode="numeric" placeholder="GUDANG" value="'+v[1]+'" oninput="soCalc()">'
++'<input inputmode="numeric" placeholder="OH" value="'+v[2]+'" oninput="soCalc()"></div>'
++'<input placeholder="Keterangan" value="'+(v[3]||"")+'"><div class="soDiff"></div></div>'});
+$("soList").innerHTML=h;soCalc(false)}
+function soRows(){return [...$("soList").children].map(c=>[...c.querySelectorAll("input")].map(i=>i.value.trim()))}
+function soCalc(save=true){let rows=soRows(),plus=0,minus=0,total=0;
+rows.forEach((r,i)=>{let d=(parseFloat(r[0])||0)+(parseFloat(r[1])||0)-(parseFloat(r[2])||0);
+if(r[0]||r[1]||r[2]){total+=d;if(d>0)plus+=d;if(d<0)minus+=d}
+$("soList").children[i].querySelector(".soDiff").textContent="Selisih: "+(d>0?"+":"")+d});
+$("soSummary").textContent="SO RAWAN HILANG • "+today()+" • Shift "+soShift+"\nPlus: +"+plus+" • Minus: "+minus+" • Total selisih: "+(total>0?"+":"")+total;
+if(save)soSave()}
+let soTimer=null;
+function soSave(){clearTimeout(soTimer);soTimer=setTimeout(async()=>{await refreshToken();
+let data={};soAll().forEach((pr,i)=>data[pr[0]]=soRows()[i]);
+let body={fields:{petugas:{stringValue:$("soPetugas").value},data:{stringValue:JSON.stringify(data)},
+custom:{stringValue:JSON.stringify(soCustom)},updatedBy:{stringValue:"iPhone Web"},updatedAt:{integerValue:String(Date.now())}}};
+await fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/accounts/"+uid+"/so/"+soKey(),
+{method:"PATCH",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)})},1200)}
+async function loadSo(){try{let f=await doc("so/"+soKey());
+soCustom=f?JSON.parse(S(f,"custom")||"[]"):[];
+$("soPetugas").value=f?S(f,"petugas"):"";
+soRender(f?JSON.parse(S(f,"data")||"{}"):null)}catch(e){soRender(null)}}
+$("soPetugas").addEventListener("input",soSave);
+function soReport(){let rows=soRows(),lines=["SO RAWAN HILANG",today()+" • Shift "+soShift,"Petugas: "+$("soPetugas").value,""];
+soAll().forEach((pr,i)=>{let r=rows[i],d=(parseFloat(r[0])||0)+(parseFloat(r[1])||0)-(parseFloat(r[2])||0);
+if(r[0]||r[1]||r[2])lines.push(pr[1]+" ("+pr[0]+") SALES "+(r[0]||0)+" GUDANG "+(r[1]||0)+" OH "+(r[2]||0)+" Selisih "+(d>0?"+":"")+d+(r[3]?" • "+r[3]:""))});
+lines.push("",$("soSummary").textContent.split("\n")[1]||"");return lines.join("\n")}
+async function soCopy(){try{await navigator.clipboard.writeText(soReport());alert("Report tersalin")}catch(e){prompt("Salin report ini:",soReport())}}
+function soMinus(){let rows=soRows(),out=[];
+soAll().forEach((pr,i)=>{let r=rows[i],d=(parseFloat(r[0])||0)+(parseFloat(r[1])||0)-(parseFloat(r[2])||0);
+if(d<0)out.push(pr[1]+" : "+d+(r[3]?" • "+r[3]:""))});
+alert(out.length?"⚠️ Barang minus:\n\n"+out.join("\n"):"Tidak ada barang minus 🎉")}
+
+
+// --- hasil audit satu-satu vs aplikasi ---
+const RTD_TIMES=["09.30","12.30","15.30","18.30","21.30"];
+$("rtdInputs").innerHTML=RTD_TIMES.map((t,i)=>'<input id="rtd'+i+'" type="number" placeholder="Jual periode '+t+'">').join("");
+async function loadRtd(){try{let f=await doc("sales/"+today());let cum=0,lines=[];
+if(f&&f.target)$("rtdTarget").value=f.target.doubleValue||f.target.integerValue||130;
+RTD_TIMES.forEach((t,i)=>{let v=f?S(f,"s"+i):"";$("rtd"+i).value=v;cum+=parseFloat(v)||0;
+lines.push(t+" • Jual "+(v||0)+" • Dilaporkan "+cum+" RTD • Kurang "+Math.max(0,($("rtdTarget").value||130)-cum))});
+$("rtd").textContent="🧾 Rekapan RTD Hari Ini\n"+lines.join("\n");
+$("lap").textContent="LAPORAN HARIAN GABUNGAN\n"+today()+"\n\nBEANSPOT\nRTD :"+cum+" target "+$("rtdTarget").value+" kurang -"+Math.max(0,$("rtdTarget").value-cum)+"\n\nTERIMAKASIH";
+}catch(e){$("rtd").textContent="RTD belum bisa dimuat."}}
+async function saveRtd(){await refreshToken();let fields={target:{doubleValue:parseFloat($("rtdTarget").value)||130},
+updatedBy:{stringValue:"iPhone Web"},updatedAt:{integerValue:String(Date.now())}};
+RTD_TIMES.forEach((t,i)=>fields["s"+i]={stringValue:$("rtd"+i).value});
+let r=await fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/accounts/"+uid+"/sales/"+today(),
+{method:"PATCH",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({fields})});
+alert(r.ok?"Laporan RTD tersimpan & tersinkron":"Gagal menyimpan");if(r.ok)loadRtd()}
+let noteOffset=0;
+function noteDateStr(){let d=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
+d.setDate(d.getDate()+noteOffset);return d.toISOString().slice(0,10)}
+async function loadNote(){$("noteDate").textContent="📅 "+noteDateStr();
+try{let f=await doc("notes/"+noteDateStr());$("note").value=f?S(f,"text"):""}catch(e){}}
+function noteNav(n){noteOffset+=n;loadNote()}
+const _saveNote=saveNote;saveNote=async function(){await refreshToken();
+let body={fields:{text:{stringValue:$("note").value},updatedBy:{stringValue:"iPhone Web"},updatedAt:{integerValue:String(Date.now())}}};
+let r=await fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/accounts/"+uid+"/notes/"+noteDateStr(),
+{method:"PATCH",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});
+alert(r.ok?"Catatan tersimpan":"Gagal menyimpan catatan")};
+async function loadJsonDoc(path,id,empty){try{let f=await doc(path);let raw=f?S(f,"data"):"";
+if(!raw){$(id).textContent=empty;return}
+try{$(id).textContent=JSON.stringify(JSON.parse(raw),null,1).replace(/[\[\]{},"]/g,"").replace(/\n\s*\n/g,"\n")}catch(e){$(id).textContent=raw}
+}catch(e){$(id).textContent="Data belum bisa dimuat."}}
+let swStart=0,swElapsed=0,swInt=null,swLapN=0;
+function swShow(){let t=swElapsed+(swInt?Date.now()-swStart:0);
+$("swOut").textContent=String(Math.floor(t/60000)).padStart(2,"0")+":"+String(Math.floor(t/1000)%60).padStart(2,"0")+"."+Math.floor(t/100)%10}
+function swToggle(){if(swInt){swElapsed+=Date.now()-swStart;clearInterval(swInt);swInt=null;$("swBtn").textContent="▶️ Lanjut"}
+else{swStart=Date.now();swInt=setInterval(swShow,100);$("swBtn").textContent="⏸️ Jeda"}}
+function swLap(){swLapN++;let line="Putaran "+swLapN+": "+$("swOut").textContent;
+$("swLaps").textContent=($("swLaps").textContent.startsWith("Belum")?"":$("swLaps").textContent+"\n")+line}
+function swReset(){clearInterval(swInt);swInt=null;swElapsed=0;swLapN=0;$("swBtn").textContent="▶️ Mulai";
+$("swLaps").textContent="Belum ada putaran.";swShow()}
+const _loadAll2=loadAll;loadAll=async function(){await _loadAll2();loadRtd();loadNote();
+loadJsonDoc("kas/"+today().slice(0,7),"kasData","Belum ada data KAS TOKO bulan ini.");
+loadJsonDoc("member/laporan","memberData","Belum ada laporan new member.");
+};
+
 if(token&&uid)show();
 </script></body></html>

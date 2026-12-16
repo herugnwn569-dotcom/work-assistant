@@ -97,7 +97,11 @@ localStorage.setItem("wa_token",token);localStorage.setItem("wa_uid",uid);localS
 async function refreshToken(){if(!refresh)return;let r=await fetch("https://securetoken.googleapis.com/v1/token?key="+KEY,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(refresh)});
 let d=await r.json();if(r.ok){token=d.id_token;refresh=d.refresh_token;localStorage.setItem("wa_token",token);localStorage.setItem("wa_refresh",refresh)}}
 function logout(){localStorage.clear();location.reload()}
-function show(){$("login").style.display="none";$("app").style.display="block";nextMaxdis();loadAll()}
+function show(){$("login").style.display="none";$("app").style.display="block";nextMaxdis();loadAll();logDevice("Login lewat Web iOS")}
+async function logDevice(act){try{await refreshToken();
+let id=localStorage.getItem("wa_device");if(!id){id="web"+Date.now();localStorage.setItem("wa_device",id)}
+let body={fields:{name:{stringValue:"iPhone Web"},model:{stringValue:"Web iOS"},lastSeen:{integerValue:String(Date.now())},activity:{stringValue:act}}};
+await fetch("https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/accounts/"+uid+"/devices/"+id+"?updateMask.fieldPaths=name&updateMask.fieldPaths=model&updateMask.fieldPaths=lastSeen&updateMask.fieldPaths=activity",{method:"PATCH",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)})}catch(e){}}
 function nextMaxdis(){let h=[10,14,18,21],now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}));
 let n=h.find(x=>x>now.getHours()||(x===now.getHours()&&now.getMinutes()===0));
 $("next").textContent="⏰ MaxDis berikutnya jam "+String(n||10).padStart(2,"0")+".00"+(n?"":" besok")}
@@ -116,7 +120,19 @@ names.forEach((n,i)=>{h+="<tr><td>"+n+"</td>"+Array.from({length:days},(_,d)=>'<
 $("jadwalData").innerHTML=names.length?h+"</table>":"Belum ada jadwal bulan ini.";
 let pToday=names.filter((n,i)=>["P","PAGI"].includes(String((cells[i]||[])[td-1]||"").toUpperCase()));
 let oTomorrow=names.filter((n,i)=>["O","OFF"].includes(String((cells[i]||[])[td]||"").toUpperCase()));
-$("kebersihanData").textContent="Personil P hari ini:\n"+(pToday.join("\n")||"-")+"\n\nOFF/O besok:\n"+(oTomorrow.join("\n")||"-");
+let duty=names.filter((n,i)=>["P","PAGI"].includes(String((cells[i]||[])[td-1]||"").toUpperCase())&&["O","OFF"].includes(String((cells[i]||[])[td]||"").toUpperCase()));
+let rakText="";
+try{let kf=await doc("kebersihan/tetap");rakText=S(kf,"data")}catch(e){}
+try{let kf=await doc("kebersihan/"+today());if(S(kf,"data"))rakText=S(kf,"data")}catch(e){}
+let rak={};try{rak=JSON.parse(rakText||"{}")}catch(e){}
+let lines=["PENANGGUNG JAWAB RAK",""];
+if(duty.length)duty.forEach(n=>{lines.push("🧹 "+n+" (P hari ini → OFF besok)");
+let r=rak[n]||rak[n.toUpperCase()]||[];if(typeof r==="string")r=r.split("\n");
+lines.push(r.length?r.map(x=>"☐ "+x).join("\n"):"List rak belum diisi untuk nama ini.");lines.push("")});
+else lines.push("Tidak ada personil P hari ini yang OFF/O besok.");
+lines.push("Personil P hari ini: "+(pToday.join(", ")||"-"));
+lines.push("OFF/O besok: "+(oTomorrow.join(", ")||"-"));
+$("kebersihanData").textContent=lines.join("\n");
 }catch(e){$("jadwalData").textContent="Jadwal belum bisa dimuat."}
 try{let f=await doc("notes/"+today());$("note").value=S(f,"text")}catch(e){}
 try{let f=await doc("sales/"+today());let total=0;for(let i=0;i<5;i++)total+=parseFloat(S(f,"s"+i))||0;

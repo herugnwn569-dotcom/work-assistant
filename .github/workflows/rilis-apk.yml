@@ -1,0 +1,129 @@
+# Workflow Rilis APK Otomatis - Work Assistant
+# Berjalan sendiri setiap Release baru diterbitkan (Publish release),
+# atau dijalankan manual dari tab Actions untuk tag yang sudah ada.
+# Hasilnya: file latest.json di root repo diperbarui otomatis berisi
+# versionCode, versionName, apkUrl, notes, dan sha256 APK terbaru.
+# latest.json itu ikut terbit di GitHub Pages:
+# https://herugnwn569-dotcom.github.io/work-assistant/latest.json
+
+name: Rilis APK Otomatis
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag release yang sudah diterbitkan, contoh: v157"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rilis-apk-otomatis
+  cancel-in-progress: false
+
+jobs:
+  perbarui-latest-json:
+    name: Perbarui latest.json dari Release
+    if: github.event_name == 'workflow_dispatch' || github.event.release.prerelease == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil isi repo (branch utama)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Baca Release, periksa APK, buat latest.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.release.tag_name }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, sys, urllib.request
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          tag = os.environ["TAG"].strip()
+
+          m = re.fullmatch(r"v(\d+)(?:\.(\d+))?", tag)
+          if not m:
+              sys.exit(f"Tag '{tag}' tidak sesuai format. Contoh yang benar: v157")
+          version_code = int(m.group(1))
+          version_name = f"{version_code}.{m.group(2) or '0'}"
+          nama_apk = f"work-assistant-v{version_code}.apk"
+
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/releases/tags/{tag}",
+              headers={
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "Accept": "application/vnd.github+json",
+              },
+          )
+          try:
+              with urllib.request.urlopen(req) as r:
+                  release = json.load(r)
+          except Exception as e:
+              sys.exit(f"Release dengan tag '{tag}' tidak ditemukan: {e}")
+
+          if release.get("draft"):
+              sys.exit(f"Release '{tag}' masih draft. Terbitkan dulu (Publish release).")
+
+          aset = [a for a in release.get("assets", []) if a["name"] == nama_apk]
+          if not aset:
+              daftar = ", ".join(a["name"] for a in release.get("assets", [])) or "(kosong)"
+              sys.exit(f"File {nama_apk} tidak ada di Release {tag}. Isi Release: {daftar}")
+          apk_url = aset[0]["browser_download_url"]
+
+          # Unduh APK untuk memastikan link hidup dan menghitung sidik jarinya.
+          h = hashlib.sha256()
+          ukuran = 0
+          with urllib.request.urlopen(apk_url) as r:
+              while True:
+                  potongan = r.read(1 << 16)
+                  if not potongan:
+                      break
+                  h.update(potongan)
+                  ukuran += len(potongan)
+          if ukuran == 0:
+              sys.exit(f"File {nama_apk} kosong (0 byte).")
+
+          notes = (release.get("body") or "").strip() or f"Work Assistant {version_name}"
+          data = {
+              "versionCode": version_code,
+              "versionName": version_name,
+              "apkUrl": apk_url,
+              "notes": notes,
+              "fileName": nama_apk,
+              "sha256": h.hexdigest(),
+              "releasedAt": release.get("published_at"),
+          }
+          with open("latest.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          ringkasan = (
+              f"### Rilis APK Otomatis selesai\n"
+              f"- Versi: **{version_name}** (versionCode {version_code})\n"
+              f"- File: `{nama_apk}` ({ukuran} byte)\n"
+              f"- Link APK: {apk_url}\n"
+              f"- latest.json diperbarui dan diterbitkan ke GitHub Pages.\n"
+          )
+          print(ringkasan)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(ringkasan)
+          PY
+
+      - name: Simpan latest.json ke repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest.json
+          if git diff --cached --quiet; then
+            echo "latest.json sudah sama, tidak ada yang perlu disimpan."
+          else
+            git commit -m "Update latest.json otomatis dari Release"
+            git pull --rebase
+            git push
+          fi

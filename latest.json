@@ -1,9 +1,9 @@
 {
-  "versionCode": 230,
-  "versionName": "230.0",
-  "apkUrl": "https://github.com/herugnwn569-dotcom/work-assistant/releases/download/v230/work-assistant-v230.apk",
-  "notes": "Work Assistant 230.0",
-  "fileName": "work-assistant-v230.apk",
-  "sha256": "7e897396483c61680d7ff25f8ed25898197f9dd13ca6ebafeff53d2a4d93abdf",
-  "releasedAt": "2026-12-22T06:01:54Z"
+  "versionCode": 248,
+  "versionName": "248.0",
+  "apkUrl": "https://github.com/herugnwn569-dotcom/work-assistant/releases/download/v248/work-assistant-v248.apk",
+  "notes": "Work Assistant 248.0",
+  "fileName": "work-assistant-v248.apk",
+  "sha256": "61966b53ff757fcf4b42fbbff79148f1483f1c5d19ca5080cbe94fe1d191e15e",
+  "releasedAt": "2026-12-24T12:55:18Z"
 }

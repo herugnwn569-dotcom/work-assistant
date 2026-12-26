@@ -263,8 +263,9 @@ Di iOS pengingat hanya bunyi saat halaman web terbuka.</div>
 <input id="gridCamera" type="file" accept="image/*" capture="environment" style="display:none" onchange="tambahFotoGrid(this)">
 <input id="gridFiles" type="file" accept="image/*" multiple style="display:none" onchange="tambahFotoGrid(this)">
 <div class="small" id="gridCount">Belum ada foto dipilih. Kamera bisa diketuk berulang untuk menambah foto satu-satu.</div>
-<div class="row"><button class="gold" onclick="buatGrid()">Buat Grid</button>
-<button class="red shrink" onclick="kosongkanGrid()">✖ Kosongkan</button></div>
+<div id="gridPreview" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0"></div>
+<div style="display:flex;gap:8px"><button class="gold" style="flex:1" onclick="buatGrid()">Buat Grid</button>
+<button class="red" style="width:auto;padding:13px 18px" onclick="kosongkanGrid()">✖ Kosongkan</button></div>
 <div class="card" id="gridOut">Pilih foto, lalu ketuk Buat Grid. Hasil berlatar orange bisa diunduh.</div></section>
 
 <section id="laporan" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>🧾 LAPORAN HARIAN</h2>
@@ -1096,9 +1097,15 @@ function tambahFotoGrid(input){
   let max=parseInt($("gridType").value.split("|")[0])||9;
   [...input.files].forEach(f=>{if(gridPhotos.length<max)gridPhotos.push(f)});
   input.value="";
-  $("gridCount").textContent=gridPhotos.length+" foto siap (maks "+max+"). Ketuk kamera/galeri lagi untuk menambah, atau Buat Grid.";
+  renderGridPreview();
 }
-function kosongkanGrid(){gridPhotos=[];$("gridCount").textContent="Belum ada foto dipilih. Kamera bisa diketuk berulang untuk menambah foto satu-satu.";$("gridOut").textContent="Pilih foto, lalu ketuk Buat Grid. Hasil berlatar orange bisa diunduh."}
+function renderGridPreview(){
+  let max=parseInt($("gridType").value.split("|")[0])||9;
+  $("gridCount").textContent=gridPhotos.length?gridPhotos.length+" foto siap (maks "+max+"). Ketuk kamera/galeri lagi untuk menambah, atau Buat Grid.":"Belum ada foto dipilih. Kamera bisa diketuk berulang untuk menambah foto satu-satu.";
+  $("gridPreview").innerHTML=gridPhotos.map((f,i)=>'<div style="position:relative"><img src="'+URL.createObjectURL(f)+'" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block"><span style="position:absolute;left:6px;top:6px;background:rgba(0,0,0,.65);color:#fff;font-weight:800;font-size:12px;padding:2px 8px;border-radius:99px">'+(i+1)+'</span><button onclick="hapusFotoGrid('+i+')" style="position:absolute;right:6px;top:6px;width:auto;margin:0;padding:2px 9px;border-radius:99px;background:#B71C1C;font-size:13px">✖</button></div>').join("");
+}
+function hapusFotoGrid(i){gridPhotos.splice(i,1);renderGridPreview()}
+function kosongkanGrid(){gridPhotos=[];renderGridPreview();$("gridOut").textContent="Pilih foto, lalu ketuk Buat Grid. Hasil berlatar orange bisa diunduh."}
 async function buatGrid(){
   let parts=$("gridType").value.split("|"),max=parseInt(parts[0])||9,type=parts[1]||"";
   let files=gridPhotos.slice(0,max);

@@ -6,7 +6,7 @@
 <title>Work Assistant</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#06382A,#04241B 45%,#02150F);color:#fff;padding:16px 16px 104px;min-height:100vh}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#06382A,#04241B 45%,#02150F);color:#fff;padding:12px 14px 92px;min-height:100vh}
 h1{margin:2px 0;font-size:30px}.serif{font-family:Georgia,"Times New Roman",serif}
 h2{margin:10px 0 12px;font-size:23px}h3{margin:14px 0 8px;font-size:17px;color:#F5C542}
 .sub{color:#BFE8D4;margin:2px 0 14px;line-height:1.45}.small{font-size:13px;color:#BFE8D4;line-height:1.5}
@@ -16,27 +16,28 @@ button{background:linear-gradient(90deg,#B8860B,#D97706);color:#fff;font-weight:
 button.gold{background:#F5C542;color:#14210A}button.green{background:linear-gradient(90deg,#15803D,#16A34A)}
 button.dark{background:#0C4433;color:#fff}button.red{background:linear-gradient(90deg,#B71C1C,#E53935)}
 button:disabled{opacity:.55}
-.card{background:linear-gradient(135deg,rgba(12,68,51,.92),rgba(6,35,27,.94));border:1px solid rgba(245,197,66,.35);border-radius:20px;padding:15px;margin:12px 0;white-space:pre-wrap;word-break:break-word;line-height:1.5}
+.card{background:linear-gradient(135deg,rgba(12,68,51,.92),rgba(6,35,27,.94));border:1px solid rgba(245,197,66,.35);border-radius:20px;padding:13px;margin:10px 0;white-space:pre-wrap;word-break:break-word;line-height:1.5}
+.card.compact{white-space:normal;line-height:1.35;padding:12px 14px;margin:10px 0}
 .page{display:none}.back{background:#F5C542;color:#14210A;width:auto;padding:10px 18px;border-radius:99px}
 .row{display:flex;gap:8px}.row>*{flex:1}.row .shrink{flex:0 0 auto}
 .pill{display:inline-block;padding:5px 13px;border-radius:99px;background:#16A34A;color:#fff;font-weight:800;font-size:13px}
 .pill.trial{background:#F5C542;color:#14210A}.pill.soon{background:#F5C542;color:#14210A;font-size:11px;letter-spacing:.06em}
 nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(4,36,27,.97);border:1px solid rgba(245,197,66,.4);border-radius:99px;display:flex;padding:6px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-nav div{flex:1;text-align:center;color:#BFE8D4;font-size:12px;font-weight:800;cursor:pointer;padding:9px 2px;border-radius:99px}
+nav div{flex:1;text-align:center;color:#BFE8D4;font-size:12px;font-weight:800;cursor:pointer;padding:8px 2px;border-radius:99px}
 nav div.on{background:#F5C542;color:#0A2A1E}
 .head{display:flex;align-items:center;gap:12px}.head .ttl{flex:1}
 .wm{color:#F5C542;font-weight:800;letter-spacing:.3em;font-size:12px}
-.work{font-size:31px;font-weight:800;line-height:1.05}.asst{font-size:31px;font-weight:800;line-height:1.05;color:#F5C542}
-.bee{width:84px;height:84px;border-radius:50%;border:3px solid #F5C542;background:radial-gradient(circle at 35% 30%,#FDE68A,#B8860B 70%);display:flex;align-items:center;justify-content:center;font-size:46px;flex:0 0 auto}
-.bento{display:grid;grid-template-columns:1.55fr 1fr;gap:12px}
-.bcard{border-radius:22px;padding:14px;border:1px solid rgba(245,197,66,.35);background:linear-gradient(135deg,#0C4433,#06231B);cursor:pointer;min-height:132px}
+.work{font-size:26px;font-weight:800;line-height:1.05}.asst{font-size:26px;font-weight:800;line-height:1.05;color:#F5C542}
+.bee{width:64px;height:64px;border-radius:50%;border:3px solid #F5C542;background:radial-gradient(circle at 35% 30%,#FDE68A,#B8860B 70%);display:flex;align-items:center;justify-content:center;font-size:36px;flex:0 0 auto}
+.bento{display:grid;grid-template-columns:1.55fr 1fr;gap:10px}
+.bcard{border-radius:20px;padding:12px;border:1px solid rgba(245,197,66,.35);background:linear-gradient(135deg,#0C4433,#06231B);cursor:pointer;min-height:104px}
 .bcard.bean{background:linear-gradient(135deg,#7C3A0E,#4A2408);text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.tile{background:linear-gradient(135deg,rgba(12,68,51,.92),rgba(6,35,27,.94));border:1px solid rgba(245,197,66,.32);border-radius:22px;padding:13px;cursor:pointer;min-height:112px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tile{background:linear-gradient(135deg,rgba(12,68,51,.92),rgba(6,35,27,.94));border:1px solid rgba(245,197,66,.32);border-radius:20px;padding:11px;cursor:pointer;min-height:94px}
 .tile .top{display:flex;align-items:center;gap:10px}
-.tile b{font-size:15px;line-height:1.25}.tile small{display:block;color:#BFE8D4;margin-top:9px;line-height:1.4}
-.ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px;flex:0 0 auto;box-shadow:inset 0 10px 14px rgba(255,255,255,.28)}
-.ico.big{width:56px;height:56px;font-size:31px;border-radius:17px}
+.tile b{font-size:14px;line-height:1.25}.tile small{display:block;color:#BFE8D4;margin-top:7px;font-size:12px;line-height:1.4}
+.ico{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px;flex:0 0 auto;box-shadow:inset 0 10px 14px rgba(255,255,255,.28)}
+.ico.big{width:50px;height:50px;font-size:28px;border-radius:17px}
 .g1{background:linear-gradient(180deg,#F59E0B,#D97706)}.g2{background:linear-gradient(180deg,#D97706,#92400E)}
 .g3{background:linear-gradient(180deg,#2563EB,#0EA5E9)}.g4{background:linear-gradient(180deg,#D97706,#B45309)}
 .g5{background:linear-gradient(180deg,#7C3AED,#C026D3)}.g6{background:linear-gradient(180deg,#16A34A,#059669)}
@@ -105,18 +106,18 @@ a{color:#FDE68A}
   <div class="work serif">WORK</div><div class="asst serif">ASSISTANT</div>
   <p class="sub" style="margin-bottom:0">APLIKASI PEMBANTU KERJA TOKO</p></div>
   <div class="bee">🐝</div></div>
-  <div class="card" style="display:flex;align-items:center;gap:12px">
+  <div class="card compact" style="display:flex;align-items:center;gap:12px">
     <div style="flex:1"><div style="color:#F5C542;font-weight:800;letter-spacing:.18em;font-size:12px">USER TOKO</div>
-    <div id="storeName" style="font-size:19px;font-weight:800;margin:3px 0">MEMUAT TOKO…</div>
+    <div id="storeName" style="font-size:17px;font-weight:800;margin:3px 0">MEMUAT TOKO…</div>
     <div id="storeSub" class="small">📱 iPhone Web</div></div>
     <span class="pill" id="statusPill">AKTIF</span>
   </div>
-  <div class="card" id="nextCard" onclick="go('maxdis')" style="cursor:pointer">
+  <div class="card compact" id="nextCard" onclick="go('maxdis')" style="cursor:pointer">
     <div style="color:#F5C542;font-weight:800;letter-spacing:.18em;font-size:12px">ALARM BERIKUTNYA</div>
-    <div id="nextTitle" style="font-size:17px;font-weight:800;margin:3px 0">MEMUAT…</div>
+    <div id="nextTitle" style="font-size:16px;font-weight:800;margin:3px 0">MEMUAT…</div>
     <div id="nextSub" class="small"></div>
   </div>
-  <div style="display:flex;align-items:center;margin:16px 0 10px">
+  <div style="display:flex;align-items:center;margin:12px 0 8px">
     <b style="flex:1;letter-spacing:.14em">MENU FITUR</b><span style="color:#F5C542;font-weight:800">23 FITUR</span>
   </div>
   <div class="bento">
@@ -528,7 +529,7 @@ async function logDevice(act){
       let all=await listRaw("accounts/"+uid+"/devices",50).catch(()=>[]);
       if(all.length>=15){deviceLimitHit=true;return}
     }
-    let body={name:fvStr("iPhone Web"),model:fvStr("Web iOS"),lastSeen:fvInt(Date.now()),activity:fvStr(act)};
+    let body={name:fvStr(/Android/i.test(navigator.userAgent)?"Android Web":/iPhone|iPad/i.test(navigator.userAgent)?"iPhone Web":"Web"),model:fvStr(/Android/i.test(navigator.userAgent)?"Web Android":"Web iOS"),lastSeen:fvInt(Date.now()),activity:fvStr(act)};
     if(!existing||!N(existing,"firstSeen"))body.firstSeen=fvInt(Date.now());
     await patchDoc("devices/"+deviceId(),body);
   }catch(e){}
@@ -555,7 +556,7 @@ async function show(){
     try{let df=await doc("devices/"+deviceId());if(df&&N(df,"locked")>0)locked=true}catch(e){}
   }
   $("storeName").textContent=storeName.toUpperCase();
-  $("storeSub").textContent="📱 iPhone Web • "+(locked?"BELUM AKTIF":isTrial?"TRIAL BERJALAN":"AKTIF");
+  $("storeSub").textContent="📱 "+(/Android/i.test(navigator.userAgent)?"Android Web":/iPhone|iPad/i.test(navigator.userAgent)?"iPhone Web":"Web")+" • "+(locked?"BELUM AKTIF":isTrial?"TRIAL BERJALAN":"AKTIF");
   let pill=$("statusPill");pill.textContent=locked?"TERKUNCI":isTrial?"TRIAL":"AKTIF";
   pill.className="pill"+(isTrial||locked?" trial":"");
   if(locked){

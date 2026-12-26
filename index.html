@@ -208,18 +208,18 @@ Di iOS pengingat hanya bunyi saat halaman web terbuka.</div>
 <div class="tblwrap" id="jadwalData">Memuat…</div>
 <div class="card" id="jadwalNote" style="display:none"></div>
 <h3>Upload Foto Jadwal</h3>
-<div class="card" id="jadwalAiNote">Foto jadwal hanya dibaca bila kamu mengisi API key AI milikmu sendiri di WORKER ASSISTANT. Tanpa key, web tidak mengarang isi foto — jadwal tetap bisa diubah manual dengan mengetuk sel tabel (Mode Edit di Android hanya pembuat akun).</div>
+<div class="card" id="jadwalAiNote">Foto jadwal dibaca AI sesuai isi foto, hasilnya diminta konfirmasi dulu sebelum disimpan. Jadwal juga tetap bisa diubah manual dengan mengetuk sel tabel.</div>
 <input id="jadwalFoto" type="file" accept="image/*" multiple>
-<button class="dark" onclick="bacaFotoJadwal()">📷 Baca Foto Jadwal dengan AI Saya</button>
+<button class="dark" onclick="bacaFotoJadwal()">📷 Baca Foto Jadwal</button>
 </section>
 
 <section id="kebersihan" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>🧹 JADWAL KEBERSIHAN</h2>
 <div class="card" id="kebersihanData">Memuat…</div>
 <div id="kebersihanCheck"></div>
 <h3>Upload Foto Jadwal Kebersihan</h3>
-<div class="card">Foto hanya dibaca bila kamu mengisi API key AI milikmu sendiri di WORKER ASSISTANT. Tanpa key, web tidak mengarang isi foto.</div>
+<div class="card">Foto dibaca AI sesuai isi foto, hasilnya diminta konfirmasi dulu sebelum disimpan.</div>
 <input id="kebersihanFoto" type="file" accept="image/*" multiple>
-<button class="dark" onclick="bacaFotoKebersihan()">📷 Baca Foto dengan AI Saya</button>
+<button class="dark" onclick="bacaFotoKebersihan()">📷 Baca Foto</button>
 </section>
 
 <section id="admin" class="page"><button class="back" id="adminBack" onclick="go('home')">⬅️ Kembali</button><h2 id="adminTitle">📣 INFO ADMIN</h2>
@@ -248,12 +248,7 @@ Di iOS pengingat hanya bunyi saat halaman web terbuka.</div>
 <div class="card" id="memberData">Memuat…</div></section>
 
 <section id="worker" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>🤖 WORKER ASSISTANT</h2>
-<div class="card">Di versi web, Tanya AI memakai API key milikmu sendiri supaya kunci tidak ditanam di web publik. Key hanya tersimpan di HP ini (localStorage), tidak dikirim ke server Work Assistant.</div>
-<select id="aiProvider"><option value="groq">Groq</option><option value="openrouter">OpenRouter</option></select>
-<input id="aiKey" type="password" placeholder="API key milikmu sendiri" autocomplete="off">
-<input id="aiModel" placeholder="Model (boleh dikosongkan)">
-<div class="row"><button class="green" onclick="saveAiKey()">💾 Simpan Key di HP Ini</button><button class="dark" onclick="clearAiKey()">Hapus Key</button></div>
-<div class="small" id="aiKeyInfo"></div>
+<div class="card">WORKER ASSISTANT siap membantu. Tanya apa saja tentang toko dan aplikasi.</div>
 <div class="chatbox" id="workerChat"></div>
 <textarea id="workerInput" rows="3" placeholder="Tanya apa saja tentang toko / aplikasi…"></textarea>
 <button class="gold" onclick="workerSend()">KIRIM KE WORKER ASSISTANT</button></section>
@@ -366,7 +361,7 @@ Harga akses semua fitur RP. 50.000, 1 akun untuk 1 toko, maks 15 HP seakun. Tria
 
 Fitur: MAXDIS alarm rumus QTY (JAM NORMAL / 1 JAM LEBIH AWAL / 🏪 Toko 24 Jam 03.00), BEANSPOT LAPORAN COFFE DAY Senin/Rabu/Jum'at, MONITORING IKT, SO RAWAN HILANG, CATATAN, KAS TOKO, JADWAL, JADWAL KEBERSIHAN, INFO ADMIN, NEW MEMBER SCAN, WORKER ASSISTANT, GRID FOTO, LAPORAN HARIAN, FORMAT LAPORAN, CHAT SERVER, INPUT FORCE MAJEUR, RECIPE BEANSPOT + Pesanan Customer, TIMER, STOPWATCH, PENGATURAN. ALARM/PENGINGAT/JADWAL alarm: COMING SOON.
 
-Di web iOS: alarm hanya bunyi saat halaman terbuka; gambar Equipment/Layout/Menubook/Form Ceklist + Download Lengkap File ada di APK; Tanya AI memakai API key milik pengguna sendiri.
+Di web iOS: alarm hanya bunyi saat halaman terbuka; gambar Equipment/Layout/Menubook/Form Ceklist + Download Lengkap File ada di APK; WORKER ASSISTANT dan baca foto langsung bisa dipakai sesudah login akun aktif/trial.
 
 Bantuan: bot KALADIGITALSUPORT https://t.me/HyprstynAutoReplyBot
 © Hyprstyn</div>
@@ -772,7 +767,6 @@ function paintSettings(){
   [["maxdisNotifBtn","maxdis"],["maxdisNotifBtn2","maxdis"],["beanNotifBtn","bean"],["beanNotifBtn2","bean"]].forEach(([id,k])=>{
     let el=$(id);if(el){el.textContent=notifOn(k)?"ON":"OFF";el.className=notifOn(k)?"green":"dark"}
   });
-  paintAiInfo();
 }
 /* ---- BEANSPOT / LAPORAN ---- */
 const RTD_TIMES=["09.30","12.30","15.30","18.30","21.30"];
@@ -1163,46 +1157,23 @@ async function sendQa(){
   if(ok){$("qa").value="";buktiBase64="";$("buktiPreview").style.display="none"}
 }
 function toggleInfo(){let b=$("infoApp");b.style.display=b.style.display==="none"?"block":"none"}
-/* ---- WORKER ASSISTANT + VISION (key milik pengguna) ---- */
-function aiConfig(){
-  return{provider:localStorage.getItem("wa_ai_provider")||"groq",
-    key:localStorage.getItem("wa_ai_key")||"",
-    model:localStorage.getItem("wa_ai_model")||""};
-}
-function paintAiInfo(){
-  let c=aiConfig(),el=$("aiKeyInfo");if(!el)return;
-  $("aiProvider").value=c.provider;$("aiModel").value=c.model;
-  el.textContent=c.key?"✅ API key tersimpan di HP ini. WORKER ASSISTANT dan baca foto jadwal siap dipakai.":"Belum ada API key. Isi key milikmu sendiri lalu ketuk Simpan Key di HP Ini.";
-}
-function saveAiKey(){
-  localStorage.setItem("wa_ai_provider",$("aiProvider").value);
-  localStorage.setItem("wa_ai_key",$("aiKey").value.trim());
-  localStorage.setItem("wa_ai_model",$("aiModel").value.trim());
-  $("aiKey").value="";paintAiInfo();alert("API key tersimpan di HP ini saja");
-}
-function clearAiKey(){localStorage.removeItem("wa_ai_key");paintAiInfo();alert("API key di HP ini dihapus")}
-function aiEndpoint(provider){
-  return provider==="openrouter"?"https://openrouter.ai/api/v1/chat/completions":"https://api.groq.com/openai/v1/chat/completions";
-}
-function aiDefaultModel(provider,vision){
-  if(vision)return provider==="openrouter"?"openrouter/free":"qwen/qwen3.8-27b";
-  return provider==="openrouter"?"openrouter/free":"llama-3.3-70b-versatile";
+/* ---- WORKER ASSISTANT + VISION (jalur server aman) ---- */
+const AI_SERVER="https://work-assistant-ai.arch20680.workers.dev";
+async function aiServer(path,payload){
+  await refreshToken();
+  let r=await fetch(AI_SERVER+path,{method:"POST",
+    headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
+    body:JSON.stringify(payload)});
+  let d=null;try{d=await r.json()}catch(e){}
+  if(!r.ok||!d||!d.ok)throw new Error((d&&d.error)||"AI sedang sibuk, coba lagi sebentar lagi.");
+  return d.answer;
 }
 async function aiChat(messages,vision){
-  let c=aiConfig();
-  if(!c.key)throw new Error("NOKEY");
-  let model=c.model||aiDefaultModel(c.provider,vision);
-  let r=await fetch(aiEndpoint(c.provider),{method:"POST",
-    headers:{Authorization:"Bearer "+c.key,"Content-Type":"application/json"},
-    body:JSON.stringify({model,messages})});
-  let d=await r.json();
-  if(!r.ok)throw new Error("AI menolak permintaan ("+r.status+"). Cek key/model kamu.");
-  return (d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||"(jawaban kosong)";
+  return aiServer("/chat",{messages});
 }
 let workerHistory=[];
 async function workerSend(){
   let q=$("workerInput").value.trim();if(!q)return;
-  if(!aiConfig().key)return alert("Isi API key milikmu sendiri dulu di atas, lalu ketuk Simpan Key di HP Ini.");
   $("workerChat").innerHTML+='<div class="bubble mine"><div class="meta">KAMU</div>'+esc(q)+"</div>";
   $("workerInput").value="";window.scrollTo(0,document.body.scrollHeight);
   workerHistory.push({role:"user",content:q});
@@ -1212,19 +1183,18 @@ async function workerSend(){
     workerHistory.push({role:"assistant",content:ans});
     $("workerChat").innerHTML+='<div class="bubble"><div class="meta">WORKER ASSISTANT</div>'+esc(ans)+"</div>";
   }catch(e){
-    $("workerChat").innerHTML+='<div class="bubble"><div class="meta">WORKER ASSISTANT</div>'+esc(e.message==="NOKEY"?"Isi API key milikmu sendiri dulu ya.":e.message)+"</div>";
+    $("workerChat").innerHTML+='<div class="bubble"><div class="meta">WORKER ASSISTANT</div>'+esc(e.message)+"</div>";
   }
   window.scrollTo(0,document.body.scrollHeight);
 }
 async function visionRead(files,promptText){
-  if(!aiConfig().key){alert("Foto hanya bisa dibaca bila kamu mengisi API key AI milikmu sendiri di WORKER ASSISTANT. Web tidak mengarang isi foto.");return null}
   if(!files.length){alert("Pilih foto dulu ya");return null}
-  let content=[{type:"text",text:promptText}];
+  let answers=[];
   for(let f of files.slice(0,2)){
     let url=await compressImageFile(f,1400,.8);
-    content.push({type:"image_url",image_url:{url}});
+    answers.push(await aiServer("/vision",{prompt:promptText,imageBase64:url}));
   }
-  return aiChat([{role:"user",content}],true);
+  return answers.join("\n");
 }
 function extractJson(text){
   let m=String(text).match(/\{[\s\S]*\}/);if(!m)return null;

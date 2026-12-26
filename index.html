@@ -258,8 +258,13 @@ Di iOS pengingat hanya bunyi saat halaman web terbuka.</div>
 <option value="9|KEBERSIHAN">GRID KEBERSIHAN (maks 9)</option><option value="9|FOKUS MARKETING">GRID FOKUS MARKETING (maks 9)</option>
 <option value="16|BEBAS">GRID BEBAS (maks 16)</option></select>
 <input id="gridTitle" placeholder="Judul hasil grid (BEBAS: text custom)">
-<input id="gridFiles" type="file" accept="image/*" multiple>
-<button class="gold" onclick="buatGrid()">Buat Grid</button>
+<div class="row"><button class="green" onclick="document.getElementById('gridCamera').click()">📷 Ambil dari Kamera</button>
+<button class="dark" onclick="document.getElementById('gridFiles').click()">🖼️ Pilih dari Galeri</button></div>
+<input id="gridCamera" type="file" accept="image/*" capture="environment" style="display:none" onchange="tambahFotoGrid(this)">
+<input id="gridFiles" type="file" accept="image/*" multiple style="display:none" onchange="tambahFotoGrid(this)">
+<div class="small" id="gridCount">Belum ada foto dipilih. Kamera bisa diketuk berulang untuk menambah foto satu-satu.</div>
+<div class="row"><button class="gold" onclick="buatGrid()">Buat Grid</button>
+<button class="red shrink" onclick="kosongkanGrid()">✖ Kosongkan</button></div>
 <div class="card" id="gridOut">Pilih foto, lalu ketuk Buat Grid. Hasil berlatar orange bisa diunduh.</div></section>
 
 <section id="laporan" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>🧾 LAPORAN HARIAN</h2>
@@ -1086,10 +1091,18 @@ async function memberAdd(){
   if(ok){$("memberNama").value="";loadMemberWeb()}
 }
 /* ---- GRID FOTO ---- */
+let gridPhotos=[];
+function tambahFotoGrid(input){
+  let max=parseInt($("gridType").value.split("|")[0])||9;
+  [...input.files].forEach(f=>{if(gridPhotos.length<max)gridPhotos.push(f)});
+  input.value="";
+  $("gridCount").textContent=gridPhotos.length+" foto siap (maks "+max+"). Ketuk kamera/galeri lagi untuk menambah, atau Buat Grid.";
+}
+function kosongkanGrid(){gridPhotos=[];$("gridCount").textContent="Belum ada foto dipilih. Kamera bisa diketuk berulang untuk menambah foto satu-satu.";$("gridOut").textContent="Pilih foto, lalu ketuk Buat Grid. Hasil berlatar orange bisa diunduh."}
 async function buatGrid(){
   let parts=$("gridType").value.split("|"),max=parseInt(parts[0])||9,type=parts[1]||"";
-  let files=[...$("gridFiles").files].slice(0,max);
-  if(!files.length)return alert("Pilih foto dulu");
+  let files=gridPhotos.slice(0,max);
+  if(!files.length)return alert("Pilih foto dulu dari kamera atau galeri");
   let imgs=await Promise.all(files.map(f=>new Promise(res=>{let i=new Image();i.onload=()=>res(i);i.src=URL.createObjectURL(f)})));
   let cols=Math.ceil(Math.sqrt(imgs.length)),rows=Math.ceil(imgs.length/cols),S2=600,gap=26,headH=150;
   let c=document.createElement("canvas");

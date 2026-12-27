@@ -1,0 +1,124 @@
+rules_version = '2';
+// Work Assistant — Firestore Rules diperkeras (perbaikan temuan Tinggi T1,
+// audit 28 Des 2026). Berangkat dari Rules panduan 15 Des 2026.
+// Inti perubahan: pemilik akun TIDAK bisa lagi mengubah field aktivasi/
+// kunci sendiri; trial hanya sekali maks 24 jam dari waktu server;
+// QR aktivasi hanya Super Admin yang bisa menulis, semua akun login
+// (termasuk yang masih terkunci) bisa membaca.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.uid == 'iiisAALXFqg5BmGBnrTBB4CtQXq2';
+    }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    // proof foto/file chat: base64 murni atau penanda parts:N, ada batas ukuran
+    function proofOk(data) {
+      return !('proof' in data)
+        || (data.proof is string
+            && data.proof.size() <= 900000
+            && (data.proof == ''
+                || data.proof.matches('parts:[0-9]{1,2}')
+                || data.proof.matches('[A-Za-z0-9+/]+={0,2}')));
+    }
+    function kategoriStoresOk(data) {
+      return !('kategori' in data)
+        || data.kategori in ['CHAT SERVER', 'CHAT PART', 'CHAT DIHAPUS',
+                             'CHAT PART DIHAPUS', 'PROFILE'];
+    }
+
+    // ---------- Dokumen akun ----------
+    match /accounts/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      // Daftar akun baru: belum aktif, trial belum jalan.
+      allow create: if isAdmin() || (isOwner(uid)
+        && request.resource.data.get('activated', 0) == 0
+        && request.resource.data.get('locked', 0) == 0
+        && request.resource.data.get('trialUntil', 0) == 0);
+      allow update: if isAdmin() || (isOwner(uid)
+        // aktivasi & kunci akun hanya Super Admin
+        && request.resource.data.get('activated', 0)
+             == resource.data.get('activated', 0)
+        && request.resource.data.get('locked', 0)
+             == resource.data.get('locked', 0)
+        && request.resource.data.get('blockedUntil', 0)
+             == resource.data.get('blockedUntil', 0)
+        // trial: tidak berubah, ATAU transisi sekali dari 0 ke
+        // maks 24 jam (+10 menit toleransi jam) dari waktu server,
+        // dan trialDevice wajib terisi pada transisi itu
+        && (
+          (request.resource.data.get('trialUntil', 0)
+             == resource.data.get('trialUntil', 0)
+           && request.resource.data.get('trialDevice', '')
+             == resource.data.get('trialDevice', ''))
+          ||
+          (resource.data.get('trialUntil', 0) == 0
+           && request.resource.data.get('trialUntil', 0) is int
+           && request.resource.data.get('trialUntil', 0)
+                > request.time.toMillis()
+           && request.resource.data.get('trialUntil', 0)
+                <= request.time.toMillis() + 24 * 60 * 60 * 1000 + 600000
+           && request.resource.data.get('trialDevice', '') is string
+           && request.resource.data.get('trialDevice', '').size() > 0)
+        )
+        // pembuat akun hanya boleh diisi saat masih kosong
+        && (request.resource.data.get('creatorDevice', '')
+              == resource.data.get('creatorDevice', '')
+            || resource.data.get('creatorDevice', '') == ''));
+      allow delete: if isAdmin();
+
+      // ---------- Perangkat (maks 15 HP tetap dijaga aplikasi) ----------
+      match /devices/{deviceId} {
+        allow get, list: if isOwner(uid) || isAdmin();
+        allow create: if isAdmin() || (isOwner(uid)
+          && request.resource.data.get('locked', 0) == 0);
+        allow update: if isAdmin() || (isOwner(uid)
+          // kunci HP hanya Super Admin; firstSeen tidak bisa dimundurkan
+          && request.resource.data.get('locked', 0)
+               == resource.data.get('locked', 0)
+          && (request.resource.data.get('firstSeen', 0)
+                == resource.data.get('firstSeen', 0)
+              || resource.data.get('firstSeen', 0) == 0));
+        // hapus perangkat hanya admin, supaya batas 15 HP tidak
+        // diakali dengan menghapus HP lama dari REST
+        allow delete: if isAdmin();
+      }
+
+      // ---------- Subkoleksi data toko (jadwal, kas, aduan, dll) ----------
+      match /{coll}/{docId} {
+        allow read, write: if (isOwner(uid) || isAdmin())
+          && coll != 'devices';
+      }
+    }
+
+    // ---------- QR aktivasi: ditulis admin, dibaca semua akun login ----------
+    match /stores/aktivasi-qr {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---------- Koleksi bersama: chat SEMUA AKUN, profil, klaim nama ----------
+    match /stores/{store} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.get('uid', '') == request.auth.uid
+        && kategoriStoresOk(request.resource.data)
+        && proofOk(request.resource.data);
+      allow update: if isAdmin() || (signedIn()
+        && resource.data.get('uid', '') == request.auth.uid
+        && request.resource.data.get('uid', '') == request.auth.uid
+        && kategoriStoresOk(request.resource.data)
+        && proofOk(request.resource.data));
+      allow delete: if isAdmin() || (signedIn()
+        && resource.data.get('uid', '') == request.auth.uid);
+    }
+
+    // ---------- Info versi aplikasi ----------
+    match /appinfo/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

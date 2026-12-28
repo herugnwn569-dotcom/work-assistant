@@ -84,7 +84,7 @@ a{color:#FDE68A}
 <div id="login">
   <div class="head"><div class="ttl"><div class="wm">HYPRSTYN</div>
   <div class="work serif">WORK</div><div class="asst serif">ASSISTANT</div>
-  <p class="sub">APLIKASI PEMBANTU KERJA TOKO<br>Versi Web iOS • Web v249</p></div>
+  <p class="sub">APLIKASI PEMBANTU KERJA TOKO<br>Versi Web iOS • Web v250</p></div>
   <div class="bee">🐝</div></div>
   <div class="card">Masuk dengan akun toko yang sama seperti di aplikasi Android. Data toko tersinkron antar HP dan web ini.</div>
   <input id="email" type="email" placeholder="Email akun toko" autocomplete="username">
@@ -133,7 +133,7 @@ a{color:#FDE68A}
     </div>
   </div>
   <div class="grid" id="featureGrid"></div>
-  <p class="small" style="margin-top:14px">Versi Web iOS • Web v249 • Hyprstyn. Alarm jadwal di web hanya bunyi saat halaman ini terbuka (batasan iOS) — alarm layar penuh tetap di aplikasi Android.</p>
+  <p class="small" style="margin-top:14px">Versi Web iOS • Web v250 • Hyprstyn. Alarm jadwal di web hanya bunyi saat halaman ini terbuka (batasan iOS) — alarm layar penuh tetap di aplikasi Android.</p>
 </section>
 
 <section id="maxdis" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>⏰ MAXDIS</h2>
@@ -161,7 +161,7 @@ Senin, Rabu, Jum'at
 Di iOS pengingat hanya bunyi saat halaman web terbuka.</div>
 <div class="switchrow"><span>🔔 NOTIFIKASI BEANSPOT</span><button id="beanNotifBtn" onclick="toggleNotif('bean')">ON</button></div>
 <div class="card" id="rtd">Memuat RTD…</div>
-<label class="small">Target RTD</label><input id="rtdTarget" type="number" value="130" placeholder="Target RTD">
+<label class="small">Target RTD</label><input id="rtdTarget" type="number" value="130" placeholder="Target RTD"><div class="small" id="rtdEditNote"></div>
 <div id="rtdInputs"></div>
 <button class="gold" onclick="saveRtd()">💾 Simpan Laporan RTD</button>
 <button class="dark" onclick="copyText(beanspotReport(),'Laporan BeanSpot tersalin')">📋 Salin LAPORAN COFFE DAY</button>
@@ -179,7 +179,7 @@ Di iOS pengingat hanya bunyi saat halaman web terbuka.</div>
 <input id="soPetugas" placeholder="Nama petugas">
 <div class="card" id="soSummary">Memuat SO…</div>
 <div class="row"><button class="dark" onclick="soMinus()">⚠️ Minus</button><button class="dark" onclick="soCopy()">📋 Salin Report</button></div>
-<button class="dark" onclick="soEditToggle()">✏️ Edit Barang Tambahan</button>
+<div class="small" id="soEditNote"></div><button class="dark" id="soEditBtn" onclick="soEditToggle()">✏️ Edit Barang Tambahan</button>
 <div id="soEditBox" style="display:none" class="card">
 <input id="soNewPlu" inputmode="numeric" placeholder="PLU barang baru"><input id="soNewName" placeholder="Nama barang baru">
 <button class="green" onclick="soAddCustom()">＋ Tambah Barang</button>
@@ -197,20 +197,20 @@ Di iOS pengingat hanya bunyi saat halaman web terbuka.</div>
 <h3>Tambah Pemasukan / Pengeluaran</h3>
 <input id="kasNama" placeholder="Keterangan"><input id="kasJumlah" type="number" placeholder="Jumlah (Rp)">
 <input id="kasTanggal" type="date">
-<div class="row"><button class="green" onclick="kasAdd('in')">＋ PEMASUKAN</button><button class="red" onclick="kasAdd('out')">－ PENGELUARAN</button></div>
+<div class="small" id="kasEditNote"></div><div class="row"><button class="green" id="kasAddIn" onclick="kasAdd('in')">＋ PEMASUKAN</button><button class="red" id="kasAddOut" onclick="kasAdd('out')">－ PENGELUARAN</button></div>
 <div id="kasRows"></div>
 <button class="dark" onclick="copyText(kasReportText(),'Laporan KAS tersalin')">📋 Salin Laporan KAS</button>
-<div class="small">Di aplikasi Android, KAS TOKO hanya diubah pembuat akun.</div></section>
+</section>
 
 <section id="jadwal" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>🗓️ JADWAL</h2>
 <div class="row"><button class="dark" onclick="jadwalNav(-1)">◀ Bulan Lalu</button><button class="dark" onclick="jadwalNav(1)">Bulan Depan ▶</button></div>
 <p class="sub" id="jadwalTitle">Geser ke samping untuk tanggal berikutnya. Kode: S/P/O/C/P10/DC/L/Pb.</p>
-<div class="tblwrap" id="jadwalData">Memuat…</div>
+<div class="small" id="jadwalEditNote"></div><div class="tblwrap" id="jadwalData">Memuat…</div>
 <div class="card" id="jadwalNote" style="display:none"></div>
 <h3>Upload Foto Jadwal</h3>
 <div class="card" id="jadwalAiNote">Foto jadwal dibaca AI sesuai isi foto, hasilnya diminta konfirmasi dulu sebelum disimpan. Jadwal juga tetap bisa diubah manual dengan mengetuk sel tabel.</div>
 <input id="jadwalFoto" type="file" accept="image/*" multiple>
-<button class="dark" onclick="bacaFotoJadwal()">📷 Baca Foto Jadwal</button>
+<button class="dark" id="jadwalFotoBtn" onclick="bacaFotoJadwal()">📷 Baca Foto Jadwal</button>
 </section>
 
 <section id="kebersihan" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>🧹 JADWAL KEBERSIHAN</h2>
@@ -219,7 +219,7 @@ Di iOS pengingat hanya bunyi saat halaman web terbuka.</div>
 <h3>Upload Foto Jadwal Kebersihan</h3>
 <div class="card">Foto dibaca AI sesuai isi foto, hasilnya diminta konfirmasi dulu sebelum disimpan.</div>
 <input id="kebersihanFoto" type="file" accept="image/*" multiple>
-<button class="dark" onclick="bacaFotoKebersihan()">📷 Baca Foto</button>
+<button class="dark" id="kebersihanFotoBtn" onclick="bacaFotoKebersihan()">📷 Baca Foto</button>
 </section>
 
 <section id="admin" class="page"><button class="back" id="adminBack" onclick="go('home')">⬅️ Kembali</button><h2 id="adminTitle">📣 INFO ADMIN</h2>
@@ -350,7 +350,7 @@ Fitur ini belum aktif, sama seperti di aplikasi Android.</div></section>
 <div class="card" id="swLaps">Belum ada putaran.</div></section>
 
 <section id="atur" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>⚙️ PENGATURAN</h2>
-<div class="card"><b>Work Assistant Web v249</b>
+<div class="card"><b>Work Assistant Web v250</b>
 Versi Web iOS • Hyprstyn
 Alarm layar penuh hanya di aplikasi Android; alarm web bunyi saat halaman terbuka.</div>
 <div class="switchrow"><span>🔔 NOTIFIKASI MAXDIS</span><button id="maxdisNotifBtn2" onclick="toggleNotif('maxdis')">ON</button></div>
@@ -360,7 +360,7 @@ Alarm layar penuh hanya di aplikasi Android; alarm web bunyi saat halaman terbuk
 <div class="card" id="infoApp" style="display:none">ℹ️ INFORMASI APLIKASI
 
 Work Assistant — aplikasi pembantu kerja toko.
-Versi Web iOS: Web v249 (mengikuti APK v249).
+Versi Web iOS: Web v250 (mengikuti APK v250).
 Pembuat: Hyprstyn.
 
 Harga akses semua fitur RP. 50.000, 1 akun untuk 1 toko, maks 15 HP seakun. Trial 24 jam sekali per perangkat. Data antar-akun terpisah total, akun baru mulai kosong.
@@ -389,7 +389,68 @@ const KEY="AIzaSyAlLUkggX0SQBzLnRkQzVtp0-CPR85ZgKg",PROJ="work-assistant-kala";
 let token=localStorage.getItem("wa_token")||"",uid=localStorage.getItem("wa_uid")||"",refresh=localStorage.getItem("wa_refresh")||"";
 const $=id=>document.getElementById(id);
 let locked=false,storeName="",isTrial=false,accountFields=null;
+// Hak edit perangkat pembuat: null=cek belum selesai (edit terkunci),
+// true=perangkat pembuat akun ini, false=perangkat lain seakun (lihat saja
+// untuk Jadwal/KAS TOKO/barang tambahan SO/target laporan).
+let canEditCreator=null,loadedRtdTarget=130;
+// Offset jam server (header Date) agar trial tidak bisa diperpanjang
+// dengan memundurkan jam perangkat. Disimpan untuk pemakaian offline.
+let serverOffsetMs=0,serverOffsetFresh=false;
+try{let so=JSON.parse(localStorage.getItem("wa_server_offset")||"null");
+  if(so&&isFinite(so.offset))serverOffsetMs=Number(so.offset)}catch(e){}
+function noteServerDate(r){
+  try{let d=r&&r.headers&&r.headers.get("Date");
+    if(d){let t=Date.parse(d);
+      if(isFinite(t)){serverOffsetMs=t-Date.now();serverOffsetFresh=true;
+        try{localStorage.setItem("wa_server_offset",
+          JSON.stringify({offset:serverOffsetMs,at:Date.now()}))}catch(e){}}}}
+  catch(e){}
+}
+function nowServer(){return Date.now()+serverOffsetMs}
+async function syncServerTime(){
+  try{let ctl=new AbortController();let tm=setTimeout(()=>ctl.abort(),2500);
+    let r=await fetch(AI_SERVER+"/health",{signal:ctl.signal});
+    clearTimeout(tm);noteServerDate(r);}catch(e){}
+}
+function creatorGateNote(){
+  if(canEditCreator===null)return "Memeriksa hak edit perangkat ini…";
+  if(canEditCreator)return "";
+  return "Perangkat ini hanya bisa melihat bagian ini. Perubahan hanya bisa dari perangkat pembuat akun toko.";
+}
+function requireCreator(){
+  if(canEditCreator===true)return true;
+  alert(canEditCreator===null
+    ?"Hak edit perangkat ini masih diperiksa, tunggu sebentar lalu coba lagi ya."
+    :"Bagian ini hanya bisa diubah dari perangkat pembuat akun toko. Perangkat ini bisa melihat datanya.");
+  return false;
+}
+function paintCreatorGate(){
+  let dis=canEditCreator!==true,note=creatorGateNote();
+  [["rtdEditNote"],["soEditNote"],["kasEditNote"],["jadwalEditNote"]]
+    .forEach(([id])=>{let el=$(id);if(el)el.textContent=note});
+  ["rtdTarget","kasAddIn","kasAddOut","kasNama","kasJumlah","kasTanggal",
+   "soEditBtn","jadwalFoto","jadwalFotoBtn","kebersihanFoto","kebersihanFotoBtn"]
+    .forEach(id=>{let el=$(id);if(el)el.disabled=dis});
+  if(dis&&$("soEditBox"))$("soEditBox").style.display="none";
+}
+// Kosongkan semua cache per akun (chat, foto chat, draf, data toko di
+// memori) supaya sisa akun lama tidak tampil sesudah logout/ganti akun.
+function clearAccountCaches(){
+  chatProofCache={};chatSig="";chatReply=null;chatLastDocs={};
+  workerHistory=[];buktiBase64="";jadwalDataCache=null;
+  kasDataCache={in:[],out:[]};soCustom=[];memberRows=[];
+  accountFields=null;canEditCreator=null;storeName="";isTrial=false;
+  ["chatList","workerChat","kasRows","soList","jadwalData","kebersihanCheck"]
+    .forEach(id=>{let el=$(id);if(el)el.innerHTML=""});
+  ["chatInput","qa","qaJudul","lapEdit","note"].forEach(id=>{
+    let el=$(id);if(el)el.value=""});
+  ["chatFile","buktiFile"].forEach(id=>{let el=$(id);if(el)el.value=""});
+  let bp=$("buktiPreview");if(bp)bp.style.display="none";
+  let rb=$("chatReplyBox");if(rb)rb.style.display="none";
+}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const validB64=(s,max)=>typeof s==="string"&&s.length>0&&s.length<=(max||30000000)&&/^[A-Za-z0-9+/]+={0,2}$/.test(s);
+const validDocId=s=>typeof s==="string"&&/^[A-Za-z0-9_-]{1,200}$/.test(s);
 function jakartaNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Jakarta"}))}
 function today(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta"}).format(new Date())}
 function fmtDateID(dstr){try{return new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"long",year:"numeric"}).format(new Date(dstr+"T12:00:00+07:00"))}catch(e){return dstr}}
@@ -402,6 +463,7 @@ const fvDbl=v=>({doubleValue:Number(v)||0});
 function fsBase(){return "https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/"}
 async function fsFetch(path,opts,retry=true){
   let r=await fetch(fsBase()+path,Object.assign({},opts,{headers:Object.assign({Authorization:"Bearer "+token,"Content-Type":"application/json"},(opts&&opts.headers)||{})}));
+  noteServerDate(r);
   if(r.status===401&&retry){await refreshToken();return fsFetch(path,opts,false)}
   return r;
 }
@@ -413,11 +475,19 @@ async function patchDoc(path,fields,mask){
   let r=await fsFetch("accounts/"+uid+"/"+path+q,{method:"PATCH",body:JSON.stringify({fields})});
   return r.ok;
 }
-async function patchRaw(path,fields,mask){
+async function patchRawStatus(path,fields,mask){
   if(!mask||!mask.length)mask=Object.keys(fields);
   let q="?"+mask.map(m=>"updateMask.fieldPaths="+encodeURIComponent(m)).join("&");
   let r=await fsFetch(path+q,{method:"PATCH",body:JSON.stringify({fields})});
-  return r.ok;
+  return r.status;
+}
+async function patchRaw(path,fields,mask){
+  return (await patchRawStatus(path,fields,mask))<300;
+}
+async function docRawStatus(path){
+  let r=await fsFetch(path);
+  if(!r.ok)return{status:r.status,fields:null};
+  let d=await r.json();return{status:r.status,fields:d.fields||{}};
 }
 async function deleteRaw(path){let r=await fsFetch(path,{method:"DELETE"});return r.ok}
 async function listRaw(path,pageSize){
@@ -475,7 +545,7 @@ async function authPost(path,body){
 async function login(){
   try{
     let d=await authPost("accounts:signInWithPassword",{email:$("email").value.trim(),password:$("pass").value,returnSecureToken:true});
-    token=d.idToken;uid=d.localId;refresh=d.refreshToken;
+    token=d.idToken;if(uid&&uid!==d.localId)clearAccountCaches();uid=d.localId;refresh=d.refreshToken;
     localStorage.setItem("wa_token",token);localStorage.setItem("wa_uid",uid);localStorage.setItem("wa_refresh",refresh);
     show();
   }catch(e){$("msg").textContent="Gagal masuk: "+e.message}
@@ -485,7 +555,7 @@ async function daftar(){
   if(!toko)return alert("Isi NAMA TOKO dulu ya");
   try{
     let d=await authPost("accounts:signUp",{email:$("email").value.trim(),password:$("pass").value,returnSecureToken:true});
-    token=d.idToken;uid=d.localId;refresh=d.refreshToken;
+    token=d.idToken;if(uid&&uid!==d.localId)clearAccountCaches();uid=d.localId;refresh=d.refreshToken;
     localStorage.setItem("wa_token",token);localStorage.setItem("wa_uid",uid);localStorage.setItem("wa_refresh",refresh);
     let namaNorm=toko.toUpperCase().replace(/\s+/g," ").trim();
     let claimKey=namaNorm.replace(/[^A-Z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -517,6 +587,7 @@ async function refreshToken(){
   }catch(e){}
 }
 function logout(){
+  clearAccountCaches();chatClose();
   ["wa_token","wa_uid","wa_refresh"].forEach(k=>localStorage.removeItem(k));
   location.reload();
 }
@@ -536,6 +607,7 @@ async function logDevice(act){
   }catch(e){}
 }
 async function show(){
+  canEditCreator=null;paintCreatorGate();
   $("login").style.display="none";$("app").style.display="block";
   renderHome();paintSettings();paintSched();renderLorong();updateNextAlarm();
   await logDevice("Login lewat Web iOS");
@@ -546,13 +618,30 @@ async function show(){
   lorongs=lsGet("lorongs",null);
   if(!Array.isArray(lorongs)||!lorongs.length)lorongs=[{name:"LORONG 1",qty:"",div:10},{name:"LORONG 2",qty:"",div:10},{name:"LORONG 3",qty:"",div:10}];
   renderLorong();
+  await syncServerTime();
   try{
     let f=await doc("");accountFields=f;
     let activated=f&&N(f,"activated")>0;
-    isTrial=!activated&&f&&N(f,"trialUntil")>Date.now();
+    // Trial dibandingkan ke waktu server terkoreksi; offline memakai
+    // offset terakhir + tenggang 1 jam. Trial hanya di perangkat
+    // pengklaim bila trialDevice terisi perangkat lain.
+    let trialUntil=f?N(f,"trialUntil"):0,trialDev=f?S(f,"trialDevice"):"";
+    let grace=serverOffsetFresh?0:60*60*1000;
+    isTrial=!activated&&trialUntil>nowServer()-grace
+      &&(!trialDev||trialDev===deviceId());
     locked=!(activated||isTrial);
     storeName=S(f,"name")||"TOKO";
-  }catch(e){locked=true;storeName="TOKO"}
+    // Hak edit: perangkat pembuat akun ini. Bila bukan, cek apakah akun
+    // ini boleh mendaftar semua akun (hanya pengelola yang bisa) tanpa
+    // menampilkan identitas apa pun ke pengguna.
+    if(f&&S(f,"creatorDevice")&&S(f,"creatorDevice")===deviceId()){
+      canEditCreator=true;
+    }else{
+      try{let pr=await fsFetch("accounts?pageSize=1");
+        canEditCreator=pr.ok;}catch(e){canEditCreator=false}
+    }
+  }catch(e){locked=true;storeName="TOKO";canEditCreator=false}
+  paintCreatorGate();
   if(!locked){
     try{let df=await doc("devices/"+deviceId());if(df&&N(df,"locked")>0)locked=true}catch(e){}
   }
@@ -787,7 +876,7 @@ function beanspotReport(){
 async function loadRtd(){
   try{
     let f=await doc("sales/"+today()),cum=0,lines=[];
-    if(f&&f.target)$("rtdTarget").value=f.target.doubleValue||f.target.integerValue||130;
+    if(f&&f.target){loadedRtdTarget=Number(f.target.doubleValue||f.target.integerValue||130);$("rtdTarget").value=loadedRtdTarget}
     RTD_TIMES.forEach((t,i)=>{let v=f?S(f,"s"+i):"";$("rtd"+i).value=v;cum+=parseFloat(v)||0;
       lines.push(t+" • Jual "+(v||0)+" • Dilaporkan "+cum+" RTD • Kurang "+Math.max(0,($("rtdTarget").value||130)-cum))});
     rtdCum=cum;
@@ -799,7 +888,9 @@ async function loadRtd(){
 }
 async function saveRtd(){
   await refreshToken();
-  let fields={target:fvDbl(parseFloat($("rtdTarget").value)||130),updatedBy:fvStr("iPhone Web"),updatedAt:fvInt(Date.now())};
+  let targetVal=canEditCreator===true
+    ?(parseFloat($("rtdTarget").value)||130):loadedRtdTarget;
+  let fields={target:fvDbl(targetVal),updatedBy:fvStr("iPhone Web"),updatedAt:fvInt(Date.now())};
   RTD_TIMES.forEach((t,i)=>fields["s"+i]=fvStr($("rtd"+i).value));
   let ok=await patchDoc("sales/"+today(),fields);
   alert(ok?"Laporan RTD tersimpan & tersinkron":"Gagal menyimpan");if(ok)loadRtd();
@@ -850,11 +941,12 @@ async function loadJadwal(){
   }catch(e){$("jadwalData").textContent="Jadwal belum bisa dimuat."}
 }
 async function jadwalEditCell(i,d){
+  if(!requireCreator())return;
   if(!jadwalDataCache||!jadwalDataCache.names)return;
   let cur=((jadwalDataCache.cells[i]||[])[d])||"";
   let v=prompt("Kode jadwal "+jadwalDataCache.names[i]+" tanggal "+(d+1)+" (S/P/O/C/P10/DC/L/Pb, kosongkan untuk hapus):",cur);
   if(v===null)return;
-  if(!confirm("Simpan perubahan jadwal ini ke data seakun? Di Android Mode Edit hanya pembuat akun."))return;
+  if(!confirm("Simpan perubahan jadwal ini ke data seakun?"))return;
   jadwalDataCache.cells[i]=jadwalDataCache.cells[i]||[];
   jadwalDataCache.cells[i][d]=v.trim().toUpperCase();
   await refreshToken();
@@ -885,8 +977,9 @@ async function renderKebersihan(names,cells){
       let done=r.filter(x=>checks[n+"|"+x]).length;
       return '<div class="card"><b>'+esc(n)+'</b> <span class="small">'+done+"/"+r.length+(done===r.length?" ✅ SELESAI":"")+"</span>"
         +r.map(x=>'<label style="display:block;padding:7px 0"><input type="checkbox" style="width:auto" '+(checks[n+"|"+x]?"checked":"")
-          +' onchange="kebersihanToggle(\''+esc(n).replace(/'/g,"")+"','"+esc(x).replace(/'/g,"")+'\',this.checked)"> '+esc(x)+"</label>").join("")+"</div>";
+          +' data-n="'+esc(n)+'" data-x="'+esc(x)+'"> '+esc(x)+"</label>").join("")+"</div>";
     }).join("");
+    document.querySelectorAll("#kebersihanCheck input[type=checkbox]").forEach(c=>c.addEventListener("change",()=>kebersihanToggle(c.dataset.n,c.dataset.x,c.checked)));
   }catch(e){$("kebersihanData").textContent="Jadwal Kebersihan belum bisa dimuat."}
 }
 function kebersihanToggle(n,x,on){
@@ -910,7 +1003,7 @@ function soRender(data){
       +'<input inputmode="numeric" placeholder="GUDANG" value="'+esc(v[1])+'" oninput="soCalc()">'
       +'<input inputmode="numeric" placeholder="OH" value="'+esc(v[2])+'" oninput="soCalc()"></div>'
       +'<input placeholder="Keterangan" value="'+esc(v[3]||"")+'" oninput="soCalc()"><div class="soDiff small"></div>'
-      +(custom?'<button class="red" onclick="soRemoveCustom('+(i-SO_PRODUCTS.length)+')">Hapus Barang Tambahan</button>':"")+"</div>";
+      +(custom&&canEditCreator===true?'<button class="red" onclick="soRemoveCustom('+(i-SO_PRODUCTS.length)+')">Hapus Barang Tambahan</button>':"")+"</div>";
   }).join("");
   soCalc(false);
 }
@@ -962,14 +1055,15 @@ function soMinus(){
     if(d<0)out.push(pr[1]+" : "+d+(r[3]?" • "+r[3]:""))});
   alert(out.length?"⚠️ Barang minus:\n\n"+out.join("\n"):"Tidak ada barang minus 🎉");
 }
-function soEditToggle(){let b=$("soEditBox");b.style.display=b.style.display==="none"?"block":"none"}
+function soEditToggle(){if(!requireCreator())return;let b=$("soEditBox");b.style.display=b.style.display==="none"?"block":"none"}
 function soAddCustom(){
+  if(!requireCreator())return;
   let plu=$("soNewPlu").value.trim(),name=$("soNewName").value.trim();
   if(!plu||!name)return alert("Isi PLU dan nama barang dulu");
   if(soAll().some(p=>p[0]===plu))return alert("PLU itu sudah ada di daftar");
   soCustom.push([plu,name.toUpperCase()]);soRender(null);soSave();
 }
-function soRemoveCustom(i){soCustom.splice(i,1);soRender(null);soSave()}
+function soRemoveCustom(i){if(!requireCreator())return;soCustom.splice(i,1);soRender(null);soSave()}
 /* ---- KAS TOKO ---- */
 const rpWeb=v=>"Rp "+Math.round(v).toLocaleString("id-ID");
 const kasNum=v=>parseFloat(String(v??"").replace(/[^\d-]/g,""))||0;
@@ -1007,7 +1101,7 @@ function renderKas(){
     kasDataCache[k].forEach((r,i)=>{
       if(!r||(!r[0]&&!r[1]))return;
       html+='<div class="card"><b>'+label+"</b> • "+esc(r[2]||"")+"<br>"+esc(r[0]||"-")+" : "+rpWeb(kasNum(r[1]))
-        +'<button class="red" onclick="kasDelete(\''+k+"',"+i+')">Hapus Baris Ini</button></div>';
+        +(canEditCreator===true?'<button class="red" onclick="kasDelete(\''+k+"',"+i+')">Hapus Baris Ini</button>':'')+'</div>';
     });
   });
   $("kasRows").innerHTML=html;
@@ -1017,6 +1111,7 @@ async function kasSave(){
   return patchDoc("kas/"+kasMonth(),{data:fvStr(JSON.stringify(kasDataCache)),updatedBy:fvStr("iPhone Web"),updatedAt:fvInt(Date.now())});
 }
 async function kasAdd(kind){
+  if(!requireCreator())return;
   let nama=$("kasNama").value.trim(),jumlah=$("kasJumlah").value.trim(),tgl=$("kasTanggal").value||today();
   if(!nama||!jumlah)return alert("Isi keterangan dan jumlah dulu");
   kasDataCache[kind].push([nama,jumlah,tgl]);
@@ -1025,6 +1120,7 @@ async function kasAdd(kind){
   if(ok){$("kasNama").value="";$("kasJumlah").value="";renderKas()}
 }
 async function kasDelete(kind,i){
+  if(!requireCreator())return;
   if(!confirm("Hapus baris KAS ini?"))return;
   kasDataCache[kind].splice(i,1);
   let ok=await kasSave();alert(ok?"Baris KAS dihapus":"Gagal menghapus");if(ok)renderKas();
@@ -1169,10 +1265,19 @@ async function sendQa(){
   if(locked&&!$("qaJudul").value.trim())return alert("Isi NAMA TOKO PENDAFTARAN dulu ya");
   await refreshToken();
   let id=String(Date.now());
-  let fields={kategori:fvStr(locked?"Aktivasi Akun":$("qaKat").value),judul:fvStr($("qaJudul").value||"Pertanyaan"),
+  let kategori=locked?"Aktivasi Akun":$("qaKat").value;
+  let fields={kategori:fvStr(kategori),judul:fvStr($("qaJudul").value||"Pertanyaan"),
     isi:fvStr(q),proof:fvStr(buktiBase64),toko:fvStr(storeName),dari:fvStr("iPhone Web"),
-    at:fvInt(Number(id)),updatedAt:fvInt(Number(id))};
+    device:fvStr(deviceId()),at:fvInt(Number(id)),updatedAt:fvInt(Number(id))};
   let ok=await patchDoc("aduan/"+id,fields);
+  // Bukti pembayaran juga ditulis ke subkoleksi khusus bukti dengan ID
+  // dokumen yang SAMA, supaya terpisah dari aduan/chat dan pembaca yang
+  // menggabungkan lama+baru cukup membuang dobel berdasarkan ID itu.
+  // Jalur aduan lama tetap ditulis agar aplikasi yang sekarang dipakai
+  // pengelola tetap melihat bukti ini.
+  if(ok&&kategori==="Aktivasi Akun"){
+    try{await patchDoc("bukti/"+id,fields)}catch(e){}
+  }
   alert(ok?(locked?"📨 Bukti pembayaran terkirim. Admin akan mengaktifkan akunmu setelah dana masuk":"Terkirim. Jangan spam, admin akan menjawab, Mohon ditunggu"):"Gagal mengirim, coba lagi");
   if(ok){$("qa").value="";buktiBase64="";$("buktiPreview").style.display="none"}
 }
@@ -1184,6 +1289,7 @@ async function aiServer(path,payload){
   let r=await fetch(AI_SERVER+path,{method:"POST",
     headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
     body:JSON.stringify(payload)});
+  noteServerDate(r);
   let d=null;try{d=await r.json()}catch(e){}
   if(!r.ok||!d||!d.ok)throw new Error((d&&d.error)||"AI sedang sibuk, coba lagi sebentar lagi.");
   return d.answer;
@@ -1221,6 +1327,7 @@ function extractJson(text){
   try{return JSON.parse(m[0])}catch(e){return null}
 }
 async function bacaFotoJadwal(){
+  if(!requireCreator())return;
   try{
     let ans=await visionRead([...$("jadwalFoto").files],
       'Baca tabel jadwal karyawan di foto ini persis apa adanya. Balas HANYA JSON {"names":["nama"],"cells":[["kode tanggal 1","kode tanggal 2"]]}. Kode shift apa adanya (S/P/O/C/P10/DC/L/Pb). Jangan mengarang nama/kode yang tidak terbaca; kosongkan sel yang tidak terbaca.');
@@ -1235,6 +1342,7 @@ async function bacaFotoJadwal(){
   }catch(e){alert("Gagal membaca foto: "+e.message)}
 }
 async function bacaFotoKebersihan(){
+  if(!requireCreator())return;
   try{
     let ans=await visionRead([...$("kebersihanFoto").files],
       'Baca foto jadwal kebersihan/list rak ini persis apa adanya. Balas HANYA JSON {"rak":{"NAMA PERSONIL":["rak 1","rak 2"]}}. Jangan mengarang yang tidak terbaca.');
@@ -1647,13 +1755,61 @@ function formatBuild(){
 }
 function formatCopy(){copyText(formatBuild(),"Format tersalin, tempel ke WhatsApp ya")}
 /* ---- TRIAL ---- */
+async function deviceHash(){
+  let raw=deviceId();
+  try{let buf=await crypto.subtle.digest("SHA-256",
+      new TextEncoder().encode(raw));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0"))
+      .join("").slice(0,48);
+  }catch(e){let h=0;for(let i=0;i<raw.length;i++)h=(h*31+raw.charCodeAt(i))>>>0;
+    return "h"+h.toString(16)}
+}
 async function claimTrial(){
   let usedKey="wa_trial_used_"+deviceId();
   if(localStorage.getItem(usedKey))
     return alert("Trial di perangkat ini sudah pernah dipakai.");
-  if(!confirm("Mulai Trial 24 jam sekarang? Semua fitur terbuka 24 jam, sekali per perangkat."))return;
   await refreshToken();
-  let until=Date.now()+24*3600*1000;
+  try{let f=await doc("");if(f)accountFields=f}catch(e){}
+  if(accountFields&&N(accountFields,"trialUntil")>0)
+    return alert("Trial akun ini sudah pernah dipakai.");
+  if(!confirm("Mulai Trial 24 jam sekarang? Semua fitur terbuka 24 jam, sekali per perangkat."))return;
+  await syncServerTime();
+  // Registri perangkat create-only: satu perangkat hanya sekali trial,
+  // walau ganti akun/hapus data browser. Bila Rules tambahan belum
+  // ter-Publish (kategori registri ditolak dan dokumennya memang belum
+  // ada), alur lama tetap jalan supaya trial tidak rusak.
+  try{
+    let hash=await deviceHash(),regPath="stores/trial-"+hash;
+    let reg=await docRawStatus(regPath);
+    let resume=false;
+    if(reg.status===200){
+      let rf=reg.fields||{};
+      resume=S(rf,"uid")===uid
+        &&nowServer()-N(rf,"at")<10*60*1000
+        &&!(accountFields&&N(accountFields,"trialUntil")>0);
+      if(!resume){localStorage.setItem(usedKey,"1");
+        return alert("Trial di perangkat ini sudah pernah dipakai.")}
+    }else if(reg.status===403){
+      localStorage.setItem(usedKey,"1");
+      return alert("Trial di perangkat ini sudah pernah dipakai.");
+    }
+    if(!resume&&reg.status===404){
+      let st=await patchRawStatus(regPath,{uid:fvStr(uid),
+        kategori:fvStr("TRIAL REGISTRY"),device:fvStr(hash),
+        at:fvInt(nowServer())});
+      if(st===403||st===409){
+        let again=await docRawStatus(regPath);
+        if(again.status===200||again.status===403){
+          localStorage.setItem(usedKey,"1");
+          return alert("Trial di perangkat ini sudah pernah dipakai.");
+        }
+        // Rules tambahan belum ter-Publish: lanjut alur lama.
+      }else if(st>=300){
+        return alert("Gagal memulai trial, coba lagi");
+      }
+    }
+  }catch(e){/* registri tidak terjangkau: alur lama di bawah */}
+  let until=nowServer()+24*3600*1000;
   let ok=await patchDoc("",{trialUntil:fvInt(until),trialDevice:fvStr(deviceId())},["trialUntil","trialDevice"]);
   if(!ok)return alert("Gagal memulai trial, coba lagi");
   localStorage.setItem(usedKey,"1");
@@ -1678,6 +1834,7 @@ function chatOpen(){
 function chatClose(){clearInterval(chatPoll);chatPoll=null}
 function chatSetTab(t){
   chatTab=t;chatLimit=20;chatSig="";chatReply=null;paintChatReply();
+  $("chatInput").value="";$("chatFile").value="";$("chatList").innerHTML="";
   $("chatTabAll").className="chip"+(t==="all"?" on":"");
   $("chatTabMine").className="chip"+(t==="mine"?" on":"");
   $("chatSendBtn").textContent=t==="all"?"KIRIM KE SEMUA AKUN":"KIRIM KE AKUN";
@@ -1686,6 +1843,7 @@ function chatSetTab(t){
 }
 function chatLoadOlder(){chatLimit+=20;chatSig="";chatLoad()}
 async function chatLoad(quiet){
+  let ownerUid=uid,tabAtStart=chatTab;
   try{
     let docs;
     if(chatTab==="all"){
@@ -1695,6 +1853,7 @@ async function chatLoad(quiet){
       docs=await listMasked("accounts/"+uid+"/aduan",["kategori","judul","isi","toko","dari","device","updatedAt"],300);
       docs=docs.filter(d=>S(d.fields,"kategori")==="CHAT AKUN");
     }
+    if(uid!==ownerUid||chatTab!==tabAtStart)return;
     docs.sort((a,b)=>N(b.fields,"updatedAt")-N(a.fields,"updatedAt"));
     docs=docs.slice(0,chatTab==="all"?chatLimit:50).reverse();
     let sig=docs.map(d=>d.id+":"+N(d.fields,"updatedAt")).join("|");
@@ -1703,6 +1862,12 @@ async function chatLoad(quiet){
     $("chatInfo").textContent=(chatTab==="all"?"SEMUA AKUN — terlihat semua akun toko.":"AKUN INI — hanya user seakun yang melihat.")
       +" "+docs.length+" pesan terakhir • diperbarui tiap 3 detik.";
     $("chatList").innerHTML=docs.length?docs.map(chatBubble).join(""):'<div class="card">Belum ada pesan.</div>';
+    document.querySelectorAll("#chatList [data-act]").forEach(a=>a.addEventListener("click",()=>{
+      if(!validDocId(a.dataset.id))return;
+      if(a.dataset.act==="save")chatSaveFile(a.dataset.id);
+      else if(a.dataset.act==="reply")chatSetReply(a.dataset.id);
+      else if(a.dataset.act==="delete")chatDelete(a.dataset.id);
+    }));
     docs.forEach(d=>{
       let judul=S(d.fields,"judul");
       if(judul&&judul!=="Chat"&&/\.(jpg|jpeg|png|webp|gif)$/i.test(judul))chatLoadPhoto(d.id);
@@ -1720,15 +1885,15 @@ function chatBubble(d){
   let jam=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit"}).format(new Date(N(f,"updatedAt")));
   let attach="";
   if(judul&&judul!=="Chat"){
-    attach='<div id="chatAtt-'+esc(d.id)+'"><span class="small">📎 '+esc(judul)+'</span></div>'
-      +'<div class="acts"><a onclick="chatSaveFile(\''+esc(d.id)+'\')">💾 Simpan Foto / File</a></div>';
+    attach='<div data-att="'+esc(d.id)+'"><span class="small">📎 '+esc(judul)+'</span></div>'
+      +'<div class="acts"><a data-act="save" data-id="'+esc(d.id)+'">💾 Simpan Foto / File</a></div>';
   }
   return '<div class="bubble'+(mine?" mine":"")+'"><div class="meta">'
     +esc(S(f,"toko")||"TOKO")+" • "+esc(S(f,"dari")||"")+" • "+jam+"</div>"
     +(quote?'<div class="quote">📌 Membalas: "'+esc(quote)+'"</div>':"")
     +esc(isi)+attach
-    +'<div class="acts"><a onclick="chatSetReply(\''+esc(d.id)+'\')">↩️ Balas</a>'
-    +(mine?'<a onclick="chatDelete(\''+esc(d.id)+'\')">🗑️ Hapus</a>':"")
+    +'<div class="acts"><a data-act="reply" data-id="'+esc(d.id)+'">↩️ Balas</a>'
+    +(mine?'<a data-act="delete" data-id="'+esc(d.id)+'">🗑️ Hapus</a>':"")
     +"</div></div>";
 }
 let chatLastDocs={};
@@ -1750,31 +1915,42 @@ function paintChatReply(){
   else b.style.display="none";
 }
 async function chatFetchProof(id){
-  let key=chatTab+":"+id;
+  let key=uid+":"+chatTab+":"+id;
   if(chatProofCache[key])return chatProofCache[key];
   let base=chatTab==="all"?"stores/"+id:"accounts/"+uid+"/aduan/"+id;
   let f=await docRaw(base);
   if(!f)return"";
   let proof=S(f,"proof");
-  if(!proof.startsWith("parts:")){chatProofCache[key]=proof;return proof}
+  if(!proof.startsWith("parts:")){
+    if(!validB64(proof))return"";
+    chatProofCache[key]=proof;return proof;
+  }
   let n=parseInt(proof.slice(6))||0,joined="";
+  if(n<1||n>50)return"";
   for(let i=0;i<n;i++){
     let pf=await docRaw(base+"-part"+i);
     let part=pf?S(pf,"proof"):"";
-    if(!part)return"";
+    if(!validB64(part,700000))return"";
     joined+=part;
+    if(joined.length>30000000)return"";
   }
+  if(!validB64(joined))return"";
   chatProofCache[key]=joined;return joined;
 }
 async function chatLoadPhoto(id){
-  let el=$("chatAtt-"+id);if(!el)return;
+  if(!validDocId(id))return;
+  let el=document.querySelector('#chatList [data-att="'+id+'"]');if(!el)return;
   let b64=await chatFetchProof(id);
-  if(!b64){el.innerHTML='<span class="small">Foto tidak lengkap di server.</span>';return}
-  el.innerHTML='<img src="data:image/jpeg;base64,'+b64+'" alt="Foto chat">';
+  if(!validB64(b64)){el.innerHTML='<span class="small">Foto tidak lengkap di server.</span>';return}
+  let img=document.createElement("img");
+  img.alt="Foto chat";
+  img.src="data:image/jpeg;base64,"+b64;
+  el.replaceChildren(img);
 }
 async function chatSaveFile(id){
+  if(!validDocId(id))return;
   let b64=await chatFetchProof(id);
-  if(!b64)return alert("File tidak lengkap di server");
+  if(!validB64(b64))return alert("File tidak lengkap di server");
   let a=document.createElement("a");
   a.href="data:application/octet-stream;base64,"+b64;
   a.download="chat-file";document.body.appendChild(a);a.click();a.remove();
@@ -1858,7 +2034,7 @@ async function chatDelete(id){
       for(let i=0;i<parts;i++)await deleteRaw(base+"-part"+i);
       await deleteRaw(base);
     }
-    delete chatProofCache[chatTab+":"+id];
+    delete chatProofCache[uid+":"+chatTab+":"+id];
     chatSig="";await chatLoad();
   }catch(e){alert("Gagal menghapus chat: "+e.message)}
 }

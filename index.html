@@ -18,6 +18,10 @@ button.dark{background:#0C4433;color:#fff}button.red{background:linear-gradient(
 button:disabled{opacity:.55}
 .card{background:linear-gradient(135deg,rgba(12,68,51,.92),rgba(6,35,27,.94));border:1px solid rgba(245,197,66,.35);border-radius:20px;padding:13px;margin:10px 0;white-space:pre-wrap;word-break:break-word;line-height:1.5}
 .card.compact{white-space:normal;line-height:1.35;padding:12px 14px;margin:10px 0}
+.rumusCard{white-space:normal;padding:11px 13px;margin:8px 0;line-height:1.45}
+.rumusCard input{padding:10px 12px;margin:4px 0 8px}
+.rumusCard button{padding:10px 6px;margin:4px 0 8px;font-size:14px}
+.rumusOut{background:rgba(0,0,0,.22);border:1px solid rgba(245,197,66,.3);border-radius:14px;padding:10px 12px;margin-top:6px;white-space:pre-wrap;word-break:break-word}
 .page{display:none}.back{background:#F5C542;color:#14210A;width:auto;padding:10px 18px;border-radius:99px}
 .row{display:flex;gap:8px}.row>*{flex:1}.row .shrink{flex:0 0 auto}
 .pill{display:inline-block;padding:5px 13px;border-radius:99px;background:#16A34A;color:#fff;font-weight:800;font-size:13px}
@@ -49,7 +53,29 @@ nav div.on{background:#F5C542;color:#0A2A1E}
 .g17{background:linear-gradient(180deg,#B45309,#D97706)}.g18{background:linear-gradient(180deg,#64748B,#475569)}
 .g19{background:linear-gradient(180deg,#2563EB,#7C3AED)}.g20{background:linear-gradient(180deg,#0EA5E9,#0891B2)}
 .g21{background:linear-gradient(180deg,#F59E0B,#EA580C)}.g22{background:linear-gradient(180deg,#64748B,#334155)}
-.g23{background:linear-gradient(180deg,#475569,#0F172A)}
+.g23{background:linear-gradient(180deg,#475569,#0F172A)}.g24{background:linear-gradient(180deg,#059669,#065F46)}
+.ceklisRow{background:linear-gradient(135deg,rgba(12,68,51,.92),rgba(6,35,27,.94));border:1px solid rgba(245,197,66,.32);border-radius:16px;padding:10px 12px;margin:8px 0}
+.ceklisTop{display:flex;align-items:center;gap:10px}.ceklisRak{flex:1;font-weight:900;font-size:17px;word-break:break-word}
+.ceklisRak small{display:block;color:#F5C542;font-size:11px;letter-spacing:.16em}
+input.ceklisCheck{width:28px;height:28px;flex:0 0 auto;margin:0;accent-color:#16A34A;cursor:pointer}
+.ceklisMinus{display:flex;align-items:center;gap:8px;margin-top:8px}.ceklisMinus span{font-weight:800;white-space:nowrap}
+.ceklisMinus input{flex:1;margin:0;padding:9px 11px}
+.ceklisFoto{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ceklisFoto img{width:64px;height:64px;object-fit:cover;border-radius:12px;cursor:pointer;border:1px solid rgba(245,197,66,.45)}
+.ceklisNoFoto{width:64px;height:64px;border-radius:12px;border:1px dashed rgba(245,197,66,.5);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#BFE8D4;padding:4px}
+.ceklisFoto button{width:auto;margin:0;padding:9px 12px;font-size:14px;border-radius:12px}
+.ceklisEditBtns{display:flex;gap:8px;margin-top:8px}.ceklisEditBtns button{margin:0;padding:9px;font-size:14px}
+.ceklisGroupHead{display:flex;align-items:center;gap:8px;margin:14px 0 2px;flex-wrap:wrap}
+.ceklisGroupTitle{flex:1;font-weight:900;font-size:18px;color:#F5C542;min-width:150px}
+.ceklisGroupTitle small{display:block;color:#BFE8D4;font-size:12px;font-weight:700;margin-top:2px}
+.ceklisGroupHead button{width:auto;margin:0;padding:9px 12px;font-size:13px;border-radius:12px}
+#ceklisPopup{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:205;display:none;align-items:center;justify-content:center;padding:16px}
+.ceklisPopupCard{background:linear-gradient(135deg,#0C4433,#06231B);border:1px solid rgba(245,197,66,.5);border-radius:20px;padding:16px;width:100%;max-width:520px;max-height:88vh;overflow:auto}
+.ceklisPopupCard h3{margin:14px 0 6px}
+.ceklisPopupItem{display:block;width:100%;text-align:left;margin:5px 0;padding:11px 13px;border-radius:12px}
+#ceklisBig{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:210;display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+#ceklisBig img{max-width:100%;max-height:82vh;border-radius:14px}
+#ceklisBig button{width:auto;padding:11px 22px;border-radius:99px}
 .tblwrap{overflow:auto;-webkit-overflow-scrolling:touch;max-height:62vh;border-radius:16px;background:#06231B;border:1px solid rgba(245,197,66,.3)}
 table{border-collapse:collapse;font-size:13px;white-space:nowrap}
 th,td{padding:7px 8px;border:1px solid #14532D;text-align:center}
@@ -84,7 +110,7 @@ a{color:#FDE68A}
 <div id="login">
   <div class="head"><div class="ttl"><div class="wm">HYPRSTYN</div>
   <div class="work serif">WORK</div><div class="asst serif">ASSISTANT</div>
-  <p class="sub">APLIKASI PEMBANTU KERJA TOKO<br>Versi Web iOS • Web v251</p></div>
+  <p class="sub">APLIKASI PEMBANTU KERJA TOKO<br>Versi Web iOS • Web v262</p></div>
   <div class="bee">🐝</div></div>
   <div class="card">Masuk dengan akun toko yang sama seperti di aplikasi Android. Data toko tersinkron antar HP dan web ini.</div>
   <input id="email" type="email" placeholder="Email akun toko" autocomplete="username">
@@ -118,7 +144,7 @@ a{color:#FDE68A}
     <div id="nextSub" class="small"></div>
   </div>
   <div style="display:flex;align-items:center;margin:12px 0 8px">
-    <b style="flex:1;letter-spacing:.14em">MENU FITUR</b><span style="color:#F5C542;font-weight:800">23 FITUR</span>
+    <b style="flex:1;letter-spacing:.14em">MENU FITUR</b><span style="color:#F5C542;font-weight:800">24 FITUR</span>
   </div>
   <div class="bento">
     <div class="bcard" onclick="go('maxdis')">
@@ -133,24 +159,22 @@ a{color:#FDE68A}
     </div>
   </div>
   <div class="grid" id="featureGrid"></div>
-  <p class="small" style="margin-top:14px">Versi Web iOS • Web v251 • Hyprstyn. Alarm jadwal di web hanya bunyi saat halaman ini terbuka (batasan iOS) — alarm layar penuh tetap di aplikasi Android.</p>
+  <p class="small" style="margin-top:14px">Versi Web iOS • Web v262 • Hyprstyn. Alarm jadwal di web hanya bunyi saat halaman ini terbuka (batasan iOS) — alarm layar penuh tetap di aplikasi Android.</p>
 </section>
 
 <section id="maxdis" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>⏰ MAXDIS</h2>
-<div class="card">Rumus QTY : pembagi = waktu bunyi (default pembagi 10). Contoh 100:10 = 10 menit, 0,5 = 5 detik, 1,5 = 1 menit 5 detik. Ketuk ▶ Mulai LORONG 1, lalu MATIKAN ALARM menjalankan lorong terisi berikutnya, lorong kosong dilewati.
+<div class="card">Rumus QTY : pembagi = waktu bunyi (default pembagi 10). Contoh 100:10 = 10 menit, 0,5 = 5 detik, 1,5 = 1 menit 5 detik. Isi ALL LORONG bertanda + (contoh 5+5+5+5), ketuk ▶ Mulai ALL LORONG, alarm berbunyi saat waktunya habis.
 ⚠️ Di iOS, alarm jadwal hanya bunyi saat halaman web ini terbuka. Alarm layar penuh walau aplikasi ditutup hanya di aplikasi Android.</div>
 <div class="row"><button id="schedNormal" onclick="setSchedMode(false)">🔔 Alarm JAM NORMAL<br>10.00 • 14.00 • 18.00 • 21.00</button>
 <button id="schedEarly" onclick="setSchedMode(true)">⏰ Alarm 1 JAM LEBIH AWAL<br>09.00 • 13.00 • 17.00 • 20.00</button></div>
 <div class="switchrow"><span>🏪 Toko 24 Jam — Alarm MaxDis 03.00</span><button id="alarm0300Btn" onclick="toggle0300()">OFF</button></div>
 <div class="switchrow"><span>🔔 NOTIFIKASI MAXDIS</span><button id="maxdisNotifBtn" onclick="toggleNotif('maxdis')">ON</button></div>
-<div id="lorongList"></div>
-<div class="row"><button class="dark" onclick="cancelMaxdis()">✖ Batal Mulai Alarm</button>
-<button class="dark" onclick="addLorong()">＋ Tambah Panel Lorong</button></div>
-<button class="gold" id="startLorongBtn" onclick="startLorong()">▶ Mulai LORONG 1</button>
 <div class="card"><b>ALL LORONG</b>
-<input id="allQty" inputmode="decimal" placeholder="Contoh: 5+5+5+5">
-<div class="small" id="allInfo">Input bertanda + dijumlah jadi QTY, lalu dibagi pembagi LORONG 1.</div>
+<input id="allQty" inputmode="decimal" placeholder="Contoh: 5+5+5+5" oninput="allChanged()">
+<div class="row"><span class="small">Pembagi</span><input id="allDiv" type="number" inputmode="decimal" placeholder="10" value="10" oninput="allChanged()"></div>
+<div class="small" id="allInfo">Input bertanda + dijumlah jadi QTY, lalu dibagi pembagi.</div>
 <button id="allBtn" onclick="startAll()">▶ Mulai ALL LORONG</button></div>
+<button class="dark" onclick="cancelMaxdis()">✖ Batal Mulai Alarm</button>
 <div class="card" id="maxdisSummary">Ringkasan pengerjaan tampil di sini.</div>
 </section>
 
@@ -167,11 +191,70 @@ Di iOS pengingat hanya bunyi saat halaman web terbuka.</div>
 <button class="dark" onclick="copyText(beanspotReport(),'Laporan BeanSpot tersalin')">📋 Salin LAPORAN COFFE DAY</button>
 </section>
 
-<section id="ikt" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>📊 MONITORING IKT</h2>
+<section id="ikt" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>📊 MONITORING TOKO</h2>
+<div class="row"><button id="iktTabBtn" class="gold" style="font-size:14px;padding:11px 4px" onclick="monitoringTab('ikt')">Monitoring IKT</button><button id="btsbTabBtn" class="dark" style="font-size:14px;padding:11px 4px" onclick="monitoringTab('btsb')">BTSB</button><button id="rumusTabBtn" class="dark" style="font-size:14px;padding:11px 4px" onclick="monitoringTab('rumus')">RUMUS TOKO</button></div>
+<div id="iktBox">
 <div class="card">NET SALES : HARI = TARGET SALES PER HARI</div>
 <input id="netsales" type="number" placeholder="NET SALES"><input id="hari" type="number" placeholder="HARI">
 <button class="gold" onclick="hitungIkt()">Hitung Target Sales Per Hari</button>
-<div class="card" id="iktOut">Hasil tampil di sini.</div></section>
+<div class="card" id="iktOut">Hasil tampil di sini.</div>
+</div>
+<div id="btsbBox" style="display:none">
+<div class="card" id="btsbFormulaCard">Batas Toleransi (BTSB) = 0,15% × Total Net Sales (1 bulan). Beban NSB = Total Barang Hilang saat SO − BTSB.</div>
+<label class="small">PILIH PERSEN BTSB</label>
+<div class="row"><button id="btsbPct014" class="dark" onclick="setBtsbPercent(0.14)">0,14%</button><button id="btsbPct015" class="gold" onclick="setBtsbPercent(0.15)">0,15%</button><button id="btsbPct017" class="dark" onclick="setBtsbPercent(0.17)">0,17%</button><button id="btsbPct019" class="dark" onclick="setBtsbPercent(0.19)">0,19%</button></div>
+<label class="small">Total Net Sales (1 bulan) (Rp)</label>
+<input id="btsbNet" inputmode="numeric" placeholder="Contoh: 500.000.000" oninput="btsbInput(this)">
+<label class="small">Total Barang Hilang saat SO (Rp)</label>
+<input id="btsbHilang" inputmode="numeric" placeholder="Contoh: 950.000" oninput="btsbInput(this)">
+<div style="display:flex;gap:10px;margin:10px 0">
+<div style="flex:1;background:linear-gradient(135deg,#0D2B45,#1565C0);border-radius:16px;padding:14px;color:#fff">
+<div style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#FFD54F">BATAS TOLERANSI (BTSB)</div>
+<div id="btsbTolValue" style="font-size:22px;font-weight:800;margin:4px 0">Rp 0</div>
+<div id="btsbTolFormula" style="font-size:12px;color:#BBDEFB">Isi Total Net Sales dulu.</div></div>
+<div style="flex:1;background:linear-gradient(135deg,#00695C,#26A69A);border-radius:16px;padding:14px;color:#fff">
+<div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#E0F2F1">BEBAN NSB</div>
+<div id="btsbNsbValue" style="font-size:22px;font-weight:800;margin:4px 0">Rp 0</div>
+<div id="btsbNsbFormula" style="font-size:12px;color:#E0F2F1;white-space:pre-line">Isi Total Barang Hilang saat SO dulu.</div></div>
+</div>
+<div class="card">PEMBAGIAN PORSI JABATAN (%)<br><span class="small">Isi persen porsi tiap jabatan dari beban NSB.</span>
+<label class="small">ACOS (%)</label><input id="btsbAcos" type="number" step="any" min="0" placeholder="Contoh: 40" oninput="updateBtsb(true)">
+<label class="small">COS (%)</label><input id="btsbCos" type="number" step="any" min="0" placeholder="Contoh: 35" oninput="updateBtsb(true)">
+<label class="small">Crew (%)</label><input id="btsbCrew" type="number" step="any" min="0" placeholder="Contoh: 25" oninput="updateBtsb(true)">
+<div id="btsbShare"></div></div>
+</div>
+<div id="rumusBox" style="display:none">
+<div class="card rumusCard"><b>SPD / STD / APC</b><br><span class="small">SPD (SALES PER DAY) = pendapatan harian. STD (STRUK TIER DAY) = konsumen beli per hari. APC (AVERAGE PER DAY) = rata-rata konsumen belanja.<br>SPD = STD × APC • STD = SPD : APC • APC = SPD : STD</span>
+<label class="small">PILIH YANG DICARI</label>
+<div class="row"><button id="rumusSpdModeSpd" class="gold" onclick="setRumusSpdMode('SPD')">Cari SPD</button><button id="rumusSpdModeStd" class="dark" onclick="setRumusSpdMode('STD')">Cari STD</button><button id="rumusSpdModeApc" class="dark" onclick="setRumusSpdMode('APC')">Cari APC</button></div>
+<div id="rumusSpdRow"><label class="small">SPD — SALES PER DAY (Rp)</label><input id="rumusSpd" inputmode="numeric" placeholder="Contoh: 12.000.000" oninput="rumusInput(this)"></div>
+<div id="rumusStdRow"><label class="small">STD — STRUK TIER DAY (konsumen beli per hari)</label><input id="rumusStd" inputmode="numeric" placeholder="Contoh: 320" oninput="rumusInput(this)"></div>
+<div id="rumusApcRow"><label class="small">APC — AVERAGE PER DAY (Rp)</label><input id="rumusApc" inputmode="numeric" placeholder="Contoh: 37.500" oninput="rumusInput(this)"></div>
+<div class="rumusOut" id="rumusSpdOut">Hasil tampil di sini.</div></div>
+<div class="card rumusCard"><b>GROWTH / DISGROWTH</b><br><span class="small">Growth / Disgrowth = ((Periode Ini − Periode Lalu) : Periode Lalu) × 100%. Hasil positif = Growth, negatif = Disgrowth, 0% = Tetap.</span>
+<label class="small">PILIH PERIODE</label>
+<div class="row"><button id="rumusGrowthMoM" class="gold" onclick="setRumusGrowthMode('MoM')">MoM<br>Bulan Ini vs Bulan Lalu</button><button id="rumusGrowthYoY" class="dark" onclick="setRumusGrowthMode('YoY')">YoY<br>Tahun Ini vs Tahun Lalu</button><button id="rumusGrowthWoW" class="dark" onclick="setRumusGrowthMode('WoW')">WoW<br>Minggu Ini vs Minggu Lalu</button></div>
+<b>SPD (Rp)</b>
+<label class="small" id="rumusGrowthSpdIniLabel">SPD Bulan Ini (Rp)</label><input id="rumusGrowthSpdIni" inputmode="numeric" placeholder="Contoh: 8.500.000" oninput="rumusInput(this)">
+<label class="small" id="rumusGrowthSpdLaluLabel">SPD Bulan Lalu (Rp)</label><input id="rumusGrowthSpdLalu" inputmode="numeric" placeholder="Contoh: 10.000.000" oninput="rumusInput(this)">
+<b>STD (konsumen)</b>
+<label class="small" id="rumusGrowthStdIniLabel">STD Bulan Ini (konsumen)</label><input id="rumusGrowthStdIni" inputmode="numeric" placeholder="Contoh: 320" oninput="rumusInput(this)">
+<label class="small" id="rumusGrowthStdLaluLabel">STD Bulan Lalu (konsumen)</label><input id="rumusGrowthStdLalu" inputmode="numeric" placeholder="Contoh: 300" oninput="rumusInput(this)">
+<b>APC (Rp)</b>
+<label class="small" id="rumusGrowthApcIniLabel">APC Bulan Ini (Rp)</label><input id="rumusGrowthApcIni" inputmode="numeric" placeholder="Contoh: 37.500" oninput="rumusInput(this)">
+<label class="small" id="rumusGrowthApcLaluLabel">APC Bulan Lalu (Rp)</label><input id="rumusGrowthApcLalu" inputmode="numeric" placeholder="Contoh: 35.000" oninput="rumusInput(this)">
+<div class="rumusOut" id="rumusGrowthOut">Hasil tampil di sini.</div></div>
+<div class="card rumusCard"><b>BEST ESTIMATE</b><br><span class="small">Kekurangan = (Target × Hari Kerja) − (Sales sampai dengan tanggal × Tanggal berjalan). Sisa hari = Hari Kerja − Tanggal berjalan. Best Estimate = Kekurangan : Sisa hari.</span>
+<label class="small">Target (Rp)</label><input id="rumusBeTarget" inputmode="numeric" placeholder="Contoh: 10.000.000" oninput="rumusInput(this)">
+<label class="small">Sales sampai dengan tanggal (Rp)</label><input id="rumusBeSales" inputmode="numeric" placeholder="Contoh: 9.000.000" oninput="rumusInput(this)">
+<label class="small">Tanggal berjalan</label><input id="rumusBeDay" inputmode="numeric" placeholder="Contoh: 25" oninput="rumusInput(this)">
+<label class="small">Hari Kerja</label><input id="rumusBeWorkDays" inputmode="numeric" placeholder="Contoh: 30" oninput="rumusInput(this)">
+<div class="rumusOut" id="rumusBeOut">Hasil tampil di sini.</div></div>
+<div class="card rumusCard"><b>PB — PERMINTAAN BARANG</b><br><span class="small">PB = PKM EXIST − OH (ONHAND)</span>
+<label class="small">PKM EXIST</label><input id="rumusPbPkm" inputmode="numeric" placeholder="Contoh: 12" oninput="rumusInput(this)">
+<label class="small">OH (ONHAND)</label><input id="rumusPbOh" inputmode="numeric" placeholder="Contoh: 8" oninput="rumusInput(this)">
+<div class="rumusOut" id="rumusPbOut">Hasil tampil di sini.</div></div>
+</div></section>
 
 <section id="so" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>📦 SO RAWAN HILANG</h2>
 <input id="soDate" type="date" onchange="loadSo()">
@@ -183,8 +266,37 @@ Di iOS pengingat hanya bunyi saat halaman web terbuka.</div>
 <div id="soEditBox" style="display:none" class="card">
 <input id="soNewPlu" inputmode="numeric" placeholder="PLU barang baru"><input id="soNewName" placeholder="Nama barang baru">
 <button class="green" onclick="soAddCustom()">＋ Tambah Barang</button>
-<div class="small">Barang tambahan tersimpan seakun. Di aplikasi Android, Edit hanya untuk pembuat akun.</div></div>
+<div class="small">Barang tambahan tersimpan seakun. Edit hanya untuk pembuat akun atau perangkat berhak Kode Akses Edit.</div></div>
 <div id="soList"></div></section>
+
+<section id="ceklisso" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>✅ CEKLIS JADWAL SO</h2>
+<div class="row"><input id="ceklisDate" type="date" onchange="loadCeklis()" style="flex:2">
+<button class="dark shrink" onclick="loadCeklis()">🔄 Muat Ulang</button></div>
+<div class="card compact" id="ceklisSummary">Memuat CEKLIS JADWAL SO…</div>
+<div class="small" id="ceklisStatus">Ceklis, Minus, dan bukti foto tersimpan otomatis seakun. Ketuk foto untuk lihat besar; Kamera/Galeri untuk tambah atau ganti foto.</div>
+<button class="red" id="ceklisBelumBtn" onclick="ceklisOpenBelum()">⚠️ RAK BELUM TER SO</button>
+<div class="small" id="ceklisEditNote"></div>
+<div class="row" style="margin-top:8px"><input id="ceklisSearch" placeholder="🔍 CARI RAK, contoh AY25" oninput="ceklisSearchInput()" style="flex:2;margin:0"><button class="dark shrink" id="ceklisSearchClear" onclick="ceklisClearSearch()" style="display:none;margin:0">✖</button></div><div class="small" id="ceklisSearchInfo"></div>
+<div class="card compact" id="ceklisNotFound" style="display:none"></div>
+<div id="ceklisGroupReg">
+<div class="ceklisGroupHead"><div class="ceklisGroupTitle">RAK REGULER<small id="ceklisCountReg"></small></div>
+<button class="dark" id="ceklisEditBtnReg" onclick="ceklisToggleEdit('reg')">✏️ EDIT RAK</button>
+<button class="green" id="ceklisAddBtnReg" onclick="ceklisOpenAdd('reg')">＋ TAMBAH RAK</button></div>
+<div id="ceklisEditBoxReg" style="display:none" class="card compact">
+<div class="row"><input id="ceklisNewRakReg" placeholder="Nama rak baru RAK REGULER, contoh AY11" maxlength="40" style="flex:2">
+<button class="green shrink" onclick="ceklisAddRak('reg')">＋ TAMBAH RAK</button></div>
+<div class="small">Saat mode edit aktif, tiap rak RAK REGULER ada tombol Edit Nama Rak dan Hapus Rak. Daftar rak hanya bisa diubah dari perangkat pembuat akun toko atau perangkat berhak Kode Akses Edit; ceklis, Minus, dan foto bisa diisi semua user seakun.</div></div>
+<div id="ceklisListReg"></div></div>
+<div id="ceklisGroupCust">
+<div class="ceklisGroupHead"><div class="ceklisGroupTitle">RAK CUSTOMIZE<small id="ceklisCountCust"></small></div>
+<button class="dark" id="ceklisEditBtnCust" onclick="ceklisToggleEdit('cust')">✏️ EDIT RAK</button>
+<button class="green" id="ceklisAddBtnCust" onclick="ceklisOpenAdd('cust')">＋ TAMBAH RAK</button></div>
+<div id="ceklisEditBoxCust" style="display:none" class="card compact">
+<div class="row"><input id="ceklisNewRakCust" placeholder="Nama rak baru RAK CUSTOMIZE, contoh PROMO1" maxlength="40" style="flex:2">
+<button class="green shrink" onclick="ceklisAddRak('cust')">＋ TAMBAH RAK</button></div>
+<div class="small">Saat mode edit aktif, tiap rak RAK CUSTOMIZE ada tombol Edit Nama Rak dan Hapus Rak. Daftar rak hanya bisa diubah dari perangkat pembuat akun toko atau perangkat berhak Kode Akses Edit; ceklis, Minus, dan foto bisa diisi semua user seakun.</div></div>
+<div id="ceklisListCust"></div></div>
+</section>
 
 <section id="catatan" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>📝 CATATAN</h2>
 <div class="row"><button class="dark" onclick="noteNav(-1)">◀ Kemarin</button><button class="dark" onclick="noteNav(1)">Besok ▶</button></div>
@@ -223,6 +335,7 @@ Di iOS pengingat hanya bunyi saat halaman web terbuka.</div>
 </section>
 
 <section id="admin" class="page"><button class="back" id="adminBack" onclick="go('home')">⬅️ Kembali</button><h2 id="adminTitle">📣 INFO ADMIN</h2>
+<div class="card" id="autoDeletePanel" style="display:none"></div>
 <div id="aktivasiBox" style="display:none"><h2>🔒 AKTIVASI AKUN</h2>
 <div class="card" style="text-align:center"><div style="color:#FFD166;font-weight:800;font-size:20px;line-height:1.35">💰 RP. 50.000<br>Akses Ke semua Fitur<br>1 Akun untuk 1 toko</div>
 <span id="aktivasiScan">Scan QR ini untuk membayar aktivasi akun, lalu isi nama toko pendaftaran dan kirim bukti pembayarannya di bawah ini. Admin akan mengaktifkan akunmu setelah dana masuk.</span>
@@ -350,7 +463,7 @@ Fitur ini belum aktif, sama seperti di aplikasi Android.</div></section>
 <div class="card" id="swLaps">Belum ada putaran.</div></section>
 
 <section id="atur" class="page"><button class="back" onclick="go('home')">⬅️ Kembali</button><h2>⚙️ PENGATURAN</h2>
-<div class="card"><b>Work Assistant Web v251</b>
+<div class="card"><b>Work Assistant Web v262</b>
 Versi Web iOS • Hyprstyn
 Alarm layar penuh hanya di aplikasi Android; alarm web bunyi saat halaman terbuka.</div>
 <div class="switchrow"><span>🔔 NOTIFIKASI MAXDIS</span><button id="maxdisNotifBtn2" onclick="toggleNotif('maxdis')">ON</button></div>
@@ -360,17 +473,21 @@ Alarm layar penuh hanya di aplikasi Android; alarm web bunyi saat halaman terbuk
 <div class="card" id="infoApp" style="display:none">ℹ️ INFORMASI APLIKASI
 
 Work Assistant — aplikasi pembantu kerja toko.
-Versi Web iOS: Web v251 (mengikuti APK v251).
+Versi Web iOS: Web v262 (mengikuti APK v262).
 Pembuat: Hyprstyn.
 
 Harga akses semua fitur RP. 50.000, 1 akun untuk 1 toko, maks 15 HP seakun. Trial 24 jam sekali per perangkat. Data antar-akun terpisah total, akun baru mulai kosong.
 
-Fitur: MAXDIS alarm rumus QTY (JAM NORMAL / 1 JAM LEBIH AWAL / 🏪 Toko 24 Jam 03.00), BEANSPOT LAPORAN COFFE DAY Senin/Rabu/Jum'at, MONITORING IKT, SO RAWAN HILANG, CATATAN, KAS TOKO, JADWAL, JADWAL KEBERSIHAN, INFO ADMIN, NEW MEMBER SCAN, WORKER ASSISTANT, GRID FOTO, LAPORAN HARIAN, FORMAT LAPORAN, CHAT SERVER, INPUT FORCE MAJEUR, RECIPE BEANSPOT + Pesanan Customer, TIMER, STOPWATCH, PENGATURAN. ALARM/PENGINGAT/JADWAL alarm: COMING SOON.
+Kode Akses Edit: perangkat pembuat akun bisa membuat kode 6 angka di PENGATURAN, lalu perangkat lain seakun memasukkan kode itu untuk berhak mengubah bagian pembuat (Jadwal, KAS TOKO, Edit SO/CEKLIS JADWAL SO, dan target laporan). Mengganti atau mematikan kode, atau mencabut HP dari daftar berhak edit, menggugurkan hak edit lama.
+
+Fitur: MAXDIS alarm rumus QTY (JAM NORMAL / 1 JAM LEBIH AWAL / 🏪 Toko 24 Jam 03.00), BEANSPOT LAPORAN COFFE DAY Senin/Rabu/Jum'at, MONITORING TOKO (Monitoring IKT, BTSB batas toleransi barang hilang pilihan 0,14%/0,15%/0,17%/0,19% dari Total Net Sales dengan beban NSB dibagi porsi jabatan ACOS/COS/Crew, dan RUMUS TOKO: SPD/STD/APC, GROWTH / DISGROWTH MoM/YoY/WoW (SPD/STD/APC), Best Estimate, PB Permintaan Barang), SO RAWAN HILANG, CEKLIS JADWAL SO (RAK REGULER & RAK CUSTOMIZE, ceklis/Minus/bukti foto per rak, popup ⚠️ RAK BELUM TER SO), CATATAN, KAS TOKO, JADWAL, JADWAL KEBERSIHAN, INFO ADMIN, NEW MEMBER SCAN, WORKER ASSISTANT, GRID FOTO, LAPORAN HARIAN, FORMAT LAPORAN, CHAT SERVER, INPUT FORCE MAJEUR, RECIPE BEANSPOT + Pesanan Customer, TIMER, STOPWATCH, PENGATURAN. ALARM/PENGINGAT/JADWAL alarm: COMING SOON.
 
 Di web iOS: alarm hanya bunyi saat halaman terbuka; gambar Equipment/Layout/Menubook/Form Ceklist + Download Lengkap File ada di APK; WORKER ASSISTANT dan baca foto langsung bisa dipakai sesudah login akun aktif/trial.
 
 Bantuan: bot KALADIGITALSUPORT https://t.me/HyprstynAutoReplyBot
 © Hyprstyn</div>
+<div class="card" id="editCodePanel"><b>🔑 KODE AKSES EDIT</b>
+Memeriksa hak edit perangkat ini…</div>
 <button class="red" onclick="logout()">🚪 Keluar Akun Toko</button></section>
 
 <nav id="bottomNav">
@@ -380,7 +497,13 @@ Bantuan: bot KALADIGITALSUPORT https://t.me/HyprstynAutoReplyBot
 <div data-nav="atur" onclick="go('atur')">⚙ ATUR</div></nav>
 </div>
 
-<div id="alarmOverlay"><div class="big" id="alarmTitle">⚠️ SEGERA SELESAIKAN LORONG 1 ⚠️</div>
+<div id="ceklisPopup" onclick="if(event.target===this)ceklisCloseBelum()"><div class="ceklisPopupCard">
+<h3 style="margin-top:0">⚠️ RAK BELUM TER SO</h3><div id="ceklisPopupBody"></div>
+<button class="gold" onclick="ceklisCloseBelum()">✖ Tutup</button></div></div>
+<div id="ceklisBig" onclick="ceklisCloseBig()"><img id="ceklisBigImg" alt="Bukti pengerjaan CEKLIS JADWAL SO">
+<div id="ceklisBigCap" style="font-weight:800;margin:12px 0"></div>
+<button class="gold" onclick="ceklisCloseBig()">✖ Tutup</button></div>
+<div id="alarmOverlay"><div class="big" id="alarmTitle">⚠️ SEGERA SELESAIKAN ALL LORONG ⚠️</div>
 <div class="ind" id="alarmInd" style="display:none">INDIKASI TIDAK FULL DISPLAY</div>
 <div id="alarmSub" style="margin-top:12px;color:#FDE68A"></div>
 <button class="gold" id="alarmBtn" onclick="alarmStop()">MATIKAN ALARM</button></div>
@@ -389,9 +512,10 @@ const KEY="AIzaSyAlLUkggX0SQBzLnRkQzVtp0-CPR85ZgKg",PROJ="work-assistant-kala";
 let token=localStorage.getItem("wa_token")||"",uid=localStorage.getItem("wa_uid")||"",refresh=localStorage.getItem("wa_refresh")||"";
 const $=id=>document.getElementById(id);
 let locked=false,storeName="",isTrial=false,accountFields=null;
-// Hak edit perangkat pembuat: null=cek belum selesai (edit terkunci),
-// true=perangkat pembuat akun ini, false=perangkat lain seakun (lihat saja
-// untuk Jadwal/KAS TOKO/barang tambahan SO/target laporan).
+// Hak edit: null=cek belum selesai (edit terkunci), true=perangkat
+// pembuat akun ini ATAU perangkat berhak Kode Akses Edit (lihat panel
+// KODE AKSES EDIT di bawah), false=perangkat lain seakun (lihat saja
+// untuk Jadwal/KAS TOKO/barang tambahan SO/rak CEKLIS SO/target laporan).
 let canEditCreator=null,loadedRtdTarget=130;
 // Offset jam server (header Date) agar trial tidak bisa diperpanjang
 // dengan memundurkan jam perangkat. Disimpan untuk pemakaian offline.
@@ -415,23 +539,343 @@ async function syncServerTime(){
 function creatorGateNote(){
   if(canEditCreator===null)return "Memeriksa hak edit perangkat ini…";
   if(canEditCreator)return "";
-  return "Perangkat ini hanya bisa melihat bagian ini. Perubahan hanya bisa dari perangkat pembuat akun toko.";
+  return "Perangkat ini hanya bisa melihat bagian ini. Perubahan hanya bisa dari perangkat pembuat akun toko atau perangkat berhak Kode Akses Edit (masukkan kodenya di PENGATURAN).";
 }
 function requireCreator(){
   if(canEditCreator===true)return true;
   alert(canEditCreator===null
     ?"Hak edit perangkat ini masih diperiksa, tunggu sebentar lalu coba lagi ya."
-    :"Bagian ini hanya bisa diubah dari perangkat pembuat akun toko. Perangkat ini bisa melihat datanya.");
+    :"Bagian ini hanya bisa diubah dari perangkat pembuat akun toko atau perangkat berhak Kode Akses Edit. Masukkan Kode Akses Edit di PENGATURAN, atau lihat datanya saja di perangkat ini.");
   return false;
 }
 function paintCreatorGate(){
   let dis=canEditCreator!==true,note=creatorGateNote();
-  [["rtdEditNote"],["soEditNote"],["kasEditNote"],["jadwalEditNote"]]
+  [["rtdEditNote"],["soEditNote"],["kasEditNote"],["jadwalEditNote"],["ceklisEditNote"]]
     .forEach(([id])=>{let el=$(id);if(el)el.textContent=note});
   ["rtdTarget","kasAddIn","kasAddOut","kasNama","kasJumlah","kasTanggal",
-   "soEditBtn","jadwalFoto","jadwalFotoBtn","kebersihanFoto","kebersihanFotoBtn"]
+   "soEditBtn","jadwalFoto","jadwalFotoBtn","kebersihanFoto","kebersihanFotoBtn",
+   "ceklisEditBtnReg","ceklisAddBtnReg","ceklisEditBtnCust","ceklisAddBtnCust"]
     .forEach(id=>{let el=$(id);if(el)el.disabled=dis});
   if(dis&&$("soEditBox"))$("soEditBox").style.display="none";
+  if(dis){ceklisEditMode={reg:false,cust:false};
+    ["ceklisEditBoxReg","ceklisEditBoxCust"].forEach(id=>{let eb=$(id);if(eb)eb.style.display="none"})}
+  if((ceklisRacks.length||ceklisRacksCustomize.length)&&typeof ceklisRender==="function")ceklisRender();
+}
+/* ---- KODE AKSES EDIT ---- */
+// Model data bersama APK+web (Firestore REST, pola fields existing):
+// accounts/{uid}/editcode/config {salt,hash,version,active,updatedAt}
+// dan accounts/{uid}/editdevices/{deviceId} {version,grantedAt,label}.
+// Kode 6 angka tidak pernah disimpan plaintext di server/lokal/log:
+// hash SHA-256 hex dari salt + ":" + kode, dihitung di browser lewat
+// crypto.subtle. Hak berlaku hanya bila config active dan version
+// perangkat sama dengan version config; ganti/matikan kode menaikkan
+// version sehingga hak lama gugur. isCreatorDevice murni dari
+// creatorDevice (penerima kode tidak termasuk) untuk panel pengelolaan.
+let isCreatorDevice=null,editCodeGranted=false,editCodeSuper=false;
+let editCodeConfig=null,editCodeConfigLoaded=false;
+let editCodeDevices=[],editCodeDevicesLoaded=false,editCodeDevicesError=false;
+let editCodeMsg="",editCodeBusy=false;
+function fvBool(v){return {booleanValue:v===true}}
+function editCodeParse(f){
+  if(!f)return null;
+  return {salt:S(f,"salt"),hash:S(f,"hash"),version:N(f,"version"),
+    active:!!(f.active&&f.active.booleanValue===true),
+    hasVersion:!!(f.version&&(f.version.integerValue!==undefined
+      ||f.version.doubleValue!==undefined))};
+}
+function webDeviceLabel(){
+  return /Android/i.test(navigator.userAgent)?"Android Web"
+    :/iPhone|iPad/i.test(navigator.userAgent)?"iPhone Web":"Web";
+}
+async function editCodeHash(salt,code){
+  if(!(window.crypto&&crypto.subtle))throw new Error("hash tidak tersedia");
+  let buf=await crypto.subtle.digest("SHA-256",
+    new TextEncoder().encode(salt+":"+code));
+  return [...new Uint8Array(buf)]
+    .map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function editCodeSalt(){
+  let a=new Uint8Array(16);crypto.getRandomValues(a);
+  return [...a].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function editCodeEq(a,b){
+  if(typeof a!=="string"||typeof b!=="string"||a.length!==b.length)
+    return false;
+  let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);
+  return d===0;
+}
+// Baca config + hak perangkat ini. Gagal baca jalur kode = tidak
+// berhak (fail-closed); jalur pembuat tidak ikut gugur karenanya.
+async function refreshEditCodeGrant(){
+  let myUid=uid;
+  try{
+    let cfg=editCodeParse(await doc("editcode/config"));
+    let dev=null;
+    if(cfg&&cfg.active&&cfg.hasVersion)
+      dev=await doc("editdevices/"+encodeURIComponent(deviceId()));
+    if(uid!==myUid)return false;
+    editCodeConfig=cfg?{active:cfg.active,version:cfg.version}:null;
+    editCodeConfigLoaded=true;
+    editCodeGranted=!!(cfg&&cfg.active&&cfg.hasVersion&&dev&&dev.version
+      &&(dev.version.integerValue!==undefined
+        ||dev.version.doubleValue!==undefined)
+      &&N(dev,"version")===cfg.version);
+    return editCodeGranted;
+  }catch(e){
+    if(uid===myUid){editCodeGranted=false;editCodeConfigLoaded=false}
+    return false;
+  }
+}
+async function loadEditCodeDevices(){
+  if(isCreatorDevice!==true)return;
+  let myUid=uid;
+  try{
+    let all=await listRaw("accounts/"+myUid+"/editdevices",100);
+    if(uid!==myUid)return;
+    let cfg=editCodeConfig;
+    editCodeDevices=(!cfg||!cfg.active)?[]:all
+      .filter(d=>d.fields&&d.fields.version
+        &&(d.fields.version.integerValue!==undefined
+          ||d.fields.version.doubleValue!==undefined)
+        &&N(d.fields,"version")===cfg.version)
+      .map(d=>({id:d.id,label:S(d.fields,"label"),
+        grantedAt:N(d.fields,"grantedAt")}))
+      .sort((a,b)=>b.grantedAt-a.grantedAt);
+    editCodeDevicesLoaded=true;editCodeDevicesError=false;
+  }catch(e){
+    if(uid===myUid){editCodeDevicesLoaded=false;editCodeDevicesError=true}
+  }
+  if(uid===myUid)paintEditCodePanel();
+}
+async function refreshEditCodeState(){
+  if(!uid){paintEditCodePanel();return}
+  await refreshEditCodeGrant();
+  canEditCreator=isCreatorDevice===true||editCodeGranted||editCodeSuper;
+  paintCreatorGate();
+  if(isCreatorDevice===true)await loadEditCodeDevices();
+  else paintEditCodePanel();
+}
+function paintEditCodePanel(){
+  let el=$("editCodePanel");if(!el)return;
+  let keep={};
+  ["editCodeNew","editCodeConfirm","editCodeInput"].forEach(id=>{
+    let i=$(id);if(i)keep[id]=i.value});
+  let dis=editCodeBusy?" disabled":"";
+  let msg=editCodeMsg
+    ?'<div class="small" id="editCodeMsg" style="margin-top:8px">'
+      +esc(editCodeMsg)+"</div>"
+    :'<div class="small" id="editCodeMsg"></div>';
+  if(isCreatorDevice===null){
+    el.innerHTML="<b>🔑 KODE AKSES EDIT</b>\n"
+      +"Memeriksa hak edit perangkat ini…"+msg;
+  }else if(isCreatorDevice){
+    let status=!editCodeConfigLoaded?"Status kode belum bisa dimuat."
+      :!editCodeConfig?"Status: Kode Akses Edit belum dibuat."
+      :editCodeConfig.active
+        ?"Status: Kode Akses Edit aktif. HP lain seakun yang memasukkan kode ini berhak edit."
+        :"Status: Kode Akses Edit tidak aktif.";
+    let list;
+    if(!editCodeConfigLoaded||(editCodeConfig&&editCodeConfig.active
+        &&!editCodeDevicesLoaded&&!editCodeDevicesError))
+      list='<div class="small">Memuat daftar HP berhak edit…</div>';
+    else if(editCodeDevicesError)
+      list='<div class="small">Daftar HP berhak edit belum bisa dimuat.</div>';
+    else if(!editCodeConfig||!editCodeConfig.active
+        ||!editCodeDevices.length)
+      list='<div class="small">Belum ada HP lain yang berhak edit lewat kode.</div>';
+    else list=editCodeDevices.map((d,i)=>{
+      let when=d.grantedAt?new Date(d.grantedAt).toLocaleString("id-ID",
+        {timeZone:"Asia/Jakarta",day:"numeric",month:"long",year:"numeric",
+         hour:"2-digit",minute:"2-digit"}):"";
+      return '<div class="kv"><span><b>'+esc(d.label||"Perangkat")+"</b>"
+        +(when?'<br><span class="small">Berhak sejak '+esc(when)
+          +"</span>":"")
+        +'</span><button class="red shrink" style="width:auto;margin:0;'
+        +'padding:9px 14px"'+dis+' onclick="editCodeRevoke('+i
+        +')">Cabut</button></div>';
+    }).join("");
+    el.innerHTML="<b>🔑 KODE AKSES EDIT</b>\n"
+      +"Buat kode 6 angka untuk memberi hak edit ke HP lain seakun. "
+      +"Perangkat pembuat ini tetap berhak edit. Mengganti atau "
+      +"mematikan kode menggugurkan hak edit lama.\n"+esc(status)
+      +'<input id="editCodeNew" type="password" inputmode="numeric" '
+      +'pattern="[0-9]*" maxlength="6" autocomplete="new-password" '
+      +'placeholder="Kode baru 6 angka">'
+      +'<input id="editCodeConfirm" type="password" inputmode="numeric" '
+      +'pattern="[0-9]*" maxlength="6" autocomplete="new-password" '
+      +'placeholder="Ulangi kode 6 angka">'
+      +'<button class="gold"'+dis+' onclick="editCodeSave()">💾 '
+      +(editCodeConfig&&editCodeConfig.active?"GANTI":"BUAT")
+      +" KODE AKSES EDIT</button>"
+      +(editCodeConfig&&editCodeConfig.active
+        ?'<button class="red"'+dis+' onclick="editCodeDisable()">'
+          +"⛔ MATIKAN KODE AKSES EDIT</button>":"")
+      +(!editCodeConfigLoaded||editCodeDevicesError
+        ?'<button class="dark"'+dis+' onclick="refreshEditCodeState()">'
+          +"🔄 Muat Ulang</button>":"")
+      +"\n<b>HP BERHAK EDIT</b>"+list+msg;
+  }else{
+    let status=editCodeGranted
+        ?"✅ Perangkat ini berhak edit lewat Kode Akses Edit."
+      :canEditCreator===true?"✅ Perangkat ini berhak edit."
+      :"Perangkat ini belum berhak edit bagian pembuat akun.";
+    el.innerHTML="<b>🔑 KODE AKSES EDIT</b>\n"
+      +"Masukkan kode 6 angka dari perangkat pembuat akun toko untuk "
+      +"berhak mengubah Jadwal, KAS TOKO, Edit SO/CEKLIS JADWAL SO, "
+      +"dan target laporan di perangkat ini.\n"+esc(status)
+      +'<label class="small"><b>MASUKKAN KODE AKSES</b></label>'
+      +'<input id="editCodeInput" type="password" inputmode="numeric" '
+      +'pattern="[0-9]*" maxlength="6" autocomplete="off" '
+      +'placeholder="Kode 6 angka">'
+      +'<button class="gold"'+dis+' onclick="editCodeEnter()">'
+      +"🔓 MASUKKAN KODE AKSES</button>"
+      +(!editCodeConfigLoaded
+        ?'<button class="dark"'+dis+' onclick="refreshEditCodeState()">'
+          +"🔄 Muat Ulang</button>":"")+msg;
+  }
+  Object.keys(keep).forEach(id=>{let i=$(id);if(i)i.value=keep[id]});
+}
+async function editCodeSave(){
+  if(editCodeBusy||isCreatorDevice!==true)return;
+  let code=$("editCodeNew")?$("editCodeNew").value:"";
+  let confirmCode=$("editCodeConfirm")?$("editCodeConfirm").value:"";
+  if(!/^\d{6}$/.test(code)||!/^\d{6}$/.test(confirmCode)){
+    editCodeMsg="Kode harus tepat 6 angka.";paintEditCodePanel();return}
+  if(code!==confirmCode){
+    editCodeMsg="Kode dan ulangannya tidak sama.";paintEditCodePanel();return}
+  let myUid=uid;editCodeBusy=true;paintEditCodePanel();
+  try{
+    let cur=editCodeParse(await doc("editcode/config"));
+    if(uid!==myUid||isCreatorDevice!==true)return;
+    let salt=editCodeSalt(),hash=await editCodeHash(salt,code);
+    if(uid!==myUid)return;
+    let ok=await patchDoc("editcode/config",{salt:fvStr(salt),
+      hash:fvStr(hash),version:fvInt((cur?cur.version:0)+1),
+      active:fvBool(true),updatedAt:fvInt(Date.now())});
+    if(uid!==myUid)return;
+    if(!ok)throw new Error("gagal menyimpan");
+    ["editCodeNew","editCodeConfirm"].forEach(id=>{
+      let i=$(id);if(i)i.value=""});
+    editCodeMsg="Kode Akses Edit tersimpan. Hak edit HP lama gugur; "
+      +"HP lain masukkan kode baru ini di PENGATURAN.";
+    await refreshEditCodeState();
+  }catch(e){
+    if(uid===myUid)
+      editCodeMsg="Gagal menyimpan Kode Akses Edit. Coba lagi.";
+  }finally{
+    editCodeBusy=false;if(uid===myUid)paintEditCodePanel();
+  }
+}
+async function editCodeDisable(){
+  if(editCodeBusy||isCreatorDevice!==true)return;
+  if(!confirm("Matikan Kode Akses Edit? Semua HP yang berhak lewat "
+      +"kode akan kehilangan hak edit."))return;
+  let myUid=uid;editCodeBusy=true;paintEditCodePanel();
+  try{
+    let cur=editCodeParse(await doc("editcode/config"));
+    if(uid!==myUid||isCreatorDevice!==true)return;
+    if(!cur||!cur.active){
+      editCodeMsg="Kode Akses Edit sudah tidak aktif.";
+      await refreshEditCodeState();return;
+    }
+    let ok=await patchDoc("editcode/config",{salt:fvStr(""),
+      hash:fvStr(""),version:fvInt(cur.version+1),
+      active:fvBool(false),updatedAt:fvInt(Date.now())});
+    if(uid!==myUid)return;
+    if(!ok)throw new Error("gagal menyimpan");
+    editCodeMsg="Kode Akses Edit dimatikan. Hak edit lewat kode gugur.";
+    await refreshEditCodeState();
+  }catch(e){
+    if(uid===myUid)
+      editCodeMsg="Gagal mematikan Kode Akses Edit. Coba lagi.";
+  }finally{
+    editCodeBusy=false;if(uid===myUid)paintEditCodePanel();
+  }
+}
+async function editCodeRevoke(i){
+  if(editCodeBusy||isCreatorDevice!==true)return;
+  let d=editCodeDevices[i];if(!d)return;
+  if(!confirm("Cabut hak edit "+(d.label||"perangkat ini")
+      +"? Perangkat itu harus memasukkan kode lagi untuk berhak edit."))
+    return;
+  let myUid=uid;editCodeBusy=true;paintEditCodePanel();
+  try{
+    let ok=await deleteRaw("accounts/"+myUid+"/editdevices/"
+      +encodeURIComponent(d.id));
+    if(uid!==myUid)return;
+    if(!ok)throw new Error("gagal mencabut");
+    editCodeMsg="Hak edit perangkat itu sudah dicabut.";
+    await refreshEditCodeState();
+  }catch(e){
+    if(uid===myUid)editCodeMsg="Gagal mencabut hak edit. Coba lagi.";
+  }finally{
+    editCodeBusy=false;if(uid===myUid)paintEditCodePanel();
+  }
+}
+// Jeda percobaan salah lokal, terikat uid akun ini (bukan hak edit,
+// jadi tidak ikut dibersihkan saat logout/ganti akun).
+function editCodeFailState(){
+  try{
+    let v=JSON.parse(localStorage.getItem(
+      "wa_editcode_fail_"+(uid||"anon"))||"null");
+    if(v&&isFinite(v.count)&&isFinite(v.until))
+      return {count:Number(v.count),until:Number(v.until)};
+  }catch(e){}
+  return {count:0,until:0};
+}
+function editCodeFailSave(st){
+  try{localStorage.setItem("wa_editcode_fail_"+(uid||"anon"),
+    JSON.stringify(st))}catch(e){}
+}
+async function editCodeEnter(){
+  if(editCodeBusy||isCreatorDevice!==false)return;
+  let input=$("editCodeInput");
+  let code=input?input.value:"";
+  if(!/^\d{6}$/.test(code)){
+    editCodeMsg="Kode harus tepat 6 angka.";paintEditCodePanel();return}
+  let fail=editCodeFailState();
+  if(fail.until>Date.now()){
+    editCodeMsg="Terlalu banyak percobaan. Coba lagi dalam "
+      +Math.ceil((fail.until-Date.now())/60000)+" menit.";
+    paintEditCodePanel();return;
+  }
+  let myUid=uid;editCodeBusy=true;
+  if(input)input.value="";
+  paintEditCodePanel();
+  let matched=false;
+  try{
+    let cfg=editCodeParse(await doc("editcode/config"));
+    if(uid!==myUid)return;
+    if(cfg&&cfg.active&&cfg.hasVersion&&cfg.salt&&cfg.hash)
+      matched=editCodeEq(await editCodeHash(cfg.salt,code),cfg.hash);
+    if(uid!==myUid)return;
+    if(matched){
+      let ok=await patchDoc("editdevices/"
+        +encodeURIComponent(deviceId()),
+        {version:fvInt(cfg.version),grantedAt:fvInt(Date.now()),
+         label:fvStr(webDeviceLabel())});
+      if(uid!==myUid)return;
+      if(!ok)throw new Error("gagal menyimpan hak");
+      try{localStorage.removeItem(
+        "wa_editcode_fail_"+myUid)}catch(e){}
+      editCodeMsg="✅ Kode cocok. Perangkat ini sekarang berhak edit.";
+      await refreshEditCodeState();
+    }else{
+      // Kode salah, belum dibuat, atau tidak aktif: pesan generik sama.
+      fail.count+=1;
+      let jeda=fail.count>=5;
+      if(jeda){fail.until=Date.now()+5*60*1000;fail.count=0}
+      editCodeFailSave(fail);
+      editCodeMsg="Kode tidak cocok."
+        +(jeda?" Terlalu banyak percobaan, coba lagi dalam 5 menit.":"");
+    }
+  }catch(e){
+    if(uid===myUid)editCodeMsg=matched
+      ?"Kode cocok tetapi hak edit gagal disimpan. Coba lagi."
+      :"Kode tidak bisa diperiksa sekarang. Coba lagi.";
+  }finally{
+    editCodeBusy=false;if(uid===myUid)paintEditCodePanel();
+  }
 }
 // Kosongkan semua cache per akun (chat, foto chat, draf, data toko di
 // memori) supaya sisa akun lama tidak tampil sesudah logout/ganti akun.
@@ -439,14 +883,40 @@ function clearAccountCaches(){
   chatProofCache={};chatSig="";chatReply=null;chatLastDocs={};
   workerHistory=[];buktiBase64="";jadwalDataCache=null;
   kasDataCache={in:[],out:[]};soCustom=[];memberRows=[];
+  ceklisRacks=[];ceklisRacksCustomize=[];ceklisData={};ceklisDataCustomize={};
+  ceklisPhotos={};ceklisPhotosCustomize={};ceklisLoadedOk=false;ceklisRawDayUnknown={};
+  ceklisLoadedDate="";ceklisEditMode={reg:false,cust:false};ceklisPendingSave=null;
+  ceklisQuery="";ceklisExact=null;ceklisLoadSeq++;
+  let cs=$("ceklisSearch");if(cs)cs.value="";let cc=$("ceklisSearchClear");if(cc)cc.style.display="none";
+  ["ceklisEditBoxReg","ceklisEditBoxCust","ceklisPopup","ceklisBig","ceklisNotFound"]
+    .forEach(id=>{let el=$(id);if(el)el.style.display="none"});
+  let csum=$("ceklisSummary");if(csum)csum.textContent="Memuat CEKLIS JADWAL SO…";
+  let cst=$("ceklisStatus");if(cst)cst.textContent="Ceklis, Minus, dan bukti foto tersimpan otomatis seakun.";
+  let csi=$("ceklisSearchInfo");if(csi)csi.textContent="";
+  let cpb=$("ceklisPopupBody");if(cpb)cpb.textContent="";
+  clearTimeout(ceklisSaveTimer);
   accountFields=null;canEditCreator=null;storeName="";isTrial=false;
-  ["chatList","workerChat","kasRows","soList","jadwalData","kebersihanCheck"]
+  isCreatorDevice=null;editCodeGranted=false;editCodeSuper=false;
+  editCodeConfig=null;editCodeConfigLoaded=false;editCodeDevices=[];
+  editCodeDevicesLoaded=false;editCodeDevicesError=false;
+  editCodeMsg="";editCodeBusy=false;
+  ["editCodeNew","editCodeConfirm","editCodeInput"].forEach(id=>{
+    let el=$(id);if(el)el.value=""});
+  paintEditCodePanel();
+  ["chatList","workerChat","kasRows","soList","jadwalData","kebersihanCheck","ceklisListReg","ceklisListCust"]
     .forEach(id=>{let el=$(id);if(el)el.innerHTML=""});
   ["chatInput","qa","qaJudul","lapEdit","note"].forEach(id=>{
     let el=$(id);if(el)el.value=""});
   ["chatFile","buktiFile"].forEach(id=>{let el=$(id);if(el)el.value=""});
   let bp=$("buktiPreview");if(bp)bp.style.display="none";
   let rb=$("chatReplyBox");if(rb)rb.style.display="none";
+  clearTimeout(rumusTimer);rumusDirty=false;rumusSpdMode="SPD";rumusGrowthPeriode="MoM";
+  ["rumusSpd","rumusStd","rumusApc","rumusGrowthSpdIni","rumusGrowthSpdLalu",
+   "rumusGrowthStdIni","rumusGrowthStdLalu","rumusGrowthApcIni","rumusGrowthApcLalu",
+   "rumusBeTarget","rumusBeSales","rumusBeDay","rumusBeWorkDays","rumusPbPkm","rumusPbOh"]
+    .forEach(id=>{let el=$(id);if(el)el.value=""});
+  refreshRumusModeBtns();updateRumus(false);
+  monitoringTab("ikt");
 }
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const validB64=(s,max)=>typeof s==="string"&&s.length>0&&s.length<=(max||30000000)&&/^[A-Za-z0-9+/]+={0,2}$/.test(s);
@@ -503,7 +973,7 @@ function lsSet(k,v){try{localStorage.setItem(lsKey(k),JSON.stringify(v))}catch(e
 
 const FEATURES=[
  ["maxdis","MAXDIS","ALARM RUMUS QTY","⏰","g1"],["beanspot","BEANSPOT","SENIN • RABU • JUM'AT","☕","g2"],
- ["ikt","MONITORING IKT","TARGET SALES PER HARI","📊","g3"],["so","SO RAWAN HILANG","SELISIH PER SHIFT","📦","g4"],
+ ["ikt","MONITORING TOKO","MONITORING IKT, BTSB & RUMUS TOKO","📊","g3"],["so","SO RAWAN HILANG","SELISIH PER SHIFT","📦","g4"],["ceklisso","CEKLIS JADWAL SO","RAK REGULER & CUSTOMIZE, MINUS & FOTO","✅","g24"],
  ["catatan","CATATAN","CATATAN PER TANGGAL","📝","g5"],["kas","KAS TOKO","PEMASUKAN & PENGELUARAN","💰","g6"],
  ["jadwal","JADWAL","TABEL JADWAL KARYAWAN","🗓️","g7"],["kebersihan","JADWAL KEBERSIHAN","BERSIH RAK SEBELUM LIBUR","🧹","g8"],
  ["admin","INFO ADMIN","ADUAN BUG & MASALAH","📣","g9"],["member","NEW MEMBER SCAN","LAPORAN MEMBER BARU","🆕","g10"],
@@ -536,6 +1006,10 @@ function go(id,arg){
   if(id==="pesanan")orderRender();
   if(id==="force")fmRender();
   if(id==="format")formatRender();
+  if(id==="ceklisso")loadCeklis();
+  if(id==="ikt")loadMonitoringToko();
+  if(id==="atur")refreshEditCodeState();
+  if(id==="admin")autoDeleteCheck();
 }
 function toggleDaftar(){let b=$("daftarBox");b.style.display=b.style.display==="none"?"block":"none"}
 async function authPost(path,body){
@@ -572,6 +1046,7 @@ async function daftar(){
     }catch(e){}
     await patchDoc("",{name:fvStr(namaNorm),email:fvStr($("email").value.trim()),
       creatorDevice:fvStr(deviceId()),activated:fvInt(0),trialUntil:fvInt(0),trialDevice:fvStr("")});
+    try{await patchDoc("",{createdAt:fvInt(Date.now())})}catch(e){}
     try{await patchRaw("stores/"+claimKey,{uid:fvStr(uid),name:fvStr(namaNorm),email:fvStr($("email").value.trim())})}catch(e){}
     alert("Akun terdaftar. Lanjutkan aktivasi atau coba trial 24 jam.");
     show();
@@ -611,17 +1086,19 @@ async function logDevice(act){
   }catch(e){}
 }
 async function show(){
-  canEditCreator=null;paintCreatorGate();
+  canEditCreator=null;isCreatorDevice=null;editCodeGranted=false;
+  editCodeSuper=false;editCodeConfig=null;editCodeConfigLoaded=false;
+  editCodeDevices=[];editCodeDevicesLoaded=false;
+  editCodeDevicesError=false;editCodeMsg="";
+  paintCreatorGate();paintEditCodePanel();
   $("login").style.display="none";$("app").style.display="block";
-  renderHome();paintSettings();paintSched();renderLorong();updateNextAlarm();
+  renderHome();paintSettings();paintSched();initAll();updateNextAlarm();
   await logDevice("Login lewat Web iOS");
   if(deviceLimitHit){
     alert("Akun ini sudah dipakai 15 perangkat (maksimal). Keluar dari perangkat lain dulu ya.");
     logout();return;
   }
-  lorongs=lsGet("lorongs",null);
-  if(!Array.isArray(lorongs)||!lorongs.length)lorongs=[{name:"LORONG 1",qty:"",div:10},{name:"LORONG 2",qty:"",div:10},{name:"LORONG 3",qty:"",div:10}];
-  renderLorong();
+  initAll();
   await syncServerTime();
   try{
     let f=await doc("");accountFields=f;
@@ -635,17 +1112,25 @@ async function show(){
       &&(!trialDev||trialDev===deviceId());
     locked=!(activated||isTrial);
     storeName=S(f,"name")||"TOKO";
-    // Hak edit: perangkat pembuat akun ini. Bila bukan, cek apakah akun
+    // Hak edit: perangkat pembuat akun ini ATAU perangkat berhak Kode
+    // Akses Edit (config active + version editdevices sama; gagal baca
+    // jalur kode = tidak berhak). Bila keduanya bukan, cek apakah akun
     // ini boleh mendaftar semua akun (hanya pengelola yang bisa) tanpa
     // menampilkan identitas apa pun ke pengguna.
-    if(f&&S(f,"creatorDevice")&&S(f,"creatorDevice")===deviceId()){
+    isCreatorDevice=!!(f&&S(f,"creatorDevice")
+      &&S(f,"creatorDevice")===deviceId());
+    await refreshEditCodeGrant();
+    if(isCreatorDevice||editCodeGranted){
       canEditCreator=true;
     }else{
       try{let pr=await fsFetch("accounts?pageSize=1");
-        canEditCreator=pr.ok;}catch(e){canEditCreator=false}
+        editCodeSuper=pr.ok;canEditCreator=pr.ok;
+      }catch(e){editCodeSuper=false;canEditCreator=false}
     }
-  }catch(e){locked=true;storeName="TOKO";canEditCreator=false}
-  paintCreatorGate();
+  }catch(e){locked=true;storeName="TOKO";canEditCreator=false;
+    isCreatorDevice=false;editCodeGranted=false;editCodeSuper=false}
+  paintCreatorGate();paintEditCodePanel();
+  if(isCreatorDevice===true)loadEditCodeDevices();
   if(!locked){
     try{let df=await doc("devices/"+deviceId());if(df&&N(df,"locked")>0)locked=true}catch(e){}
   }
@@ -771,33 +1256,35 @@ function maxdisSeconds(qty,div){
   return Math.floor(r)*60+Math.round((r-Math.floor(r))*10);
 }
 function fmtSec(s){s=Math.round(s);let m=Math.floor(s/60),d=s%60;return (m?m+" menit":"")+(m&&d?" ":"")+(d||!m?d+" detik":"")}
-let lorongs=lsGet("lorongs",null);
-if(!Array.isArray(lorongs)||!lorongs.length)lorongs=[{name:"LORONG 1",qty:"",div:10},{name:"LORONG 2",qty:"",div:10},{name:"LORONG 3",qty:"",div:10}];
-function saveLorongs(){lsSet("lorongs",lorongs)}
-function renderLorong(){
-  $("lorongList").innerHTML=lorongs.map((l,i)=>{
-    let sec=maxdisSeconds(l.qty,l.div);
-    return '<div class="card"><div class="row"><input value="'+esc(l.name)+'" onchange="lorongSet('+i+',\'name\',this.value)" style="font-weight:800">'
-      +'<button class="red shrink" style="width:auto" onclick="removeLorong('+i+')">Hapus</button></div>'
-      +'<div class="row"><input type="number" inputmode="decimal" placeholder="QTY" value="'+esc(l.qty)+'" oninput="lorongSet('+i+',\'qty\',this.value)">'
-      +'<input type="number" inputmode="decimal" placeholder="Pembagi" value="'+esc(l.div)+'" oninput="lorongSet('+i+',\'div\',this.value)"></div>'
-      +'<div class="small">HASIL: '+(sec?fmtSec(sec).toUpperCase():"-")+'</div></div>';
-  }).join("");
+// v252: panel LORONG dihapus, MaxDis hanya ALL LORONG. Data lorong lama
+// diabaikan; pembagi lama panel pertama diwarisi sekali bila ada.
+function initAll(){
+  let saved=lsGet("allLorong",null);
+  if(!saved){let old=lsGet("lorongs",null);
+    saved={qty:"",div:(Array.isArray(old)&&old[0]&&old[0].div)||10};}
+  $("allQty").value=saved.qty||"";$("allDiv").value=saved.div||10;
+  allChanged();
+}
+function allChanged(){
+  lsSet("allLorong",{qty:$("allQty").value,div:$("allDiv").value});
+  let q=allQtySum(),div=parseFloat($("allDiv").value)||0,sec=maxdisSeconds(q,div);
+  $("allInfo").textContent=sec>0?("= "+q+" QTY : "+div+" = "+fmtSec(sec))
+    :"Input bertanda + dijumlah jadi QTY, lalu dibagi pembagi.";
   updateMaxdisSummary();
 }
-function lorongSet(i,k,v){lorongs[i][k]=v;saveLorongs();renderLorong()}
-function addLorong(){lorongs.push({name:"LORONG "+(lorongs.length+1),qty:"",div:10});saveLorongs();renderLorong()}
-function removeLorong(i){if(lorongs.length<=1)return alert("Minimal 1 panel lorong");lorongs.splice(i,1);saveLorongs();renderLorong()}
 function updateMaxdisSummary(extra){
-  let totalQty=lorongs.reduce((a,l)=>a+(parseFloat(l.qty)||0),0);
-  let totalSec=lorongs.reduce((a,l)=>a+maxdisSeconds(l.qty,l.div),0);
-  $("maxdisSummary").textContent="Total Inputan QTY: "+totalQty+"\nTotal Waktu: "+fmtSec(totalSec)
-    +(runState?"\nBerjalan: "+runState.label+" • sisa "+fmtSec(Math.max(0,(runState.end-Date.now())/1000)):"")
+  let q=allQtySum(),div=parseFloat($("allDiv").value)||0;
+  let sec=maxdisSeconds(q,div);
+  let penilaian=!sec||!runState&&!extra?"😴 Tidak mengerjakan"
+    :runState?"🐰 Sesuai — pengerjaan berjalan tepat waktu":"";
+  $("maxdisSummary").textContent="Total Inputan QTY: "+q+"\nTotal Waktu: "+fmtSec(sec)
+    +"\nSisa waktu penyelesaian: "+(runState?fmtSec(Math.max(0,(runState.end-Date.now())/1000)):"belum berjalan")
+    +(penilaian?"\n"+penilaian:"")
     +(extra?"\n"+extra:"");
 }
 let runQueue=[],runState=null,runTimer=null,runStartedAt=0,runOvertime=0,runDone=0;
 function startQueue(items){
-  if(!items.length)return alert("Isi QTY lorong dulu ya");
+  if(!items.length)return alert("Isi ALL LORONG dulu, contoh 5+5+5+5");
   runQueue=items.slice();runStartedAt=Date.now();runOvertime=0;runDone=0;
   nextRun();
 }
@@ -811,7 +1298,7 @@ function nextRun(){
     updateMaxdisSummary();paintRunButtons();
     if(Date.now()>=runState.end){
       clearInterval(runTimer);
-      showAlarmOverlay("⚠️ SEGERA SELESAIKAN "+it.label+" ⚠️","Ketuk MATIKAN ALARM untuk lanjut lorong berikutnya.",over=>{
+      showAlarmOverlay("⚠️ SEGERA SELESAIKAN "+it.label+" ⚠️","Ketuk MATIKAN ALARM, pengerjaan MaxDis selesai.",over=>{
         runOvertime+=over;runDone++;runState=null;nextRun();
       });
     }
@@ -830,12 +1317,6 @@ function finishRun(){
 function paintRunButtons(){
   let all=runState&&runState.label==="ALL LORONG";
   $("allBtn").textContent=all?("⏳ ALL LORONG BERJALAN — sisa "+fmtSec(Math.max(0,(runState.end-Date.now())/1000))):"▶ Mulai ALL LORONG";
-  $("startLorongBtn").textContent=runState&&!all?("⏳ "+runState.label+" BERJALAN — sisa "+fmtSec(Math.max(0,(runState.end-Date.now())/1000))):"▶ Mulai LORONG 1";
-}
-function startLorong(){
-  if(runState)return;
-  let items=lorongs.map((l,i)=>({label:(l.name||("LORONG "+(i+1))).toUpperCase(),sec:maxdisSeconds(l.qty,l.div)})).filter(x=>x.sec>0);
-  startQueue(items);
 }
 function allQtySum(){
   let v=$("allQty").value.trim();if(!v)return 0;
@@ -843,9 +1324,10 @@ function allQtySum(){
 }
 function startAll(){
   if(runState)return;
-  let q=allQtySum(),div=parseFloat(lorongs[0]&&lorongs[0].div)||10,sec=maxdisSeconds(q,div);
+  let q=allQtySum(),div=parseFloat($("allDiv").value)||0,sec=maxdisSeconds(q,div);
   $("allInfo").textContent="ALL LORONG QTY "+q+" : "+div+" = "+fmtSec(sec);
-  if(sec<=0)return alert("Isi ALL LORONG dulu, contoh 5+5+5+5");
+  if(q<=0){jingle("KACAU");return alert("😴 KACAU! Isi ALL LORONG dulu, contoh 5+5+5+5")}
+  if(div<=0)return alert("Pembagi harus lebih dari 0, contoh 10");
   startQueue([{label:"ALL LORONG",sec}]);
 }
 function cancelMaxdis(){
@@ -903,6 +1385,271 @@ function hitungIkt(){
   let n=parseFloat($("netsales").value)||0,h=parseFloat($("hari").value)||0;
   lsSet("ikt",{n,h});
   $("iktOut").textContent=h?("TARGET SALES PER HARI: "+Math.round(n/h).toLocaleString("id-ID")):"Isi NET SALES dan HARI dulu.";
+}
+/* ---- MONITORING TOKO: BTSB ---- */
+let btsbDirty=false,btsbTimer=null,btsbPercent=0.15;
+function btsbPercentLabel(p){return p.toFixed(2).replace(".",",")+"%"}
+function validBtsbPercent(p){return [0.14,0.15,0.17,0.19].includes(p)?p:0.15}
+function refreshBtsbPercentBtns(){
+  [[0.14,"btsbPct014"],[0.15,"btsbPct015"],[0.17,"btsbPct017"],[0.19,"btsbPct019"]]
+    .forEach(([p,id])=>{let el=$(id);if(el)el.className=(p===btsbPercent?"gold":"dark")});
+  let card=$("btsbFormulaCard");
+  if(card)card.textContent="Batas Toleransi (BTSB) = "+btsbPercentLabel(btsbPercent)
+    +" × Total Net Sales (1 bulan). Beban NSB = Total Barang Hilang saat SO − BTSB.";
+}
+function setBtsbPercent(p){
+  p=validBtsbPercent(p);
+  if(p===btsbPercent)return;
+  btsbPercent=p;refreshBtsbPercentBtns();updateBtsb(true);
+}
+function monitoringTab(tab){
+  if(tab===true)tab="btsb";else if(tab===false||!tab)tab="ikt";
+  if(!["ikt","btsb","rumus"].includes(tab))tab="ikt";
+  $("iktBox").style.display=tab==="ikt"?"block":"none";
+  $("btsbBox").style.display=tab==="btsb"?"block":"none";
+  $("rumusBox").style.display=tab==="rumus"?"block":"none";
+  $("iktTabBtn").className=tab==="ikt"?"gold":"dark";
+  $("btsbTabBtn").className=tab==="btsb"?"gold":"dark";
+  $("rumusTabBtn").className=tab==="rumus"?"gold":"dark";
+}
+function btsbNum(id){return parseInt(($(id).value||"").replace(/[^0-9]/g,""),10)||0}
+function btsbPct(id){let v=parseFloat(($(id).value||"").replace(",","."));return isNaN(v)||v<0?0:v}
+function rpFmt(v){return Math.round(v).toLocaleString("id-ID")}
+function btsbInput(el){
+  let digits=el.value.replace(/[^0-9]/g,"");
+  el.value=digits?rpFmt(parseInt(digits,10)):"";
+  updateBtsb(true);
+}
+function btsbData(){return{netSales:btsbNum("btsbNet"),barangHilang:btsbNum("btsbHilang"),
+  acos:btsbPct("btsbAcos"),cos:btsbPct("btsbCos"),crew:btsbPct("btsbCrew"),percent:btsbPercent}}
+function applyBtsb(d){
+  d=d||{};
+  $("btsbNet").value=d.netSales?rpFmt(d.netSales):"";
+  $("btsbHilang").value=d.barangHilang?rpFmt(d.barangHilang):"";
+  $("btsbAcos").value=d.acos||"";$("btsbCos").value=d.cos||"";$("btsbCrew").value=d.crew||"";
+  btsbPercent=validBtsbPercent(d.percent);refreshBtsbPercentBtns();
+  updateBtsb(false);
+}
+function updateBtsb(save){
+  let d=btsbData();
+  let btsb=Math.round(d.netSales*btsbPercent/100);
+  let nsb=Math.max(0,d.barangHilang-btsb);
+  $("btsbTolValue").textContent="Rp "+rpFmt(btsb);
+  $("btsbNsbValue").textContent="Rp "+rpFmt(nsb);
+  if(!d.netSales&&!d.barangHilang){
+    $("btsbTolFormula").textContent="Isi Total Net Sales dulu.";
+    $("btsbNsbFormula").textContent="Isi Total Barang Hilang saat SO dulu.";
+  }else if(d.barangHilang>btsb){
+    $("btsbTolFormula").textContent=btsbPercentLabel(btsbPercent)+" × Rp "+rpFmt(d.netSales);
+    $("btsbNsbFormula").textContent="Rp "+rpFmt(d.barangHilang)+" − Rp "+rpFmt(btsb)
+      +"\nBarang hilang melebihi batas toleransi, tim toko menanggung beban NSB.";
+  }else{
+    $("btsbTolFormula").textContent=btsbPercentLabel(btsbPercent)+" × Rp "+rpFmt(d.netSales);
+    $("btsbNsbFormula").textContent="Barang hilang masih dalam batas toleransi, tidak ada beban NSB.";
+  }
+  let total=d.acos+d.cos+d.crew;
+  let share="ACOS: Rp "+rpFmt(nsb*d.acos/100)+"\nCOS: Rp "+rpFmt(nsb*d.cos/100)
+    +"\nCrew: Rp "+rpFmt(nsb*d.crew/100);
+  if(total>0&&Math.abs(total-100)>0.001)
+    share+="\n⚠️ Total porsi baru "+String(total).replace(".",",")+"%, belum 100%.";
+  $("btsbShare").textContent=share;
+  if(save){
+    btsbDirty=true;lsSet("btsb",d);
+    clearTimeout(btsbTimer);
+    btsbTimer=setTimeout(async()=>{
+      if(!btsbDirty)return;btsbDirty=false;
+      try{await refreshToken();
+        await patchDoc("monitoring/btsb",{data:fvStr(JSON.stringify(btsbData())),
+          updatedBy:fvStr("Web"),updatedAt:fvInt(Date.now())});}catch(e){}
+    },800);
+  }
+}
+/* ---- MONITORING TOKO: RUMUS TOKO ---- */
+let rumusDirty=false,rumusTimer=null,rumusSpdMode="SPD",rumusGrowthPeriode="MoM";
+function validRumusSpdMode(m){m=String(m||"").toUpperCase();return ["SPD","STD","APC"].includes(m)?m:"SPD"}
+function validRumusGrowthPeriode(m){
+  m=String(m||"").trim();
+  if(["MoM","YoY","WoW"].includes(m))return m;
+  if(/tahun|year/i.test(m))return "YoY";
+  if(/minggu|week/i.test(m))return "WoW";
+  if(/bulan|month/i.test(m))return "MoM";
+  if(/harian|hari|day/i.test(m))return "WoW";
+  return "MoM";
+}
+function rumusGrowthPeriodeWord(){return rumusGrowthPeriode==="YoY"?"Tahun":rumusGrowthPeriode==="WoW"?"Minggu":"Bulan"}
+function refreshRumusModeBtns(){
+  [["SPD","rumusSpdModeSpd"],["STD","rumusSpdModeStd"],["APC","rumusSpdModeApc"]]
+    .forEach(([m,id])=>{let el=$(id);if(el)el.className=(m===rumusSpdMode?"gold":"dark")});
+  [["rumusSpdRow","SPD"],["rumusStdRow","STD"],["rumusApcRow","APC"]]
+    .forEach(([id,m])=>{let el=$(id);if(el)el.style.display=(m===rumusSpdMode?"none":"block")});
+  [["MoM","rumusGrowthMoM"],["YoY","rumusGrowthYoY"],["WoW","rumusGrowthWoW"]]
+    .forEach(([m,id])=>{let el=$(id);if(el)el.className=(m===rumusGrowthPeriode?"gold":"dark")});
+  let w=rumusGrowthPeriodeWord();
+  [["rumusGrowthSpdIniLabel","SPD "+w+" Ini (Rp)"],["rumusGrowthSpdLaluLabel","SPD "+w+" Lalu (Rp)"],
+   ["rumusGrowthStdIniLabel","STD "+w+" Ini (konsumen)"],["rumusGrowthStdLaluLabel","STD "+w+" Lalu (konsumen)"],
+   ["rumusGrowthApcIniLabel","APC "+w+" Ini (Rp)"],["rumusGrowthApcLaluLabel","APC "+w+" Lalu (Rp)"]]
+    .forEach(([id,t])=>{let el=$(id);if(el)el.textContent=t});
+}
+function setRumusSpdMode(m){
+  m=validRumusSpdMode(m);if(m===rumusSpdMode)return;
+  rumusSpdMode=m;refreshRumusModeBtns();updateRumus(true);
+}
+function setRumusGrowthMode(m){
+  m=validRumusGrowthPeriode(m);if(m===rumusGrowthPeriode)return;
+  rumusGrowthPeriode=m;refreshRumusModeBtns();updateRumus(true);
+}
+function rumusNum(id){return parseInt(($(id).value||"").replace(/[^0-9]/g,""),10)||0}
+function rumusInput(el){
+  let digits=el.value.replace(/[^0-9]/g,"");
+  el.value=digits?rpFmt(parseInt(digits,10)):"";
+  updateRumus(true);
+}
+function rumusData(){
+  let spdIni=rumusNum("rumusGrowthSpdIni"),spdLalu=rumusNum("rumusGrowthSpdLalu");
+  return{spdMode:rumusSpdMode,spd:rumusNum("rumusSpd"),
+  std:rumusNum("rumusStd"),apc:rumusNum("rumusApc"),
+  growthPeriode:rumusGrowthPeriode,
+  growthSpdIni:spdIni,growthSpdLalu:spdLalu,
+  growthStdIni:rumusNum("rumusGrowthStdIni"),growthStdLalu:rumusNum("rumusGrowthStdLalu"),
+  growthApcIni:rumusNum("rumusGrowthApcIni"),growthApcLalu:rumusNum("rumusGrowthApcLalu"),
+  growthMode:rumusGrowthPeriode==="WoW"?"Harian":"Bulanan",growthNow:spdIni,
+  growthPrev:spdLalu,
+  beTarget:rumusNum("rumusBeTarget"),beSales:rumusNum("rumusBeSales"),
+  beDay:rumusNum("rumusBeDay"),beWorkDays:rumusNum("rumusBeWorkDays"),
+  pbPkm:rumusNum("rumusPbPkm"),pbOh:rumusNum("rumusPbOh")}}
+function rumusCleanNum(v){v=Math.round(Number(v)||0);return v>0?v:0}
+function applyRumus(d){
+  d=d||{};
+  rumusSpdMode=validRumusSpdMode(d.spdMode);
+  rumusGrowthPeriode=["MoM","YoY","WoW"].includes(d.growthPeriode)
+    ?d.growthPeriode:validRumusGrowthPeriode(d.growthMode);
+  let growthSpdIni=rumusCleanNum(d.growthSpdIni)||rumusCleanNum(d.growthNow);
+  let growthSpdLalu=rumusCleanNum(d.growthSpdLalu)||rumusCleanNum(d.growthPrev);
+  [["rumusSpd",d.spd],["rumusStd",d.std],["rumusApc",d.apc],
+   ["rumusGrowthSpdIni",growthSpdIni],["rumusGrowthSpdLalu",growthSpdLalu],
+   ["rumusGrowthStdIni",d.growthStdIni],["rumusGrowthStdLalu",d.growthStdLalu],
+   ["rumusGrowthApcIni",d.growthApcIni],["rumusGrowthApcLalu",d.growthApcLalu],
+   ["rumusBeTarget",d.beTarget],["rumusBeSales",d.beSales],
+   ["rumusBeDay",d.beDay],["rumusBeWorkDays",d.beWorkDays],
+   ["rumusPbPkm",d.pbPkm],["rumusPbOh",d.pbOh]]
+    .forEach(([id,v])=>{v=rumusCleanNum(v);$(id).value=v?rpFmt(v):""});
+  refreshRumusModeBtns();updateRumus(false);
+}
+function rumusFmt1(v){return v.toLocaleString("id-ID",{minimumFractionDigits:1,maximumFractionDigits:1})}
+function updateRumus(save){
+  let d=rumusData(),out;
+  if(rumusSpdMode==="SPD"){
+    out=(d.std&&d.apc)
+      ?"SPD = STD × APC = "+rpFmt(d.std)+" × Rp "+rpFmt(d.apc)
+       +"\nSPD (SALES PER DAY): Rp "+rpFmt(d.std*d.apc)
+      :"Isi STD dan APC untuk melihat SPD.";
+  }else if(rumusSpdMode==="STD"){
+    out=(d.spd&&d.apc)
+      ?"STD = SPD : APC = Rp "+rpFmt(d.spd)+" : Rp "+rpFmt(d.apc)
+       +"\nSTD (STRUK TIER DAY): "+(Number.isInteger(d.spd/d.apc)?rpFmt(d.spd/d.apc):rumusFmt1(d.spd/d.apc))+" konsumen beli per hari"
+      :"Isi SPD dan APC untuk melihat STD.";
+  }else{
+    out=(d.spd&&d.std)
+      ?"APC = SPD : STD = Rp "+rpFmt(d.spd)+" : "+rpFmt(d.std)
+       +"\nAPC (AVERAGE PER DAY): Rp "+rpFmt(d.spd/d.std)
+      :"Isi SPD dan STD untuk melihat APC.";
+  }
+  $("rumusSpdOut").textContent=out;
+  let gw=rumusGrowthPeriodeWord();
+  let growthLines=["Periode: "+rumusGrowthPeriode+" ("+gw+" Ini vs "+gw+" Lalu)"];
+  let growthTurun=[],growthAdaHasil=false;
+  [["SPD",d.growthSpdIni,d.growthSpdLalu,"Rp ",""],
+   ["STD",d.growthStdIni,d.growthStdLalu,""," konsumen"],
+   ["APC",d.growthApcIni,d.growthApcLalu,"Rp ",""]].forEach(([nama,ini,lalu,prefix,suffix])=>{
+    if(!lalu){
+      growthLines.push(nama+": Isi "+nama+" "+gw+" Ini dan "+nama+" "+gw+" Lalu dulu untuk melihat hasil "+nama+".");
+      return;
+    }
+    let g=(ini-lalu)/lalu*100;
+    if(!isFinite(g)){
+      growthLines.push(nama+": Isi "+nama+" "+gw+" Ini dan "+nama+" "+gw+" Lalu dulu untuk melihat hasil "+nama+".");
+      return;
+    }
+    growthAdaHasil=true;
+    let gr=Math.round(g*10)/10;
+    let gs=gr.toFixed(1).replace(".",",");
+    let ket=gr>0?"Growth":gr<0?"Disgrowth":"Tetap";
+    growthLines.push(nama+": ("+prefix+rpFmt(ini)+suffix+" − "+prefix+rpFmt(lalu)+suffix
+      +") : "+prefix+rpFmt(lalu)+suffix+" × 100% = "+gs+"% ("+ket+")");
+    if(gr<0)growthTurun.push(nama+" "+gs+"%");
+  });
+  if(growthTurun.length)growthLines.push("Ringkasan — Disgrowth: "+growthTurun.join(", "));
+  else if(growthAdaHasil)growthLines.push("Ringkasan — Tidak ada indikator turun (Disgrowth).");
+  $("rumusGrowthOut").textContent=growthLines.join("\n");
+  if(!d.beTarget&&!d.beSales&&!d.beDay&&!d.beWorkDays)
+    out="Isi Target, Sales sampai dengan tanggal, Tanggal berjalan, dan Hari Kerja untuk melihat Best Estimate.";
+  else{
+    let targetTotal=d.beTarget*d.beWorkDays,salesTotal=d.beSales*d.beDay;
+    let kekurangan=targetTotal-salesTotal,sisa=d.beWorkDays-d.beDay;
+    out="Target × Hari Kerja = Rp "+rpFmt(d.beTarget)+" × "+rpFmt(d.beWorkDays)
+      +" = Rp "+rpFmt(targetTotal)
+      +"\nSales sampai dengan tanggal × Tanggal berjalan = Rp "+rpFmt(d.beSales)
+      +" × "+rpFmt(d.beDay)+" = Rp "+rpFmt(salesTotal)
+      +"\nKekurangan = Rp "+rpFmt(targetTotal)+" − Rp "+rpFmt(salesTotal)
+      +" = Rp "+rpFmt(kekurangan)
+      +"\nSisa hari = "+rpFmt(d.beWorkDays)+" − "+rpFmt(d.beDay)+" = "+rpFmt(sisa)+" hari";
+    if(sisa>0){
+      out+="\nBest Estimate = Rp "+rpFmt(kekurangan)+" : "+rpFmt(sisa)
+        +"\nBEST ESTIMATE: Rp "+rpFmt(kekurangan/sisa)+" per hari";
+      if(kekurangan<=0)out+="\nTarget sudah tercapai, tidak ada kekurangan yang harus dikejar.";
+    }else if(sisa===0)
+      out+="\nHari kerja sudah habis (sisa 0 hari), Best Estimate per hari tidak bisa dihitung lagi.";
+    else
+      out+="\nTanggal berjalan melebihi Hari Kerja (sisa "+rpFmt(sisa)
+        +" hari), periksa lagi Tanggal berjalan dan Hari Kerja.";
+  }
+  $("rumusBeOut").textContent=out;
+  if(!d.pbPkm&&!d.pbOh)
+    out="Isi PKM EXIST dan OH (ONHAND) untuk melihat PB.";
+  else{
+    let pb=d.pbPkm-d.pbOh;
+    out="PB = PKM EXIST − OH (ONHAND) = "+rpFmt(d.pbPkm)+" − "+rpFmt(d.pbOh)
+      +" = "+rpFmt(pb);
+    out+=pb>0?"\nPB (PERMINTAAN BARANG): "+rpFmt(pb)
+      :"\nPB (PERMINTAAN BARANG): 0\nTidak perlu PB, stok ONHAND sudah cukup.";
+  }
+  $("rumusPbOut").textContent=out;
+  if(save){
+    rumusDirty=true;lsSet("rumus",d);
+    clearTimeout(rumusTimer);
+    let owner=uid;
+    rumusTimer=setTimeout(async()=>{
+      if(!rumusDirty||owner!==uid)return;rumusDirty=false;
+      try{await refreshToken();
+        if(owner!==uid)return;
+        await patchDoc("monitoring/rumus",{data:fvStr(JSON.stringify(rumusData())),
+          updatedBy:fvStr("Web"),updatedAt:fvInt(Date.now())});}catch(e){}
+    },800);
+  }
+}
+async function loadMonitoringToko(){
+  let ikt=lsGet("ikt",null);
+  if(ikt){$("netsales").value=ikt.n||"";$("hari").value=ikt.h||""}
+  else{$("netsales").value="";$("hari").value="";$("iktOut").textContent="Hasil tampil di sini."}
+  applyBtsb(lsGet("btsb",null));
+  btsbDirty=false;
+  applyRumus(lsGet("rumus",null));
+  rumusDirty=false;
+  let owner=uid;
+  try{
+    let f=await doc("monitoring/btsb");
+    if(owner===uid&&!btsbDirty){
+      let text=f?S(f,"data"):"";
+      if(text){let d=JSON.parse(text);lsSet("btsb",d);applyBtsb(d)}
+    }
+  }catch(e){}
+  try{
+    let f=await doc("monitoring/rumus");
+    if(owner!==uid||rumusDirty)return;
+    let text=f?S(f,"data"):"";
+    if(text){let d=JSON.parse(text);lsSet("rumus",d);applyRumus(d)}
+    else if(!lsGet("rumus",null))applyRumus(null);
+  }catch(e){}
 }
 /* ---- CATATAN ---- */
 let noteOffset=0;
@@ -1068,6 +1815,597 @@ function soAddCustom(){
   soCustom.push([plu,name.toUpperCase()]);soRender(null);soSave();
 }
 function soRemoveCustom(i){if(!requireCreator())return;soCustom.splice(i,1);soRender(null);soSave()}
+/* ---- CEKLIS JADWAL SO (model data sama APK) ----
+   Firestore accounts/{uid}/ceklisso/ :
+   config{racks:"AY1\nAY2" (RAK REGULER, field lama),
+          racksCustomize:[...] (RAK CUSTOMIZE, array, awal kosong)},
+   d-yyyy-MM-dd{done:{rak:bool},minus:{rak:"14.500"} (REGULER),
+          doneCustomize:{},minusCustomize:{} (CUSTOMIZE),
+          data:JSON cadangan berisi peta yang sama + entri lama
+          rak->{done,minus} REGULER + customize->{rak:{done,minus}}},
+   p-yyyy-MM-dd-<rakSanitasi> (REGULER) dan
+   p-yyyy-MM-dd-cust-<rakSanitasi> (CUSTOMIZE)
+          {photo:base64 JPEG,rak,date,group}.
+   Baca juga data lama (data JSON rak->{done,minus}, racksCustomize
+   string baris/JSON, peta done/minus di dalam JSON data) supaya data
+   lama tetap tampil; field/kunci tak dikenal dipertahankan saat
+   menulis (updateMask hanya field ini). */
+let ceklisRacks=[],ceklisRacksCustomize=[],ceklisData={},ceklisDataCustomize={},
+  ceklisPhotos={},ceklisPhotosCustomize={},ceklisLoadedOk=false,
+  ceklisLoadedDate="",ceklisEditMode={reg:false,cust:false},ceklisLoadSeq=0,
+  ceklisSaveTimer=null,ceklisPendingSave=null,ceklisQuery="",ceklisExact=null,
+  ceklisRawDayUnknown={};
+const CEKLIS_DEFAULT_RACKS=["AY1","AY2","AY3","AY4","AY5","AY6","AY7","AY8","AY9","AY10"];
+const CEKLIS_GROUPS=["reg","cust"];
+const CEKLIS_RESERVED=["done","minus","doneCustomize","minusCustomize","customize"];
+function ceklisDate(){return $("ceklisDate").value||today()}
+function ceklisGroupLabel(g){return g==="cust"?"RAK CUSTOMIZE":"RAK REGULER"}
+function ceklisGroupSuffix(g){return g==="cust"?"Cust":"Reg"}
+function ceklisGroupRacks(g){return g==="cust"?ceklisRacksCustomize:ceklisRacks}
+function ceklisSetGroupRacks(g,v){if(g==="cust")ceklisRacksCustomize=v;else ceklisRacks=v}
+function ceklisGroupData(g){return g==="cust"?ceklisDataCustomize:ceklisData}
+function ceklisGroupPhotos(g){return g==="cust"?ceklisPhotosCustomize:ceklisPhotos}
+function ceklisSanitize(rak){return String(rak).replace(/[^A-Za-z0-9]/g,"_")}
+function ceklisPhotoDoc(date,rak,g){
+  return "p-"+date+"-"+(g==="cust"?"cust-":"")+ceklisSanitize(rak);
+}
+function ceklisMinusNum(v){let d=String(v??"").replace(/\D/g,"").slice(0,15);return d?parseInt(d,10):0}
+function ceklisFmtMinus(v){let n=ceklisMinusNum(v);return n?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."):""}
+function ceklisMinusText(v){return "Minus :- "+(ceklisFmtMinus(v)||"0")}
+function ceklisStatus(t){let el=$("ceklisStatus");if(el)el.textContent=t}
+function ceklisEntry(g,rak){
+  let data=ceklisGroupData(g);
+  if(!data[rak]||typeof data[rak]!=="object")data[rak]={done:false,minus:""};
+  return data[rak];
+}
+function ceklisGroupStats(g){
+  let racks=ceklisGroupRacks(g);
+  return{
+    done:racks.filter(r=>ceklisEntry(g,r).done).length,
+    total:racks.length,
+    minus:racks.reduce((a,r)=>a+ceklisMinusNum(ceklisEntry(g,r).minus),0)
+  };
+}
+function ceklisBelumList(g){
+  return ceklisGroupRacks(g).filter(r=>!ceklisEntry(g,r).done);
+}
+function ceklisSummary(){
+  let reg=ceklisGroupStats("reg"),cust=ceklisGroupStats("cust");
+  let el=$("ceklisSummary");
+  if(el)el.textContent=
+    "✅ RAK REGULER: "+reg.done+" dari "+reg.total+" rak selesai • "+
+      ceklisMinusText(reg.minus)+
+    "\n✅ RAK CUSTOMIZE: "+cust.done+" dari "+cust.total+" rak selesai • "+
+      ceklisMinusText(cust.minus)+
+    "\nTotal "+ceklisMinusText(reg.minus+cust.minus)+" • "+
+      fmtDateID(ceklisLoadedDate||ceklisDate());
+  let belum=(reg.total-reg.done)+(cust.total-cust.done);
+  let btn=$("ceklisBelumBtn");
+  if(btn)btn.textContent="⚠️ RAK BELUM TER SO ("+belum+")";
+}
+function ceklisMaps(g){
+  let done={},minus={},data=ceklisGroupData(g);
+  Object.keys(data).forEach(rak=>{
+    let e=data[rak]||{};
+    done[rak]=e.done===true;minus[rak]=ceklisFmtMinus(e.minus);
+  });
+  return{done,minus};
+}
+function ceklisPayload(){
+  let reg=ceklisMaps("reg"),cust=ceklisMaps("cust"),out={};
+  // Kunci tak dikenal dari dokumen hari dipertahankan apa adanya.
+  Object.keys(ceklisRawDayUnknown).forEach(k=>{out[k]=ceklisRawDayUnknown[k]});
+  // Entri lama rak->{done,minus} REGULER tetap ditulis supaya versi
+  // web lama masih bisa membaca data REGULER.
+  Object.keys(ceklisData).forEach(rak=>{
+    if(CEKLIS_RESERVED.indexOf(rak)>=0)return;
+    let e=ceklisData[rak]||{};
+    out[rak]=Object.assign({},e,{done:e.done===true,minus:ceklisFmtMinus(e.minus)});
+  });
+  let custObj={};
+  Object.keys(ceklisDataCustomize).forEach(rak=>{
+    let e=ceklisDataCustomize[rak]||{};
+    custObj[rak]=Object.assign({},e,{done:e.done===true,minus:ceklisFmtMinus(e.minus)});
+  });
+  out.done=reg.done;out.minus=reg.minus;
+  out.doneCustomize=cust.done;out.minusCustomize=cust.minus;
+  out.customize=custObj;
+  return out;
+}
+const fvArrStr=arr=>arr.length
+  ?{arrayValue:{values:arr.map(v=>({stringValue:String(v)}))}}
+  :{arrayValue:{}};
+function fvMapBool(map){
+  let fields={};
+  Object.keys(map).forEach(k=>{fields[k]={booleanValue:map[k]===true}});
+  return Object.keys(fields).length?{mapValue:{fields}}:{mapValue:{}};
+}
+function fvMapStr(map){
+  let fields={};
+  Object.keys(map).forEach(k=>{fields[k]={stringValue:String(map[k]??"")}});
+  return Object.keys(fields).length?{mapValue:{fields}}:{mapValue:{}};
+}
+function ceklisScheduleSave(){
+  if(!ceklisLoadedOk)return;
+  ceklisPendingSave={date:ceklisLoadedDate,payload:ceklisPayload(),
+    reg:ceklisMaps("reg"),cust:ceklisMaps("cust")};
+  clearTimeout(ceklisSaveTimer);
+  ceklisSaveTimer=setTimeout(()=>{ceklisFlushSave()},700);
+}
+async function ceklisFlushSave(){
+  clearTimeout(ceklisSaveTimer);
+  if(!ceklisPendingSave)return true;
+  let snap=ceklisPendingSave;ceklisPendingSave=null;
+  ceklisStatus("Menyimpan ceklis/Minus ke server…");
+  try{
+    let ok=await patchDoc("ceklisso/d-"+snap.date,{
+      data:fvStr(JSON.stringify(snap.payload)),
+      done:fvMapBool(snap.reg.done),minus:fvMapStr(snap.reg.minus),
+      doneCustomize:fvMapBool(snap.cust.done),
+      minusCustomize:fvMapStr(snap.cust.minus)});
+    if(!ok)throw new Error("server menolak");
+    ceklisStatus("✅ Tersimpan otomatis seakun. Ketuk foto untuk lihat besar; Kamera/Galeri untuk tambah atau ganti foto.");
+    return true;
+  }catch(e){
+    ceklisStatus("⚠️ Gagal menyimpan ke server. Tampilan tidak dihapus — cek internet lalu ubah lagi atau ketuk Muat Ulang.");
+    return false;
+  }
+}
+async function ceklisSaveNow(){ceklisScheduleSave();return ceklisFlushSave()}
+function ceklisCleanRackList(list){
+  let out=[];
+  (Array.isArray(list)?list:[]).forEach(v=>{
+    let name=String(v??"").replace(/\s+/g," ").trim().slice(0,40);
+    if(name&&!out.some(r=>r.toLowerCase()===name.toLowerCase()))out.push(name);
+  });
+  return out.slice(0,100);
+}
+function ceklisParseRackField(fields,key){
+  let f=fields&&fields[key];if(!f)return[];
+  if(f.arrayValue&&Array.isArray(f.arrayValue.values))
+    return ceklisCleanRackList(f.arrayValue.values.map(v=>v&&v.stringValue));
+  let str=typeof f.stringValue==="string"?f.stringValue.trim():"";
+  if(!str)return[];
+  if(str.charAt(0)==="["){
+    try{let arr=JSON.parse(str);if(Array.isArray(arr))return ceklisCleanRackList(arr)}catch(e){}
+  }
+  return ceklisCleanRackList(str.split("\n"));
+}
+function ceklisIsPlainMap(v){
+  return !!v&&typeof v==="object"&&!Array.isArray(v)&&
+    Object.keys(v).every(k=>v[k]===null||typeof v[k]!=="object");
+}
+function ceklisParseMapField(fields,key){
+  let f=fields&&fields[key];if(!f)return null;
+  if(f.mapValue&&f.mapValue.fields&&typeof f.mapValue.fields==="object"){
+    let out={};
+    Object.keys(f.mapValue.fields).forEach(k=>{
+      let v=f.mapValue.fields[k]||{};
+      if("booleanValue" in v)out[k]=v.booleanValue===true;
+      else if("stringValue" in v)out[k]=v.stringValue;
+      else if("integerValue" in v)out[k]=Number(v.integerValue)||0;
+      else if("doubleValue" in v)out[k]=Number(v.doubleValue)||0;
+    });
+    return out;
+  }
+  if(typeof f.stringValue==="string"&&f.stringValue.trim()){
+    try{let o=JSON.parse(f.stringValue);if(ceklisIsPlainMap(o))return o}catch(e){}
+  }
+  return null;
+}
+function ceklisApplyMaps(data,doneMap,minusMap){
+  if(ceklisIsPlainMap(doneMap))Object.keys(doneMap).forEach(rak=>{
+    if(!data[rak]||typeof data[rak]!=="object")data[rak]={done:false,minus:""};
+    let v=doneMap[rak];
+    data[rak].done=v===true||v==="true"||v===1;
+  });
+  if(ceklisIsPlainMap(minusMap))Object.keys(minusMap).forEach(rak=>{
+    if(!data[rak]||typeof data[rak]!=="object")data[rak]={done:false,minus:""};
+    data[rak].minus=ceklisFmtMinus(minusMap[rak]);
+  });
+}
+function ceklisParseDay(dayFields){
+  let raw={};
+  try{raw=JSON.parse(dayFields?S(dayFields,"data")||"{}":"{}")}catch(e){raw={}}
+  if(!raw||typeof raw!=="object"||Array.isArray(raw))raw={};
+  let reg={},cust={},unknown={};
+  Object.keys(raw).forEach(rak=>{
+    if(CEKLIS_RESERVED.indexOf(rak)>=0)return;
+    let e=raw[rak];
+    if(e&&typeof e==="object"&&!Array.isArray(e)&&("done" in e||"minus" in e))
+      reg[rak]=Object.assign({},e,{done:e.done===true,minus:ceklisFmtMinus(e.minus)});
+    else unknown[rak]=e;
+  });
+  if(raw.customize&&typeof raw.customize==="object"&&!Array.isArray(raw.customize))
+    Object.keys(raw.customize).forEach(rak=>{
+      let e=raw.customize[rak];
+      if(e&&typeof e==="object"&&!Array.isArray(e))
+        cust[rak]=Object.assign({},e,{done:e.done===true,minus:ceklisFmtMinus(e.minus)});
+    });
+  // Peta di dalam JSON, lalu field dokumen (paling baru) menimpa.
+  ceklisApplyMaps(reg,raw.done,raw.minus);
+  ceklisApplyMaps(cust,raw.doneCustomize,raw.minusCustomize);
+  ceklisApplyMaps(reg,ceklisParseMapField(dayFields,"done"),
+    ceklisParseMapField(dayFields,"minus"));
+  ceklisApplyMaps(cust,ceklisParseMapField(dayFields,"doneCustomize"),
+    ceklisParseMapField(dayFields,"minusCustomize"));
+  return{reg,cust,unknown};
+}
+async function loadCeklis(){
+  if(!$("ceklisDate").value)$("ceklisDate").value=today();
+  // Simpan perubahan tanggal sebelumnya dulu sebelum pindah tanggal.
+  if(ceklisPendingSave)await ceklisFlushSave();
+  let date=ceklisDate(),seq=++ceklisLoadSeq;
+  ceklisStatus("Memuat CEKLIS JADWAL SO "+fmtDateID(date)+"…");
+  try{
+    let cfg=await doc("ceklisso/config");
+    let racks=ceklisParseRackField(cfg,"racks");
+    if(!racks.length)racks=CEKLIS_DEFAULT_RACKS.slice();
+    let racksCust=ceklisParseRackField(cfg,"racksCustomize");
+    let day=await doc("ceklisso/d-"+date);
+    let parsed=ceklisParseDay(day);
+    let photos={},photosCust={};
+    let jobs=[];
+    racks.forEach(rak=>jobs.push({g:"reg",rak}));
+    racksCust.forEach(rak=>jobs.push({g:"cust",rak}));
+    await Promise.all(jobs.map(async job=>{
+      try{
+        let f=await doc("ceklisso/"+ceklisPhotoDoc(date,job.rak,job.g));
+        let b64=f?S(f,"photo"):"";
+        // Foto hanya ditampilkan bila base64 murni & wajar (anti XSS).
+        if(b64&&validB64(b64,600000))
+          (job.g==="cust"?photosCust:photos)[job.rak]=b64;
+      }catch(e){}
+    }));
+    if(seq!==ceklisLoadSeq)return; // sudah pindah tanggal/akun
+    ceklisRacks=racks;ceklisRacksCustomize=racksCust;
+    ceklisData=parsed.reg;ceklisDataCustomize=parsed.cust;
+    ceklisRawDayUnknown=parsed.unknown;
+    ceklisPhotos=photos;ceklisPhotosCustomize=photosCust;
+    ceklisLoadedDate=date;ceklisLoadedOk=true;
+    ceklisRender();
+    ceklisStatus("✅ Tersimpan otomatis seakun. Ketuk foto untuk lihat besar; Kamera/Galeri untuk tambah atau ganti foto.");
+  }catch(e){
+    if(seq!==ceklisLoadSeq)return;
+    // Jujur soal error, tampilan lama tidak dihapus/ditimpa.
+    if(!ceklisRacks.length&&!ceklisRacksCustomize.length){
+      ceklisRacks=CEKLIS_DEFAULT_RACKS.slice();ceklisRacksCustomize=[];
+      ceklisData={};ceklisDataCustomize={};ceklisPhotos={};ceklisPhotosCustomize={};
+    }
+    ceklisLoadedOk=false;ceklisRender();
+    ceklisStatus("⚠️ Gagal memuat dari server. Tampilan tidak diubah dan isian dikunci supaya data server tidak tertimpa — cek internet lalu ketuk 🔄 Muat Ulang.");
+  }
+}
+function ceklisSearchInput(){
+  ceklisExact=null;
+  ceklisQuery=($("ceklisSearch").value||"").trim();
+  $("ceklisSearchClear").style.display=ceklisQuery?"":"none";
+  ceklisRender();
+}
+function ceklisClearSearch(){
+  ceklisExact=null;ceklisQuery="";$("ceklisSearch").value="";
+  $("ceklisSearchClear").style.display="none";
+  ceklisRender();
+}
+function ceklisShownRacks(g){
+  let racks=ceklisGroupRacks(g);
+  if(ceklisExact)
+    return ceklisExact.group===g&&racks.indexOf(ceklisExact.rak)>=0
+      ?[ceklisExact.rak]:[];
+  let q=ceklisQuery.toLowerCase();
+  return q?racks.filter(r=>r.toLowerCase().includes(q)):racks.slice();
+}
+function ceklisRender(){
+  let q=ceklisQuery.toLowerCase();
+  let shownByGroup={},shownTotal=0,racksTotal=0;
+  CEKLIS_GROUPS.forEach(g=>{
+    shownByGroup[g]=ceklisShownRacks(g);
+    shownTotal+=shownByGroup[g].length;
+    racksTotal+=ceklisGroupRacks(g).length;
+  });
+  let info=$("ceklisSearchInfo");
+  if(info)info.textContent=q?("🔍 Menampilkan "+shownTotal+" dari "+
+    racksTotal+" rak (RAK REGULER "+shownByGroup.reg.length+
+    ", RAK CUSTOMIZE "+shownByGroup.cust.length+") untuk \""+
+    ceklisQuery+"\""):"";
+  let notFound=$("ceklisNotFound");
+  if(notFound){
+    notFound.style.display=q&&!shownTotal?"block":"none";
+    if(q&&!shownTotal)notFound.textContent="🔍 Rak \""+ceklisQuery+
+      "\" tidak ditemukan di RAK REGULER maupun RAK CUSTOMIZE. "+
+      "Periksa tulisannya atau ketuk ✖ untuk menampilkan semua rak.";
+  }
+  CEKLIS_GROUPS.forEach(g=>{
+    let suffix=ceklisGroupSuffix(g),shown=shownByGroup[g];
+    let groupEl=$("ceklisGroup"+suffix),list=$("ceklisList"+suffix);
+    if(groupEl)groupEl.style.display=q&&!shown.length?"none":"block";
+    let stats=ceklisGroupStats(g),countEl=$("ceklisCount"+suffix);
+    if(countEl)countEl.textContent=stats.done+" dari "+stats.total+
+      " rak selesai • "+ceklisMinusText(stats.minus)+
+      (q?" • tampil "+shown.length:"");
+    let editBtn=$("ceklisEditBtn"+suffix);
+    if(editBtn)editBtn.textContent=ceklisEditMode[g]?"✔️ SELESAI EDIT":"✏️ EDIT RAK";
+    if(!list)return;
+    list.textContent="";
+    if(!shown.length&&!q){
+      let empty=document.createElement("div");empty.className="card compact";
+      empty.textContent=g==="cust"
+        ?"Belum ada RAK CUSTOMIZE. Ketuk ＋ TAMBAH RAK di bagian RAK CUSTOMIZE untuk membuat rak customize pertama (hanya pembuat akun atau perangkat berhak Kode Akses Edit). Isinya sama seperti RAK REGULER: ceklis, keterangan Minus, dan bukti foto."
+        :"Belum ada RAK REGULER. Ketuk ＋ TAMBAH RAK di bagian RAK REGULER untuk menambah rak (hanya pembuat akun atau perangkat berhak Kode Akses Edit).";
+      list.appendChild(empty);
+    }
+    shown.forEach(rak=>list.appendChild(ceklisBuildRow(g,rak)));
+  });
+  ceklisSummary();
+}
+function ceklisBuildRow(g,rak){
+  let e=ceklisEntry(g,rak),label=ceklisGroupLabel(g);
+  let row=document.createElement("div");row.className="ceklisRow";
+  let top=document.createElement("div");top.className="ceklisTop";
+  let nameEl=document.createElement("div");nameEl.className="ceklisRak";
+  let small=document.createElement("small");small.textContent=label;
+  nameEl.appendChild(small);nameEl.appendChild(document.createTextNode(rak));
+  let check=document.createElement("input");
+  check.type="checkbox";check.className="ceklisCheck";check.checked=e.done===true;
+  check.disabled=!ceklisLoadedOk;
+  check.setAttribute("aria-label","Ceklis "+label+" "+rak);
+  check.addEventListener("change",()=>{
+    if(!ceklisLoadedOk){check.checked=e.done===true;return}
+    e.done=check.checked;ceklisSummary();ceklisSaveNow();
+  });
+  top.appendChild(nameEl);top.appendChild(check);row.appendChild(top);
+  let minusRow=document.createElement("div");minusRow.className="ceklisMinus";
+  let minusLabel=document.createElement("span");minusLabel.textContent="Minus :-";
+  let minus=document.createElement("input");
+  minus.inputMode="numeric";minus.placeholder="14.500";minus.value=ceklisFmtMinus(e.minus);
+  minus.disabled=!ceklisLoadedOk;
+  minus.setAttribute("aria-label","Minus "+label+" "+rak);
+  minus.addEventListener("input",()=>{
+    if(!ceklisLoadedOk)return;
+    e.minus=ceklisFmtMinus(minus.value);
+    if(minus.value!==e.minus)minus.value=e.minus;
+    ceklisSummary();ceklisScheduleSave();
+  });
+  minus.addEventListener("change",()=>{
+    if(!ceklisLoadedOk)return;
+    e.minus=ceklisFmtMinus(minus.value);minus.value=e.minus;
+    ceklisSummary();ceklisSaveNow();
+  });
+  minusRow.appendChild(minusLabel);minusRow.appendChild(minus);row.appendChild(minusRow);
+  let fotoRow=document.createElement("div");fotoRow.className="ceklisFoto";
+  let b64=ceklisGroupPhotos(g)[rak]||"";
+  if(b64&&validB64(b64,600000)){
+    let img=document.createElement("img");
+    img.src="data:image/jpeg;base64,"+b64;
+    img.alt="Bukti pengerjaan "+label+" "+rak;
+    img.addEventListener("click",()=>ceklisShowBig(g,rak));
+    fotoRow.appendChild(img);
+  }else{
+    let no=document.createElement("div");no.className="ceklisNoFoto";
+    no.textContent="Belum ada foto";fotoRow.appendChild(no);
+  }
+  [["📷 Kamera",true],["🖼️ Galeri",false]].forEach(([txt,capture])=>{
+    let btn=document.createElement("button");btn.className="dark";btn.textContent=txt;
+    btn.disabled=!ceklisLoadedOk;
+    let inp=document.createElement("input");
+    inp.type="file";inp.accept="image/*";inp.style.display="none";
+    if(capture)inp.setAttribute("capture","environment");
+    inp.addEventListener("change",()=>{ceklisPickPhoto(g,rak,inp);inp.value=""});
+    btn.addEventListener("click",()=>inp.click());
+    fotoRow.appendChild(btn);fotoRow.appendChild(inp);
+  });
+  if(b64){
+    let del=document.createElement("button");del.className="red";del.textContent="🗑️ Hapus Foto";
+    del.disabled=!ceklisLoadedOk;
+    del.addEventListener("click",()=>ceklisDeletePhoto(g,rak));
+    fotoRow.appendChild(del);
+  }
+  row.appendChild(fotoRow);
+  if(ceklisEditMode[g]&&canEditCreator===true){
+    let eb=document.createElement("div");eb.className="ceklisEditBtns";
+    let ed=document.createElement("button");ed.className="dark";ed.textContent="✏️ Edit Nama Rak";
+    ed.addEventListener("click",()=>ceklisRenameRak(g,rak));
+    let rm=document.createElement("button");rm.className="red";rm.textContent="🗑️ Hapus Rak";
+    rm.addEventListener("click",()=>ceklisRemoveRak(g,rak));
+    eb.appendChild(ed);eb.appendChild(rm);row.appendChild(eb);
+  }
+  return row;
+}
+function ceklisOpenBelum(){
+  let body=$("ceklisPopupBody");if(!body)return;
+  body.textContent="";
+  let dateEl=document.createElement("div");dateEl.className="small";
+  dateEl.textContent="Tanggal "+fmtDateID(ceklisLoadedDate||ceklisDate())+
+    ". Ketuk nama rak untuk langsung menyaring ke rak itu.";
+  body.appendChild(dateEl);
+  if(!ceklisLoadedOk){
+    let warn=document.createElement("div");warn.className="card compact";
+    warn.textContent="⚠️ Data belum termuat dari server, daftar ini bisa belum akurat. Ketuk 🔄 Muat Ulang dulu ya.";
+    body.appendChild(warn);
+  }
+  let belumByGroup={reg:ceklisBelumList("reg"),cust:ceklisBelumList("cust")};
+  let totalBelum=belumByGroup.reg.length+belumByGroup.cust.length;
+  let totalRacks=ceklisRacks.length+ceklisRacksCustomize.length;
+  if(!totalBelum){
+    let doneEl=document.createElement("div");doneEl.className="card compact";
+    doneEl.textContent=totalRacks
+      ?"✅ Semua rak sudah ter SO pada "+fmtDateID(ceklisLoadedDate||ceklisDate())+
+        " (RAK REGULER "+ceklisRacks.length+" rak, RAK CUSTOMIZE "+
+        ceklisRacksCustomize.length+" rak)."
+      :"Belum ada rak sama sekali. Tambah rak dulu lewat ＋ TAMBAH RAK (hanya pembuat akun atau perangkat berhak Kode Akses Edit).";
+    body.appendChild(doneEl);
+  }else{
+    CEKLIS_GROUPS.forEach(g=>{
+      let belum=belumByGroup[g],label=ceklisGroupLabel(g);
+      let head=document.createElement("h3");
+      head.textContent=label+" ("+belum.length+" belum ter SO)";
+      body.appendChild(head);
+      if(!belum.length){
+        let ok=document.createElement("div");ok.className="small";
+        ok.textContent="✅ Semua "+label+" sudah ter SO.";
+        body.appendChild(ok);
+      }
+      belum.forEach(rak=>{
+        let btn=document.createElement("button");
+        btn.className="dark ceklisPopupItem";btn.textContent="⬜ "+rak;
+        btn.addEventListener("click",()=>ceklisPopupPick(g,rak));
+        body.appendChild(btn);
+      });
+    });
+  }
+  $("ceklisPopup").style.display="flex";
+}
+function ceklisCloseBelum(){$("ceklisPopup").style.display="none"}
+function ceklisPopupPick(g,rak){
+  ceklisCloseBelum();
+  ceklisExact={group:g,rak};
+  ceklisQuery=rak;
+  let search=$("ceklisSearch");if(search)search.value=rak;
+  let clear=$("ceklisSearchClear");if(clear)clear.style.display="";
+  ceklisRender();
+  let groupEl=$("ceklisGroup"+ceklisGroupSuffix(g));
+  if(groupEl&&groupEl.scrollIntoView)
+    try{groupEl.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}
+}
+function ceklisShowBig(g,rak){
+  let b64=ceklisGroupPhotos(g)[rak]||"";
+  if(!validB64(b64,600000))return;
+  $("ceklisBigImg").src="data:image/jpeg;base64,"+b64;
+  $("ceklisBigCap").textContent="Bukti pengerjaan • "+ceklisGroupLabel(g)+" "+
+    rak+" • "+fmtDateID(ceklisLoadedDate||ceklisDate());
+  $("ceklisBig").style.display="flex";
+}
+function ceklisCloseBig(){$("ceklisBig").style.display="none";$("ceklisBigImg").removeAttribute("src")}
+async function ceklisCompressPhoto(file){
+  // Target hasil <=150KB seperti APK: turunkan ukuran/kualitas bertahap.
+  let steps=[[1280,.82],[1024,.75],[900,.68],[768,.60],[640,.52],[512,.45]];
+  let best="";
+  for(let [dim,q] of steps){
+    let url=await compressImageFile(file,dim,q);
+    let b64=url.split(",")[1]||"";
+    best=b64;
+    if(b64.length*3/4<=150*1024)break;
+  }
+  return best;
+}
+async function ceklisPickPhoto(g,rak,inp){
+  let f=inp.files&&inp.files[0];if(!f||!ceklisLoadedOk)return;
+  if(!/^image\//.test(f.type||""))return alert("Pilih file foto ya");
+  let date=ceklisLoadedDate,label=ceklisGroupLabel(g)+" "+rak;
+  ceklisStatus("Memproses foto "+label+"…");
+  try{
+    let b64=await ceklisCompressPhoto(f);
+    if(!validB64(b64,600000))throw new Error("foto tidak valid");
+    // Pratinjau langsung tampil sebelum unggah selesai.
+    if(date===ceklisLoadedDate){ceklisGroupPhotos(g)[rak]=b64;ceklisRender()}
+    ceklisStatus("Mengunggah bukti foto "+label+"…");
+    let ok=await patchDoc("ceklisso/"+ceklisPhotoDoc(date,rak,g),
+      {photo:fvStr(b64),rak:fvStr(rak),date:fvStr(date),
+       group:fvStr(g==="cust"?"CUSTOMIZE":"REGULER")});
+    if(!ok)throw new Error("server menolak");
+    ceklisStatus("✅ Bukti foto "+label+" tersimpan seakun.");
+  }catch(e){
+    ceklisStatus("⚠️ Foto "+label+" belum tersimpan ke server. Pratinjau tetap tampil di sini — cek internet lalu pilih foto itu lagi.");
+  }
+}
+async function ceklisDeletePhoto(g,rak){
+  if(!ceklisLoadedOk)return;
+  let label=ceklisGroupLabel(g)+" "+rak;
+  if(!confirm("Hapus bukti foto "+label+" tanggal "+fmtDateID(ceklisLoadedDate)+"?"))return;
+  try{
+    let ok=await deleteRaw("accounts/"+uid+"/ceklisso/"+ceklisPhotoDoc(ceklisLoadedDate,rak,g));
+    if(!ok)throw new Error("server menolak");
+    delete ceklisGroupPhotos(g)[rak];ceklisRender();
+    ceklisStatus("🗑️ Bukti foto "+label+" dihapus.");
+  }catch(e){
+    ceklisStatus("⚠️ Gagal menghapus foto "+label+" dari server. Foto tetap tampil — cek internet lalu coba lagi.");
+  }
+}
+function ceklisToggleEdit(g){
+  if(!requireCreator())return;
+  ceklisEditMode[g]=!ceklisEditMode[g];
+  $("ceklisEditBox"+ceklisGroupSuffix(g)).style.display=ceklisEditMode[g]?"block":"none";
+  ceklisRender();
+}
+function ceklisOpenAdd(g){
+  if(!requireCreator())return;
+  ceklisEditMode[g]=true;
+  $("ceklisEditBox"+ceklisGroupSuffix(g)).style.display="block";ceklisRender();
+  let inp=$("ceklisNewRak"+ceklisGroupSuffix(g));if(inp)inp.focus();
+}
+async function ceklisSaveConfig(){
+  let ok=await patchDoc("ceklisso/config",{
+    racks:fvStr(ceklisRacks.join("\n")),
+    racksCustomize:fvArrStr(ceklisRacksCustomize)});
+  if(!ok)throw new Error("server menolak");
+}
+function ceklisValidRakName(g,name,except){
+  name=String(name||"").replace(/\s+/g," ").trim().slice(0,40);
+  if(!name){alert("Isi nama rak dulu ya");return ""}
+  if(ceklisGroupRacks(g).some(r=>r!==except&&r.toLowerCase()===name.toLowerCase())){
+    alert("Rak "+name+" sudah ada di daftar "+ceklisGroupLabel(g));return "";
+  }
+  return name;
+}
+async function ceklisAddRak(g){
+  if(!requireCreator())return;
+  if(!ceklisLoadedOk)return alert("Data belum termuat dari server. Ketuk 🔄 Muat Ulang dulu ya");
+  let inp=$("ceklisNewRak"+ceklisGroupSuffix(g));
+  let name=ceklisValidRakName(g,inp.value,"");
+  if(!name)return;
+  ceklisGroupRacks(g).push(name);ceklisEntry(g,name);ceklisRender();
+  try{
+    await ceklisSaveConfig();
+    inp.value="";
+    ceklisStatus("✅ Rak "+name+" ditambahkan ke "+ceklisGroupLabel(g)+" dan tersimpan seakun.");
+  }catch(e){
+    ceklisSetGroupRacks(g,ceklisGroupRacks(g).filter(r=>r!==name));ceklisRender();
+    ceklisStatus("⚠️ Gagal menyimpan rak "+name+" ke server. Rak tidak jadi ditambahkan — cek internet lalu coba lagi.");
+  }
+}
+async function ceklisRenameRak(g,oldName){
+  if(!requireCreator()||!ceklisLoadedOk)return;
+  let name=ceklisValidRakName(g,
+    prompt("Edit nama rak ("+ceklisGroupLabel(g)+"):",oldName),oldName);
+  if(!name||name===oldName)return;
+  let racks=ceklisGroupRacks(g),idx=racks.indexOf(oldName);if(idx<0)return;
+  let data=ceklisGroupData(g),photos=ceklisGroupPhotos(g);
+  let date=ceklisLoadedDate,photo=photos[oldName]||"";
+  racks[idx]=name;
+  if(data[oldName]){data[name]=data[oldName];delete data[oldName]}
+  if(photo){photos[name]=photo;delete photos[oldName]}
+  ceklisRender();
+  try{
+    await ceklisSaveConfig();
+    await ceklisSaveNow();
+    if(photo&&validB64(photo,600000)){
+      let ok=await patchDoc("ceklisso/"+ceklisPhotoDoc(date,name,g),
+        {photo:fvStr(photo),rak:fvStr(name),date:fvStr(date),
+         group:fvStr(g==="cust"?"CUSTOMIZE":"REGULER")});
+      if(ok)await deleteRaw("accounts/"+uid+"/ceklisso/"+ceklisPhotoDoc(date,oldName,g));
+    }
+    ceklisStatus("✅ Rak "+oldName+" diubah jadi "+name+" ("+ceklisGroupLabel(g)+") dan tersimpan seakun.");
+  }catch(e){
+    racks[idx]=oldName;
+    if(data[name]){data[oldName]=data[name];delete data[name]}
+    if(photo){photos[oldName]=photo;delete photos[name]}
+    ceklisRender();
+    ceklisStatus("⚠️ Gagal menyimpan perubahan nama rak ke server. Nama dikembalikan seperti semula — cek internet lalu coba lagi.");
+  }
+}
+async function ceklisRemoveRak(g,rak){
+  if(!requireCreator()||!ceklisLoadedOk)return;
+  if(!confirm("Hapus rak "+rak+" dari daftar "+ceklisGroupLabel(g)+"? Ceklis, Minus, dan foto tanggal ini tidak ikut dihapus; bila rak ditambah lagi dengan nama sama di kelompok yang sama, datanya tampil lagi."))return;
+  let racks=ceklisGroupRacks(g),idx=racks.indexOf(rak);if(idx<0)return;
+  racks.splice(idx,1);ceklisRender();
+  try{
+    await ceklisSaveConfig();
+    ceklisStatus("🗑️ Rak "+rak+" dihapus dari daftar "+ceklisGroupLabel(g)+" dan tersimpan seakun.");
+  }catch(e){
+    racks.splice(idx,0,rak);ceklisRender();
+    ceklisStatus("⚠️ Gagal menghapus rak "+rak+" dari server. Rak dikembalikan ke daftar — cek internet lalu coba lagi.");
+  }
+}
 /* ---- KAS TOKO ---- */
 const rpWeb=v=>"Rp "+Math.round(v).toLocaleString("id-ID");
 const kasNum=v=>parseFloat(String(v??"").replace(/[^\d-]/g,""))||0;
@@ -1255,6 +2593,318 @@ function swToggle(){
 function swLap(){swLapN++;let line="Putaran "+swLapN+": "+$("swOut").textContent;
   $("swLaps").textContent=($("swLaps").textContent.startsWith("Belum")?"":$("swLaps").textContent+"\n")+line}
 function swReset(){clearInterval(swInt);swInt=null;swElapsed=0;swLapN=0;$("swBtn").textContent="▶️ Mulai";$("swLaps").textContent="Belum ada putaran.";swShow()}
+/* ---- HAPUS OTOMATIS AKUN BELUM AKTIF (opsi 1, sama APK) ----
+   Saat Super Admin membuka menu Admin web, akun yang belum pernah
+   aktif (activated=false), trial tidak berjalan, dan umur daftarnya
+   lewat 30 hari dari createdAt dihapus pada pemeriksaan itu juga:
+   dokumen akun + semua subkoleksinya (termasuk perangkat/devices).
+   Akun aktif berbayar, trial berjalan, Super Admin, akun tanpa
+   createdAt, dan akun yang sudah mengirim bukti pembayaran menunggu
+   aktivasi TIDAK pernah dihapus. QR aktivasi, registri trial, dan
+   akun lain tidak disentuh. Akun login email (Auth) tidak bisa
+   dihapus dari client web ini, jadi emailnya belum tentu bisa
+   dipakai daftar ulang — panel menyatakannya apa adanya.
+   Super Admin dikenali dari kemampuan mendaftar koleksi accounts
+   (Rules hanya mengizinkan pengelola), pola yang sama dengan cek
+   editCodeSuper; pengguna biasa gagal di langkah itu dan panel
+   tetap tersembunyi. Semua teks panel dirender createElement/
+   textContent (anti-XSS), tidak ada innerHTML dari data akun. */
+/* AUTO-DELETE-LOGIC-START */
+const AUTO_DELETE_DAYS=30,AUTO_DELETE_DAY_MS=24*60*60*1000;
+function autoDeleteFieldMs(f,k){
+  let v=f&&f[k];if(!v)return 0;
+  if(v.integerValue!==undefined)return Number(v.integerValue)||0;
+  if(v.doubleValue!==undefined)return Number(v.doubleValue)||0;
+  if(v.timestampValue){let t=Date.parse(v.timestampValue);
+    return isFinite(t)?t:0}
+  if(v.stringValue){let n=Number(v.stringValue);
+    if(isFinite(n)&&n>0)return n;
+    let t=Date.parse(v.stringValue);return isFinite(t)?t:0}
+  return 0;
+}
+function autoDeleteFieldBool(f,k){
+  let v=f&&f[k];if(!v)return false;
+  if(v.booleanValue!==undefined)return v.booleanValue===true;
+  if(v.integerValue!==undefined)return Number(v.integerValue)>0;
+  if(v.doubleValue!==undefined)return Number(v.doubleValue)>0;
+  if(v.stringValue)return /^(true|1|yes)$/i.test(v.stringValue.trim());
+  return false;
+}
+function autoDeleteIsSuperFields(f){
+  if(!f)return false;
+  if(autoDeleteFieldBool(f,"superAdmin")
+    ||autoDeleteFieldBool(f,"isSuperAdmin")
+    ||autoDeleteFieldBool(f,"admin"))return true;
+  let role=f.role&&f.role.stringValue
+    ?String(f.role.stringValue).toLowerCase().replace(/[^a-z]/g,""):"";
+  return role==="superadmin"||role==="admin";
+}
+// Keputusan murni (diuji harness): a={activated,trialUntil,createdAt,
+// hasProof,proofUnknown,isSuper,isSelf}, now=ms waktu server.
+function autoDeleteDecision(a,now){
+  if(a.isSuper||a.isSelf)return{action:"keep",reason:"super"};
+  if(a.activated)return{action:"keep",reason:"aktif"};
+  if(a.trialUntil&&a.trialUntil>now)
+    return{action:"keep",reason:"trial-berjalan"};
+  let createdAt=Number(a.createdAt)||0;
+  let umurMs=createdAt>0?now-createdAt:0;
+  let sisaHari=createdAt>0
+    ?Math.max(0,Math.ceil((AUTO_DELETE_DAYS*AUTO_DELETE_DAY_MS-umurMs)
+      /AUTO_DELETE_DAY_MS)):null;
+  if(a.hasProof)
+    return{action:"except",reason:"bukti-pembayaran",sisaHari:sisaHari,
+      umurHari:createdAt>0?Math.floor(umurMs/AUTO_DELETE_DAY_MS):null};
+  if(a.proofUnknown)
+    return{action:"except",reason:"bukti-belum-terperiksa",
+      sisaHari:sisaHari,
+      umurHari:createdAt>0?Math.floor(umurMs/AUTO_DELETE_DAY_MS):null};
+  if(!(createdAt>0))
+    return{action:"except",reason:"tanpa-createdAt",sisaHari:null,
+      umurHari:null};
+  if(umurMs>AUTO_DELETE_DAYS*AUTO_DELETE_DAY_MS)
+    return{action:"delete",reason:"lewat-30-hari",sisaHari:0,
+      umurHari:Math.floor(umurMs/AUTO_DELETE_DAY_MS)};
+  return{action:"wait",reason:"belum-30-hari",sisaHari:sisaHari,
+    umurHari:Math.floor(umurMs/AUTO_DELETE_DAY_MS)};
+}
+/* AUTO-DELETE-LOGIC-END */
+let autoDeleteRunning=false;
+async function listPagedMasked(path,fields,pageSize,maxPages){
+  let out=[],pageToken="";
+  for(let page=0;page<(maxPages||50);page++){
+    let q="?pageSize="+(pageSize||100)
+      +(fields||[]).map(f=>"&mask.fieldPaths="+encodeURIComponent(f)).join("")
+      +(pageToken?"&pageToken="+encodeURIComponent(pageToken):"");
+    let r=await fsFetch(path+q);
+    if(r.status===404)return out;
+    let d=await r.json().catch(()=>null);
+    if(!r.ok)throw new Error("Data tidak bisa dimuat");
+    (d.documents||[]).forEach(x=>out.push(
+      {id:x.name.split("/").pop(),fields:x.fields||{}}));
+    pageToken=d.nextPageToken||"";
+    if(!pageToken)break;
+  }
+  return out;
+}
+// Bukti pembayaran menunggu aktivasi: subkoleksi bukti, atau aduan
+// kategori Aktivasi Akun jalur lama. Gagal memeriksa = lempar error,
+// pemanggil mengecualikan akun itu (fail-closed, jangan hapus).
+async function autoDeleteHasProof(targetUid){
+  let bukti=await listPagedMasked(
+    "accounts/"+encodeURIComponent(targetUid)+"/bukti",
+    ["kategori","at"],5,1);
+  if(bukti.length)return true;
+  let aduan=await listPagedMasked(
+    "accounts/"+encodeURIComponent(targetUid)+"/aduan",
+    ["kategori"],100,20);
+  return aduan.some(d=>S(d.fields,"kategori")==="Aktivasi Akun");
+}
+const AUTO_DELETE_KNOWN_SUBS=["aduan","bukti","ceklisso","devices",
+  "editcode","editdevices","jadwal","kas","kebersihan","member",
+  "monitoring","notes","sales","so"];
+async function autoDeleteListCollectionIds(docPath){
+  let out=[],pageToken="";
+  for(let page=0;page<20;page++){
+    let r=await fsFetch(docPath+":listCollectionIds",{method:"POST",
+      body:JSON.stringify({pageSize:100,
+        pageToken:pageToken||undefined})});
+    if(r.status===404)return out;
+    let d=await r.json().catch(()=>null);
+    if(!r.ok)throw new Error("Subkoleksi tidak bisa dimuat");
+    (d.collectionIds||[]).forEach(c=>out.push(c));
+    pageToken=d.nextPageToken||"";
+    if(!pageToken)break;
+  }
+  return out;
+}
+// Hapus semua subkoleksi (rekursif, termasuk devices/perangkat) lalu
+// dokumennya. Satu saja gagal = lempar error, dokumen akun tidak
+// dihapus dan kegagalan dilaporkan di panel.
+async function autoDeleteDocTree(docPath,depth){
+  if(depth>6)throw new Error("Subkoleksi terlalu dalam");
+  let cols=null;
+  try{cols=await autoDeleteListCollectionIds(docPath)}catch(e){cols=null}
+  if(cols===null){
+    if(depth>0)throw new Error("Subkoleksi tidak bisa dimuat");
+    cols=AUTO_DELETE_KNOWN_SUBS.slice();
+  }
+  for(let col of cols){
+    let colPath=docPath+"/"+encodeURIComponent(col);
+    let docs=await listPagedMasked(colPath,["kategori"],100,50);
+    for(let d of docs)
+      await autoDeleteDocTree(colPath+"/"+encodeURIComponent(d.id),
+        depth+1);
+  }
+  if(!await deleteRaw(docPath))
+    throw new Error("Dokumen gagal dihapus");
+}
+function autoDeleteEl(tag,text,style){
+  let el=document.createElement(tag);
+  if(text!==undefined&&text!==null)el.textContent=text;
+  if(style)el.setAttribute("style",style);
+  return el;
+}
+function autoDeleteLabel(a){
+  let nama=S(a.fields,"name"),email=S(a.fields,"email");
+  return nama&&email?nama+" — "+email:(nama||email||"(tanpa nama/email)");
+}
+function autoDeleteTanggal(ms){
+  if(!(ms>0))return "tidak tercatat";
+  try{return new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",
+    day:"numeric",month:"long",year:"numeric"}).format(new Date(ms))}
+  catch(e){return "tidak tercatat"}
+}
+function autoDeleteRender(state){
+  let panel=$("autoDeletePanel");if(!panel)return;
+  panel.textContent="";
+  panel.appendChild(autoDeleteEl("b","AKUN AKAN TERHAPUS OTOMATIS",
+    "display:block;font-size:17px;margin-bottom:6px"));
+  panel.appendChild(autoDeleteEl("div",
+    "Akun belum pernah aktif yang umurnya lewat 30 hari dari tanggal "
+    +"daftar dihapus otomatis saat menu Admin ini dibuka. Akun aktif, "
+    +"trial berjalan, Super Admin, akun tanpa tanggal daftar, dan yang "
+    +"sudah mengirim bukti pembayaran tidak dihapus.",
+    "margin-bottom:8px"));
+  if(state.loading){
+    panel.appendChild(autoDeleteEl("div",
+      "Memeriksa akun belum aktif…"));
+  }else if(state.error){
+    panel.appendChild(autoDeleteEl("div",
+      "Pemeriksaan belum bisa dilakukan sekarang. Buka lagi menu Admin "
+      +"ini untuk memeriksa ulang; tidak ada akun yang dihapus pada "
+      +"pemeriksaan ini."));
+  }else{
+    if(state.deleted.length){
+      panel.appendChild(autoDeleteEl("div",
+        "Terhapus pada pemeriksaan ini: "+state.deleted.length+" akun",
+        "font-weight:800;margin:8px 0 4px"));
+      state.deleted.forEach(a=>panel.appendChild(autoDeleteEl("div",
+        "🗑️ "+autoDeleteLabel(a)+" • Daftar: "
+        +autoDeleteTanggal(autoDeleteFieldMs(a.fields,"createdAt")))));
+    }
+    panel.appendChild(autoDeleteEl("div",
+      state.waiting.length
+        ?"Akan terhapus otomatis bila tetap belum aktif:"
+        :"Tidak ada akun yang akan terhapus otomatis.",
+      "font-weight:800;margin:8px 0 4px"));
+    state.waiting.forEach(w=>panel.appendChild(autoDeleteEl("div",
+      "• "+autoDeleteLabel(w.account)+" • Daftar: "
+      +autoDeleteTanggal(autoDeleteFieldMs(w.account.fields,"createdAt"))
+      +" • Sisa: "+w.decision.sisaHari+" hari")));
+    if(state.excepted.length){
+      panel.appendChild(autoDeleteEl("div",
+        "Dikecualikan (tidak dihapus):",
+        "font-weight:800;margin:8px 0 4px"));
+      state.excepted.forEach(x=>{
+        let alasan=x.decision.reason==="bukti-pembayaran"
+          ?"sudah ada bukti pembayaran menunggu aktivasi"
+          :x.decision.reason==="tanpa-createdAt"
+            ?"tanggal daftar tidak tercatat"
+            :x.decision.reason==="bukti-belum-terperiksa"
+              ?"bukti pembayaran belum bisa diperiksa"
+              :"gagal dihapus, diperiksa lagi pada pembukaan berikutnya";
+        panel.appendChild(autoDeleteEl("div",
+          "• "+autoDeleteLabel(x.account)+" • Daftar: "
+          +autoDeleteTanggal(autoDeleteFieldMs(x.account.fields,"createdAt"))
+          +" • "+alasan));
+      });
+    }
+  }
+  panel.appendChild(autoDeleteEl("div",
+    "Catatan: yang dihapus adalah data akun tokonya. Akun login email "
+    +"tidak bisa dihapus dari web ini, jadi email tersebut belum tentu "
+    +"bisa dipakai untuk daftar ulang.",
+    "margin-top:8px;opacity:.85"));
+  panel.style.display="block";
+}
+async function autoDeleteCheck(){
+  if(autoDeleteRunning||!uid||!token)return;
+  autoDeleteRunning=true;
+  let ownerUid=uid;
+  try{
+    await refreshToken();
+    if(uid!==ownerUid)return;
+    let accounts;
+    try{
+      accounts=await listPagedMasked("accounts",
+        ["name","email","activated","trialUntil","createdAt",
+         "superAdmin","isSuperAdmin","admin","role"],100,50);
+    }catch(e){
+      // Bukan Super Admin (atau jaringan gagal): panel tetap
+      // tersembunyi, kecuali akun ini sudah diketahui Super Admin.
+      if(editCodeSuper&&uid===ownerUid)
+        autoDeleteRender({error:true,deleted:[],waiting:[],excepted:[]});
+      return;
+    }
+    if(uid!==ownerUid)return;
+    editCodeSuper=true;
+    autoDeleteRender({loading:true,deleted:[],waiting:[],excepted:[]});
+    let now=nowServer();
+    let waiting=[],excepted=[],deleted=[],toDelete=[];
+    for(let a of accounts){
+      let f=a.fields||{};
+      let base={activated:autoDeleteFieldBool(f,"activated"),
+        trialUntil:autoDeleteFieldMs(f,"trialUntil"),
+        createdAt:autoDeleteFieldMs(f,"createdAt"),
+        isSuper:autoDeleteIsSuperFields(f),isSelf:a.id===ownerUid};
+      let awal=autoDeleteDecision(
+        Object.assign({},base,{hasProof:false,proofUnknown:false}),now);
+      if(awal.action==="keep")continue;
+      if(awal.reason==="tanpa-createdAt"){
+        excepted.push({account:a,decision:awal});continue;
+      }
+      // Akun calon tampil/terhapus: periksa bukti pembayaran dulu.
+      let hasProof=false,proofUnknown=false;
+      try{hasProof=await autoDeleteHasProof(a.id)}
+      catch(e){proofUnknown=true}
+      if(uid!==ownerUid)return;
+      let d=autoDeleteDecision(Object.assign({},base,
+        {hasProof:hasProof,proofUnknown:proofUnknown}),now);
+      if(d.action==="wait")waiting.push({account:a,decision:d});
+      else if(d.action==="except")excepted.push({account:a,decision:d});
+      else if(d.action==="delete")toDelete.push({account:a,decision:d});
+    }
+    toDelete.sort((x,y)=>autoDeleteFieldMs(x.account.fields,"createdAt")
+      -autoDeleteFieldMs(y.account.fields,"createdAt"));
+    for(let item of toDelete){
+      if(uid!==ownerUid)return;
+      let a=item.account;
+      try{
+        if(!validDocId(a.id))throw new Error("ID akun tidak valid");
+        // Periksa ulang dokumen + bukti tepat sebelum menghapus,
+        // supaya akun yang baru aktif/mengirim bukti tidak terhapus.
+        let fresh=await docRaw("accounts/"+encodeURIComponent(a.id));
+        if(!fresh)continue;
+        let f=fresh;
+        let base={activated:autoDeleteFieldBool(f,"activated"),
+          trialUntil:autoDeleteFieldMs(f,"trialUntil"),
+          createdAt:autoDeleteFieldMs(f,"createdAt"),
+          isSuper:autoDeleteIsSuperFields(f),isSelf:a.id===ownerUid};
+        let hasProof=false,proofUnknown=false;
+        try{hasProof=await autoDeleteHasProof(a.id)}
+        catch(e){proofUnknown=true}
+        let d=autoDeleteDecision(Object.assign({},base,
+          {hasProof:hasProof,proofUnknown:proofUnknown}),nowServer());
+        if(d.action!=="delete"){
+          if(d.action==="wait")waiting.push({account:a,decision:d});
+          else if(d.action==="except")
+            excepted.push({account:a,decision:d});
+          continue;
+        }
+        await autoDeleteDocTree(
+          "accounts/"+encodeURIComponent(a.id),0);
+        deleted.push(a);
+      }catch(e){
+        excepted.push({account:a,
+          decision:{action:"except",reason:"gagal-dihapus"}});
+      }
+    }
+    if(uid!==ownerUid)return;
+    waiting.sort((x,y)=>x.decision.sisaHari-y.decision.sisaHari);
+    autoDeleteRender({deleted:deleted,waiting:waiting,
+      excepted:excepted});
+  }finally{autoDeleteRunning=false}
+}
 /* ---- INFO ADMIN / AKTIVASI ---- */
 let buktiBase64="";
 async function pilihBukti(inp){
